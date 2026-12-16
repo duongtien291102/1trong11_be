@@ -1,0 +1,600 @@
+[
+  {
+    "id": "US",
+    "name": "Mỹ",
+    "realityBaseline": {
+      "jurisdiction": "United States (Federal, State & Local Jails Aggregated)",
+      "lastVerified": "2026-12-16",
+      "population": {
+        "value": 1833700,
+        "status": "verified",
+        "referenceYear": 2023,
+        "sourceIds": [
+          "WPB"
+        ],
+        "breakdown": {
+          "localJails": 664200,
+          "statePrisons": 1013500,
+          "federalPrisons": 156000
+        }
+      },
+      "ratePer100k": {
+        "value": 542,
+        "status": "verified",
+        "referenceYear": 2023,
+        "sourceIds": [
+          "WPB"
+        ],
+        "note": "Tính trên tổng hợp nhà tù liên bang, tiểu bang và local jails; không ghép trực tiếp với thống kê chỉ tính state/federal prisons của BJS."
+      },
+      "pretrialPercent": {
+        "value": 25.5,
+        "status": "verified",
+        "referenceYear": 2023,
+        "sourceIds": [
+          "WPB"
+        ]
+      },
+      "femalePercent": {
+        "value": 9.8,
+        "status": "verified",
+        "referenceYear": 2023,
+        "sourceIds": [
+          "WPB"
+        ]
+      },
+      "occupancyPercent": {
+        "value": 86.1,
+        "status": "dated",
+        "referenceYear": 2022,
+        "sourceIds": [
+          "WPB"
+        ]
+      },
+      "staffToPrisonerRatio": {
+        "value": null,
+        "status": "not_verified",
+        "sourceIds": [],
+        "note": "Chưa chuẩn hóa định nghĩa nhân sự giữa 4 quốc gia."
+      },
+      "sentenceStatistics": {
+        "crimeCategory": "all_reference",
+        "averageMonths": null,
+        "medianMonths": null,
+        "status": "not_verified",
+        "comparability": "incomparable_definitions",
+        "sourceIds": [],
+        "note": "Phân cấp luật liên bang và từng tiểu bang nên chưa có mức án trung bình chuẩn hóa."
+      },
+      "familyContact": {
+        "policyStatus": "conditional",
+        "accessLevel": "varies_by_facility",
+        "conditions": "Phụ thuộc quy định từng tiểu bang, cấp độ an ninh và nội quy cơ sở giam giữ.",
+        "since": null,
+        "reviewDate": "2026-12",
+        "nextReview": "2027-06",
+        "sourceIds": [
+          "BOP"
+        ]
+      },
+      "emergencyRegime": {
+        "active": false,
+        "since": null,
+        "status": "inactive",
+        "nextReview": null,
+        "sourceIds": []
+      },
+      "safetyAndViolence": {
+        "sexualVictimizationPercent": 4.1,
+        "referencePeriod": "2023-2024",
+        "status": "verified",
+        "sourceIds": [
+          "BJS_2025"
+        ]
+      },
+      "legalFramework": {
+        "hasFederalParole": false,
+        "abolitionDate": "1987-11-01",
+        "sourceIds": [
+          "BOP"
+        ],
+        "note": "Hệ thống liên bang bãi bỏ parole truyền thống từ 01/11/1987; các tiểu bang có quy chế parole hoặc supervised release riêng."
+      },
+      "recidivism": {
+        "value": 46.0,
+        "status": "verified",
+        "sourceIds": [
+          "BJS_2025"
+        ],
+        "cohort": "BJS Multi-Year Cohort Study (34 States)",
+        "rearrest3YearPercent": 62.0,
+        "rearrest5YearPercent": 71.0,
+        "returnToPrison5YearPercent": 46.0,
+        "note": "Chỉ tính phạm nhân được thả từ nhà tù tiểu bang tại 34 bang, không đại diện toàn bộ hệ thống giam giữ Mỹ."
+      },
+      "factSnippets": {
+        "POPULATION": "Năm 2023, Hoa Kỳ giam giữ khoảng 1.833.700 người (tỷ lệ 542/100.000 dân) trải rộng qua nhà tù liên bang, tiểu bang và local jails.",
+        "PRISON_LIFE": "Báo cáo PREA công bố năm 2025 của BJS ghi nhận 4,1% phạm nhân tại nhà tù tiểu bang và liên bang báo cáo từng bị xâm hại tình dục giai đoạn 2023–2024.",
+        "REINTEGRATION": "Nghiên cứu theo dõi của BJS tại 34 bang chỉ ra 71% người được thả từ nhà tù tiểu bang bị bắt lại trong 5 năm, và 46% quay lại trại giam do vi phạm giám sát hoặc án mới.",
+        "LEGAL": "Từ ngày 01/11/1987 theo Đạo luật Cải cách Tuyên án, hệ thống liên bang Mỹ đã bãi bỏ cơ chế parole truyền thống, chuyển sang giám sát hậu chấp hành án."
+      }
+    },
+    "gameplayTuning": {
+      "difficulty": "HARD",
+      "spawnWeight": 40,
+      "monthlyDecay": {
+        "health": -1,
+        "sanity": -1
+      },
+      "violenceRate": 0.35,
+      "sentenceReviewMod": 1.0,
+      "minSentenceRatioForReview": 0.5,
+      "recidivismGameplayChance": 0.45,
+      "legalCostMultiplier": 1.5,
+      "features": {
+        "allowFamilyVisit": true,
+        "hasGangs": true,
+        "hasVocationalDegree": false
+      },
+      "specificEvents": [
+        "EVT_INIT_01",
+        "EVT_FOOD_01",
+        "EVT_GANG_01",
+        "EVT_GANG_02",
+        "EVT_GANG_03",
+        "EVT_CONTRA_01",
+        "EVT_RIOT_01",
+        "EVT_VISIT_01",
+        "EVT_BULLY_01"
+      ],
+      "preferredEventTags": [
+        "GANG",
+        "VIOLENCE",
+        "CONTRABAND"
+      ],
+      "avoidEventTags": [
+        "STATE_AMNESTY",
+        "NORMATIVE_REHAB"
+      ]
+    }
+  },
+  {
+    "id": "VN",
+    "name": "Việt Nam",
+    "realityBaseline": {
+      "jurisdiction": "Việt Nam (Cục C10 — Bộ Công an)",
+      "lastVerified": "2026-12-16",
+      "population": {
+        "value": 133986,
+        "status": "verified",
+        "referenceDate": "2022-06",
+        "sourceIds": [
+          "WPB"
+        ]
+      },
+      "ratePer100k": {
+        "value": 135,
+        "status": "verified",
+        "referenceDate": "2022-06",
+        "sourceIds": [
+          "WPB"
+        ]
+      },
+      "pretrialPercent": {
+        "value": 11.5,
+        "status": "verified",
+        "referenceDate": "2022-06",
+        "sourceIds": [
+          "WPB"
+        ]
+      },
+      "femalePercent": {
+        "value": 12.1,
+        "status": "dated",
+        "referenceYear": 2019,
+        "sourceIds": [
+          "WPB"
+        ]
+      },
+      "occupancyPercent": {
+        "value": null,
+        "status": "unknown",
+        "sourceIds": [],
+        "note": "Chưa công bố số liệu chính thức về tỷ lệ sử dụng công suất thiết kế."
+      },
+      "staffToPrisonerRatio": {
+        "value": null,
+        "status": "not_verified",
+        "sourceIds": []
+      },
+      "sentenceStatistics": {
+        "crimeCategory": "all_reference",
+        "averageMonths": null,
+        "medianMonths": null,
+        "status": "not_verified",
+        "comparability": "incomparable_definitions",
+        "sourceIds": [],
+        "note": "Khung hình phạt phụ thuộc tội danh, tình tiết và quyết định xét xử; chưa có bảng thống kê so sánh tương đương."
+      },
+      "familyContact": {
+        "policyStatus": "statutory_monthly",
+        "accessLevel": "regular_conditional",
+        "statutoryBasis": "Điều 52 Luật Thi hành án hình sự số 41/2019/QH14",
+        "since": "2020-01-01",
+        "reviewDate": "2026-12",
+        "nextReview": "2027-06",
+        "sourceIds": [
+          "VN_LAW_41_2019"
+        ],
+        "details": "Phạm nhân được gặp thân nhân 01 lần/tháng (tối đa 01 giờ), có thể kéo dài tới 03 giờ hoặc gặp vợ/chồng tại phòng riêng tối đa 24 giờ nếu cải tạo tốt; hạn chế còn 01 lần/02 tháng nếu vi phạm nội quy."
+      },
+      "emergencyRegime": {
+        "active": false,
+        "since": null,
+        "status": "inactive",
+        "nextReview": null,
+        "sourceIds": []
+      },
+      "paroleAndAmnestyPolicy": {
+        "sentenceReductionPolicy": "Xét giảm thời hạn chấp hành án định kỳ dựa trên xếp loại cải tạo Khá trở lên và thời gian đã thụ án",
+        "amnestyPolicy": "Đặc xá theo quyết định của Chủ tịch nước nhân dịp Quốc lễ hoặc sự kiện trọng đại",
+        "sourceIds": [
+          "VN_LAW_41_2019"
+        ]
+      },
+      "recidivism": {
+        "value": null,
+        "status": "not_comparable",
+        "sourceIds": [],
+        "note": "Chưa xác minh được tỷ lệ tái phạm toàn quốc với định nghĩa và thời gian theo dõi tương đương BJS (Mỹ) hay KRUS (Na Uy)."
+      },
+      "factSnippets": {
+        "POPULATION": "Tính đến tháng 06/2022, quy mô giam giữ tại Việt Nam đạt 133.986 người, tương đương 135 người/100.000 dân, tỷ lệ tạm giam 11,5%.",
+        "PRISON_LIFE": "Chế độ gặp thân nhân được luật hóa tại Điều 52 Luật Thi hành án hình sự 2019: gặp định kỳ 01 lần/tháng và có thể tăng quyền lợi nếu xếp loại cải tạo tốt.",
+        "REINTEGRATION": "Quá trình giáo dục, lao động, học nghề và xếp loại chấp hành án gắn liền với công tác chuẩn bị tái hòa nhập cộng đồng trước ngày mãn hạn.",
+        "LEGAL": "Pháp luật Việt Nam phân định rạch ròi giữa 'Giảm thời hạn chấp hành án phạt tù' (xét định kỳ theo xếp loại cải tạo) và 'Đặc xá' (đặc ân do Chủ tịch nước quyết định vào dịp lễ lớn)."
+      }
+    },
+    "gameplayTuning": {
+      "difficulty": "NORMAL",
+      "spawnWeight": 35,
+      "monthlyDecay": {
+        "health": -1,
+        "sanity": -1
+      },
+      "violenceRate": 0.15,
+      "sentenceReviewMod": 1.25,
+      "minSentenceRatioForReview": 0.33,
+      "recidivismGameplayChance": 0.25,
+      "legalCostMultiplier": 1.0,
+      "features": {
+        "allowFamilyVisit": true,
+        "hasGangs": false,
+        "hasVocationalDegree": false
+      },
+      "specificEvents": [
+        "EVT_VN_EARLY_01",
+        "EVT_VN_MID_01",
+        "EVT_VN_MID_02",
+        "EVT_VN_AMNESTY_INFO",
+        "EVT_VN_AMNESTY",
+        "EVT_CONTRA_01"
+      ],
+      "preferredEventTags": [
+        "LABOR",
+        "FAMILY_VISIT",
+        "DISCIPLINE_REHAB"
+      ],
+      "avoidEventTags": [
+        "GANG_WAR",
+        "PRISON_STRIKE"
+      ]
+    }
+  },
+  {
+    "id": "SV",
+    "name": "El Salvador",
+    "realityBaseline": {
+      "jurisdiction": "El Salvador (Dirección General de Centros Penales)",
+      "lastVerified": "2026-12-16",
+      "population": {
+        "value": 109519,
+        "status": "verified",
+        "referenceDate": "2024-03",
+        "sourceIds": [
+          "WPB"
+        ]
+      },
+      "ratePer100k": {
+        "value": 1659,
+        "status": "verified",
+        "referenceDate": "2024-03",
+        "sourceIds": [
+          "WPB"
+        ]
+      },
+      "capacity": 67289,
+      "occupancyPercent": {
+        "value": 162.8,
+        "status": "verified",
+        "referenceDate": "2024-03",
+        "sourceIds": [
+          "WPB"
+        ]
+      },
+      "pretrialPercent": {
+        "value": 23.1,
+        "status": "dated",
+        "referenceDate": "2021-03",
+        "sourceIds": [
+          "WPB"
+        ],
+        "note": "Trước Régimen de Excepción."
+      },
+      "femalePercent": {
+        "value": 7.4,
+        "status": "dated",
+        "referenceDate": "2021-03",
+        "sourceIds": [
+          "WPB"
+        ]
+      },
+      "staffToPrisonerRatio": {
+        "value": null,
+        "status": "not_verified",
+        "sourceIds": []
+      },
+      "sentenceStatistics": {
+        "crimeCategory": "all_reference",
+        "averageMonths": null,
+        "medianMonths": null,
+        "status": "not_verified",
+        "comparability": "incomparable_definitions",
+        "sourceIds": [],
+        "note": "Tình trạng khẩn cấp và giam giữ trước xét xử kéo dài làm thay đổi đặc thù thời gian giam giữ thực tế."
+      },
+      "alternativeEstimates": {
+        "status": "estimated",
+        "sourceIds": [
+          "SSPAS_2025"
+        ],
+        "referenceDate": "2025-11",
+        "adultDetainedPopulation": 120273,
+        "ratePer100k": 1894,
+        "systemOccupancyPercent": 178.8,
+        "regularFacilitiesOccupancyPercent": 387.5,
+        "cecotOccupancyPercent": 36.4,
+        "note": "Lưu song song với WPB 03/2024 do khác thời điểm và phương pháp tách cơ sở thông thường khỏi CECOT; không áp dụng mức 387,5% cho toàn hệ thống."
+      },
+      "familyContact": {
+        "policyStatus": "restricted",
+        "accessLevel": "limited",
+        "since": "2022-03",
+        "reviewDate": "2026-12",
+        "nextReview": "2027-03",
+        "sourceIds": [
+          "IACHR_2025"
+        ],
+        "conditions": "Hạn chế nghiêm trọng, tùy cơ sở giam giữ và đối tượng; nhóm bị bắt trong chiến dịch bài trừ băng đảng bị đình chỉ liên lạc thân nhân và luật sư (Điều 79-A)."
+      },
+      "emergencyRegime": {
+        "active": true,
+        "since": "2022-03",
+        "status": "ongoing",
+        "reviewDate": "2026-12",
+        "nextReview": "2027-03",
+        "title": "Régimen de Excepción",
+        "sourceIds": [
+          "IACHR_2025"
+        ]
+      },
+      "recidivism": {
+        "value": null,
+        "status": "unknown",
+        "sourceIds": [],
+        "note": "Chưa có dữ liệu thống kê độc lập đáng tin cậy sau đợt tái cấu trúc và mở rộng giam giữ từ năm 2022."
+      },
+      "factSnippets": {
+        "POPULATION": "World Prison Brief ghi nhận El Salvador có 109.519 người bị giam giữ (1.659/100.000 dân, công suất 162,8%) vào tháng 03/2024; báo cáo SSPAS 11/2025 ước tính tăng lên 1.894/100.000 dân.",
+        "PRISON_LIFE": "Báo cáo IACHR 2025 ghi nhận tình trạng khẩn cấp duy trì từ tháng 03/2022 kéo theo hạn chế nghiêm trọng liên lạc gia đình, khó tiếp cận luật sư và quá tải nặng tại các trại thông thường.",
+        "REINTEGRATION": "Quy mô giam giữ mở rộng nhanh cùng thời gian tạm giam trước xét xử kéo dài tạo ra rào cản lớn cho khả năng tái hòa nhập cộng đồng.",
+        "LEGAL": "Báo cáo IACHR 2025 lưu ý việc duy trì Điều 79-A dưới tình trạng khẩn cấp dẫn đến gia tăng tạm giam trước xét xử và nhiều quan ngại về bảo đảm tố tụng."
+      }
+    },
+    "gameplayTuning": {
+      "difficulty": "NIGHTMARE",
+      "spawnWeight": 15,
+      "warningText": "NIGHTMARE — Tình trạng khẩn cấp, hạn chế liên lạc gia đình, áp lực sinh tồn cực cao.",
+      "monthlyDecay": {
+        "health": -2,
+        "sanity": -2
+      },
+      "violenceRate": 0.55,
+      "sentenceReviewMod": 0.1,
+      "minSentenceRatioForReview": 0.85,
+      "recidivismGameplayChance": 0.4,
+      "legalCostMultiplier": 1.0,
+      "features": {
+        "allowFamilyVisit": false,
+        "hasGangs": true,
+        "hasVocationalDegree": false
+      },
+      "specificEvents": [
+        "EVT_SV_LOCKDOWN",
+        "EVT_FOOD_01",
+        "EVT_GANG_01",
+        "EVT_GANG_02",
+        "EVT_GANG_03",
+        "EVT_RIOT_01"
+      ],
+      "preferredEventTags": [
+        "MILITARY_CONTROL",
+        "EXTREME_ISOLATION",
+        "SURVIVAL"
+      ],
+      "avoidEventTags": [
+        "VOCATIONAL_TRAINING",
+        "FAMILY_REUNION",
+        "LEGAL_APPEAL"
+      ]
+    }
+  },
+  {
+    "id": "NO",
+    "name": "Na Uy",
+    "realityBaseline": {
+      "jurisdiction": "Norway (Kriminalomsorgen)",
+      "lastVerified": "2026-12-16",
+      "population": {
+        "value": 3071,
+        "status": "verified",
+        "referenceDate": "2026-10-31",
+        "sourceIds": [
+          "WPB",
+          "NCS"
+        ]
+      },
+      "ratePer100k": {
+        "value": 54,
+        "status": "verified",
+        "referenceDate": "2026-10-31",
+        "sourceIds": [
+          "WPB"
+        ]
+      },
+      "pretrialPercent": {
+        "value": 29.8,
+        "status": "verified",
+        "referenceDate": "2026-10-31",
+        "sourceIds": [
+          "WPB"
+        ]
+      },
+      "femalePercent": {
+        "value": 5.5,
+        "status": "verified",
+        "referenceDate": "2026-10-31",
+        "sourceIds": [
+          "WPB"
+        ]
+      },
+      "foreignPrisonersPercent": {
+        "value": 31.0,
+        "status": "verified",
+        "referenceDate": "2026-10-31",
+        "sourceIds": [
+          "WPB"
+        ]
+      },
+      "occupancyPercent": {
+        "value": 81.1,
+        "status": "dated",
+        "referenceDate": "2025-01-31",
+        "sourceIds": [
+          "WPB",
+          "NCS"
+        ]
+      },
+      "staffToPrisonerRatio": {
+        "value": null,
+        "status": "not_verified",
+        "sourceIds": []
+      },
+      "sentenceStatistics": {
+        "crimeCategory": "all_reference",
+        "averageMonths": null,
+        "medianMonths": null,
+        "status": "not_verified",
+        "comparability": "incomparable_definitions",
+        "sourceIds": [],
+        "note": "Cấu trúc hình phạt và lộ trình chuyển sang nhà trung chuyển/thi hành án cộng đồng khác biệt với Mỹ."
+      },
+      "familyContact": {
+        "policyStatus": "protected_normality",
+        "accessLevel": "high_continuity",
+        "conditions": "Theo Nguyên tắc Bình thường hóa, việc hạn chế liên hệ gia đình chỉ áp dụng khi có căn cứ an ninh cụ thể.",
+        "since": null,
+        "reviewDate": "2026-12",
+        "nextReview": "2027-06",
+        "sourceIds": [
+          "NCS"
+        ]
+      },
+      "emergencyRegime": {
+        "active": false,
+        "since": null,
+        "status": "inactive",
+        "nextReview": null,
+        "sourceIds": []
+      },
+      "systemPhilosophy": {
+        "principleOfNormality": true,
+        "importModel": true,
+        "progressionStages": [
+          "HIGH_SECURITY",
+          "LOWER_SECURITY",
+          "HALFWAY_HOUSE",
+          "COMMUNITY_SENTENCE"
+        ],
+        "sourceIds": [
+          "NCS"
+        ]
+      },
+      "recidivism": {
+        "value": 22.9,
+        "status": "verified",
+        "sourceIds": [
+          "KRUS_2020"
+        ],
+        "cohort": "22.068 người thả giai đoạn 2015–2018 (KRUS 12/2020)",
+        "definition": "Bị tái giam giữ trong nhà tù với một bản án tù mới (không tính chỉ bị bắt lại như thống kê BJS Mỹ).",
+        "maleReincarcerationPercent": 22.9,
+        "femaleReincarcerationPercent": 13.4,
+        "twoYearCohortRates": {
+          "2015": 31.1,
+          "2016": 26.7,
+          "2017": 16.4
+        }
+      },
+      "factSnippets": {
+        "POPULATION": "Na Uy có 3.071 người bị giam giữ (tỷ lệ 54/100.000 dân) tại mốc 31/10/2026 và mức sử dụng công suất 81,1% tại mốc 31/01/2025.",
+        "PRISON_LIFE": "Na Uy áp dụng Nguyên tắc Bình thường hóa và Mô hình Nhập khẩu (Import Model): dịch vụ y tế, giáo dục và thư viện trong trại do cơ quan cộng đồng cung cấp.",
+        "REINTEGRATION": "Nghiên cứu KRUS (12/2020) trên 22.068 người được thả giai đoạn 2015–2018 ghi nhận tỷ lệ tái giam giữ với bản án mới sau 2 năm là 22,9% ở nam và 13,4% ở nữ.",
+        "LEGAL": "Mô hình Tiến trình Thụ án của Na Uy cho phép phạm nhân chuyển dần từ cơ sở an ninh cao sang cơ sở an ninh thấp, nhà trung chuyển (halfway house) và thi hành án cộng đồng."
+      }
+    },
+    "gameplayTuning": {
+      "difficulty": "EASY",
+      "spawnWeight": 10,
+      "monthlyDecay": {
+        "health": 1,
+        "sanity": 1
+      },
+      "violenceRate": 0.03,
+      "sentenceReviewMod": 1.05,
+      "minSentenceRatioForReview": 0.33,
+      "recidivismGameplayChance": 0.12,
+      "legalCostMultiplier": 0.75,
+      "features": {
+        "allowFamilyVisit": true,
+        "hasGangs": false,
+        "hasVocationalDegree": true
+      },
+      "specificEvents": [
+        "EVT_NO_EARLY_01",
+        "EVT_NO_EARLY_02",
+        "EVT_NO_DEGREE",
+        "EVT_VISIT_01"
+      ],
+      "preferredEventTags": [
+        "EDUCATION",
+        "HUMANE_CARE",
+        "PROGRESSION"
+      ],
+      "avoidEventTags": [
+        "GANG_PRESSURE",
+        "VIOLENT_OUTBREAK"
+      ]
+    }
+  }
+]

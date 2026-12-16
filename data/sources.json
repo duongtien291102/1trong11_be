@@ -1,0 +1,50 @@
+[
+  {
+    "id": "WPB",
+    "name": "World Prison Brief (Institute for Crime & Justice Policy Research)",
+    "url": "https://www.prisonstudies.org/",
+    "accessDate": "2026-12-16"
+  },
+  {
+    "id": "BJS_2025",
+    "name": "Bureau of Justice Statistics (US Department of Justice)",
+    "url": "https://bjs.ojp.gov/",
+    "accessDate": "2026-12-16"
+  },
+  {
+    "id": "BOP",
+    "name": "Federal Bureau of Prisons (Sentencing Reform Act 1984)",
+    "url": "https://www.bop.gov/",
+    "accessDate": "2026-12-16"
+  },
+  {
+    "id": "VN_LAW_41_2019",
+    "name": "Luật Thi hành án hình sự số 41/2019/QH14 & BLHS 2015",
+    "url": "https://vbpl.vn/",
+    "accessDate": "2026-12-16"
+  },
+  {
+    "id": "SSPAS_2025",
+    "name": "Servicio Social Pasionista (Báo cáo ước tính giam giữ El Salvador)",
+    "url": "https://sspas.org.sv/",
+    "accessDate": "2026-12-16"
+  },
+  {
+    "id": "IACHR_2025",
+    "name": "Inter-American Commission on Human Rights (Báo cáo Tình trạng khẩn cấp El Salvador)",
+    "url": "https://www.oas.org/en/iachr/",
+    "accessDate": "2026-12-16"
+  },
+  {
+    "id": "NCS",
+    "name": "Kriminalomsorgen (Norwegian Correctional Service)",
+    "url": "https://www.kriminalomsorgen.no/",
+    "accessDate": "2026-12-16"
+  },
+  {
+    "id": "KRUS_2020",
+    "name": "Kriminalomsorgens høgskole og utdanningssenter KRUS (Nghiên cứu tái phạm 12/2020)",
+    "url": "https://www.krus.no/",
+    "accessDate": "2026-12-16"
+  }
+]

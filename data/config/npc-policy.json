@@ -1,0 +1,10 @@
+{
+  "default": {
+    "stanceIfHealthBelow50": "TRAIN_STUDY",
+    "stanceIfFundsBelow40": "HARD_LABOR",
+    "stanceDefault": "LAY_LOW",
+    "healIfHealthBelow40AndFundsGte60": true,
+    "annualMajorEventFromPreferredTags": true
+  },
+  "overrides": {}
+}

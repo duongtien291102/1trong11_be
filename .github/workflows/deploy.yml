@@ -1,0 +1,44 @@
+name: Deploy 1trong11 BE to VPS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install, Test & Build on Runner
+        run: |
+          npm install
+          npm test
+          npm run build
+
+      - name: Prepare Minimal Runtime Package
+        run: |
+          mkdir -p deploy_bundle
+          cp -r dist deploy_bundle/dist
+          cp -r data deploy_bundle/data
+          printf '{"name":"1trong11-be","private":true,"type":"module"}\n' > deploy_bundle/package.json
+
+      - name: Setup SSH Key
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -H "${{ secrets.VPS_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Upload Pre-built Bundle & Restart PM2
+        run: |
+          ssh -i ~/.ssh/id_deploy "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}" "mkdir -p /var/www/1trong11_be/saves && (iptables -C INPUT -p tcp -m tcp --dport 2222 -j ACCEPT 2>/dev/null || iptables -A INPUT -p tcp -m tcp --dport 2222 -j ACCEPT)"
+          scp -i ~/.ssh/id_deploy -r deploy_bundle/* "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}:/var/www/1trong11_be/"
+          ssh -i ~/.ssh/id_deploy "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}" "PORT=2222 HOST=0.0.0.0 pm2 restart 1trong11-be --update-env || PORT=2222 HOST=0.0.0.0 pm2 start /var/www/1trong11_be/dist/main.js --name 1trong11-be && pm2 save"

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "MIC_01",
+    "text": "Nhặt được nửa bao thuốc lá còn nguyên vẹn sau bồn hoa sân tập.",
+    "effects": {
+      "funds": 5,
+      "sanity": 1
+    }
+  },
+  {
+    "id": "MIC_02",
+    "text": "Quản giáo gắt gỏng vô cớ trong buổi điểm danh sáng sớm.",
+    "effects": {
+      "sanity": -2
+    }
+  },
+  {
+    "id": "MIC_03",
+    "text": "Khẩu phần ăn hôm nay bất ngờ được bổ sung thêm một phần thịt gà.",
+    "effects": {
+      "health": 2,
+      "sanity": 1
+    }
+  },
+  {
+    "id": "MIC_04",
+    "text": "Nghe ngóng được tin đồn có kẻ đang bí mật khoét tường thông gió.",
+    "effects": {
+      "respect": 1
+    }
+  },
+  {
+    "id": "MIC_05",
+    "text": "Trận mưa giông lớn làm dột góc giường nằm ẩm mốc.",
+    "effects": {
+      "health": -1,
+      "sanity": -1
+    }
+  },
+  {
+    "id": "MIC_06",
+    "text": "Đọc xong một cuốn tiểu thuyết kinh điển mượn từ tủ sách của trại.",
+    "effects": {
+      "sanity": 2,
+      "rehab": 1
+    }
+  },
+  {
+    "id": "MIC_07",
+    "text": "Tiếng ngáy to và la hét ám ảnh từ phòng bên làm bạn mất ngủ cả đêm.",
+    "effects": {
+      "sanity": -2,
+      "health": -1
+    }
+  },
+  {
+    "id": "MIC_08",
+    "text": "Nhận được bức thư tay hỏi thăm mộc mạc từ một người bạn cũ.",
+    "effects": {
+      "sanity": 2
+    }
+  },
+  {
+    "id": "MIC_09",
+    "text": "Buổi tập hít đất và tắm nắng ngoài sân chung giúp gân cốt thư giãn.",
+    "effects": {
+      "health": 2
+    }
+  },
+  {
+    "id": "MIC_10",
+    "text": "Thời tiết giao mùa trở lạnh khiến bạn bị cảm cúm nghẹt mũi nhẹ.",
+    "effects": {
+      "health": -2
+    }
+  },
+  {
+    "id": "MIC_11",
+    "text": "Đổi thanh xà phòng lấy một gói bánh quy giòn với bạn cùng buồng.",
+    "effects": {
+      "respect": 1,
+      "sanity": 1
+    }
+  },
+  {
+    "id": "MIC_12",
+    "text": "Khu giam bị mất điện nửa tiếng, cả trại hò reo inh ỏi trong bóng tối.",
+    "effects": {
+      "sanity": -1
+    }
+  }
+]

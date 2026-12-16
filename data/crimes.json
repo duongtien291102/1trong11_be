@@ -1,0 +1,574 @@
+[
+  {
+    "id": "FRAUD",
+    "category": "WHITE_COLLAR",
+    "name": "Lừa đảo chiếm đoạt tài sản quy mô lớn",
+    "spawnWeight": 5,
+    "sentenceMonths": {
+      "min": 60,
+      "max": 144
+    },
+    "initialStats": {
+      "health": 75,
+      "sanity": 70,
+      "rehab": 55,
+      "respect": 20,
+      "funds": 400
+    },
+    "familySupport": 3,
+    "isWrongful": false
+  },
+  {
+    "id": "MONEY_LAUNDERING",
+    "category": "WHITE_COLLAR",
+    "name": "Rửa tiền xuyên quốc gia",
+    "spawnWeight": 3,
+    "sentenceMonths": {
+      "min": 72,
+      "max": 180
+    },
+    "initialStats": {
+      "health": 75,
+      "sanity": 70,
+      "rehab": 50,
+      "respect": 35,
+      "funds": 500
+    },
+    "familySupport": 3,
+    "isWrongful": false
+  },
+  {
+    "id": "EMBEZZLEMENT",
+    "category": "WHITE_COLLAR",
+    "name": "Tham ô tài sản / Biển thủ công quỹ",
+    "spawnWeight": 4,
+    "sentenceMonths": {
+      "min": 60,
+      "max": 180
+    },
+    "initialStats": {
+      "health": 70,
+      "sanity": 65,
+      "rehab": 60,
+      "respect": 15,
+      "funds": 450
+    },
+    "familySupport": 3,
+    "isWrongful": false
+  },
+  {
+    "id": "PONZI_SCHEME",
+    "category": "WHITE_COLLAR",
+    "name": "Điều hành đường dây đa cấp / Ponzi",
+    "spawnWeight": 3,
+    "sentenceMonths": {
+      "min": 84,
+      "max": 240
+    },
+    "initialStats": {
+      "health": 70,
+      "sanity": 65,
+      "rehab": 45,
+      "respect": 20,
+      "funds": 550
+    },
+    "familySupport": 2,
+    "isWrongful": false
+  },
+  {
+    "id": "TAX_EVASION_MAJOR",
+    "category": "WHITE_COLLAR",
+    "name": "Trốn thuế doanh nghiệp đặc biệt nghiêm trọng",
+    "spawnWeight": 3,
+    "sentenceMonths": {
+      "min": 60,
+      "max": 96
+    },
+    "initialStats": {
+      "health": 75,
+      "sanity": 75,
+      "rehab": 65,
+      "respect": 15,
+      "funds": 480
+    },
+    "familySupport": 3,
+    "isWrongful": false
+  },
+  {
+    "id": "INSIDER_TRADING",
+    "category": "WHITE_COLLAR",
+    "name": "Thao túng chứng khoán / Giao dịch nội gián",
+    "spawnWeight": 2,
+    "sentenceMonths": {
+      "min": 60,
+      "max": 120
+    },
+    "initialStats": {
+      "health": 75,
+      "sanity": 70,
+      "rehab": 60,
+      "respect": 15,
+      "funds": 520
+    },
+    "familySupport": 3,
+    "isWrongful": false
+  },
+  {
+    "id": "CYBERCRIME",
+    "category": "CYBER",
+    "name": "Tấn công mạng / Đánh cắp dữ liệu",
+    "spawnWeight": 3,
+    "sentenceMonths": {
+      "min": 60,
+      "max": 120
+    },
+    "initialStats": {
+      "health": 65,
+      "sanity": 75,
+      "rehab": 60,
+      "respect": 15,
+      "funds": 250
+    },
+    "familySupport": 3,
+    "isWrongful": false
+  },
+  {
+    "id": "RANSOMWARE",
+    "category": "CYBER",
+    "name": "Phát tán mã độc tống tiền (Ransomware)",
+    "spawnWeight": 3,
+    "sentenceMonths": {
+      "min": 72,
+      "max": 180
+    },
+    "initialStats": {
+      "health": 65,
+      "sanity": 70,
+      "rehab": 50,
+      "respect": 25,
+      "funds": 380
+    },
+    "familySupport": 2,
+    "isWrongful": false
+  },
+  {
+    "id": "CRYPTO_HEIST",
+    "category": "CYBER",
+    "name": "Tấn công sàn tiền mã hóa / Lừa đảo Crypto",
+    "spawnWeight": 2,
+    "sentenceMonths": {
+      "min": 84,
+      "max": 204
+    },
+    "initialStats": {
+      "health": 65,
+      "sanity": 70,
+      "rehab": 50,
+      "respect": 20,
+      "funds": 600
+    },
+    "familySupport": 2,
+    "isWrongful": false
+  },
+  {
+    "id": "DARKWEB_MARKET",
+    "category": "CYBER",
+    "name": "Điều hành chợ đen trên Dark Web",
+    "spawnWeight": 2,
+    "sentenceMonths": {
+      "min": 120,
+      "max": 240
+    },
+    "initialStats": {
+      "health": 65,
+      "sanity": 65,
+      "rehab": 35,
+      "respect": 40,
+      "funds": 450
+    },
+    "familySupport": 1,
+    "isWrongful": false
+  },
+  {
+    "id": "ARMED_ROBBERY",
+    "category": "PROPERTY",
+    "name": "Cướp có vũ trang",
+    "spawnWeight": 5,
+    "sentenceMonths": {
+      "min": 84,
+      "max": 180
+    },
+    "initialStats": {
+      "health": 80,
+      "sanity": 65,
+      "rehab": 30,
+      "respect": 60,
+      "funds": 100
+    },
+    "familySupport": 2,
+    "isWrongful": false
+  },
+  {
+    "id": "BANK_HEIST",
+    "category": "PROPERTY",
+    "name": "Cướp ngân hàng / Xe chở tiền có tổ chức",
+    "spawnWeight": 3,
+    "sentenceMonths": {
+      "min": 120,
+      "max": 240
+    },
+    "initialStats": {
+      "health": 80,
+      "sanity": 65,
+      "rehab": 25,
+      "respect": 70,
+      "funds": 250
+    },
+    "familySupport": 2,
+    "isWrongful": false
+  },
+  {
+    "id": "GRAND_THEFT_RING",
+    "category": "PROPERTY",
+    "name": "Cầm đầu đường dây trộm cắp & tiêu thụ xe sang",
+    "spawnWeight": 4,
+    "sentenceMonths": {
+      "min": 60,
+      "max": 120
+    },
+    "initialStats": {
+      "health": 80,
+      "sanity": 70,
+      "rehab": 40,
+      "respect": 45,
+      "funds": 220
+    },
+    "familySupport": 2,
+    "isWrongful": false
+  },
+  {
+    "id": "ART_HEIST",
+    "category": "PROPERTY",
+    "name": "Trộm cắp cổ vật / Tác phẩm nghệ thuật",
+    "spawnWeight": 2,
+    "sentenceMonths": {
+      "min": 60,
+      "max": 144
+    },
+    "initialStats": {
+      "health": 75,
+      "sanity": 75,
+      "rehab": 50,
+      "respect": 35,
+      "funds": 300
+    },
+    "familySupport": 2,
+    "isWrongful": false
+  },
+  {
+    "id": "ARSON",
+    "category": "PROPERTY",
+    "name": "Phóng hỏa phá hoại tài sản nghiêm trọng",
+    "spawnWeight": 3,
+    "sentenceMonths": {
+      "min": 60,
+      "max": 156
+    },
+    "initialStats": {
+      "health": 75,
+      "sanity": 50,
+      "rehab": 35,
+      "respect": 45,
+      "funds": 60
+    },
+    "familySupport": 1,
+    "isWrongful": false
+  },
+  {
+    "id": "ASSAULT",
+    "category": "VIOLENT",
+    "name": "Cố ý gây thương tích nghiêm trọng",
+    "spawnWeight": 5,
+    "sentenceMonths": {
+      "min": 60,
+      "max": 144
+    },
+    "initialStats": {
+      "health": 85,
+      "sanity": 65,
+      "rehab": 35,
+      "respect": 55,
+      "funds": 80
+    },
+    "familySupport": 2,
+    "isWrongful": false
+  },
+  {
+    "id": "MANSLAUGHTER",
+    "category": "VIOLENT",
+    "name": "Ngộ sát / Vô ý làm chết người",
+    "spawnWeight": 4,
+    "sentenceMonths": {
+      "min": 72,
+      "max": 180
+    },
+    "initialStats": {
+      "health": 80,
+      "sanity": 50,
+      "rehab": 55,
+      "respect": 40,
+      "funds": 100
+    },
+    "familySupport": 2,
+    "isWrongful": false
+  },
+  {
+    "id": "MURDER_SECOND",
+    "category": "VIOLENT",
+    "name": "Giết người không có chủ đích trước",
+    "spawnWeight": 4,
+    "sentenceMonths": {
+      "min": 144,
+      "max": 240
+    },
+    "initialStats": {
+      "health": 85,
+      "sanity": 55,
+      "rehab": 25,
+      "respect": 75,
+      "funds": 70
+    },
+    "familySupport": 1,
+    "isWrongful": false
+  },
+  {
+    "id": "KIDNAPPING",
+    "category": "VIOLENT",
+    "name": "Bắt cóc tống tiền",
+    "spawnWeight": 3,
+    "sentenceMonths": {
+      "min": 96,
+      "max": 240
+    },
+    "initialStats": {
+      "health": 80,
+      "sanity": 60,
+      "rehab": 25,
+      "respect": 65,
+      "funds": 150
+    },
+    "familySupport": 1,
+    "isWrongful": false
+  },
+  {
+    "id": "HIT_AND_RUN_FATAL",
+    "category": "VIOLENT",
+    "name": "Gây tai nạn giao thông nghiêm trọng rồi bỏ trốn",
+    "spawnWeight": 4,
+    "sentenceMonths": {
+      "min": 60,
+      "max": 120
+    },
+    "initialStats": {
+      "health": 75,
+      "sanity": 55,
+      "rehab": 55,
+      "respect": 20,
+      "funds": 180
+    },
+    "familySupport": 3,
+    "isWrongful": false
+  },
+  {
+    "id": "ILLEGAL_WEAPONS",
+    "category": "VIOLENT",
+    "name": "Buôn bán / Tàng trữ vũ khí quân dụng",
+    "spawnWeight": 3,
+    "sentenceMonths": {
+      "min": 72,
+      "max": 180
+    },
+    "initialStats": {
+      "health": 80,
+      "sanity": 65,
+      "rehab": 30,
+      "respect": 65,
+      "funds": 200
+    },
+    "familySupport": 2,
+    "isWrongful": false
+  },
+  {
+    "id": "DRUG_TRAFFICKING",
+    "category": "NARCOTICS",
+    "name": "Vận chuyển / Buôn bán ma túy",
+    "spawnWeight": 5,
+    "sentenceMonths": {
+      "min": 96,
+      "max": 240
+    },
+    "initialStats": {
+      "health": 75,
+      "sanity": 60,
+      "rehab": 25,
+      "respect": 65,
+      "funds": 150
+    },
+    "familySupport": 1,
+    "isWrongful": false
+  },
+  {
+    "id": "DRUG_MANUFACTURING",
+    "category": "NARCOTICS",
+    "name": "Điều chế / Sản xuất chất cấm quy mô lớn",
+    "spawnWeight": 3,
+    "sentenceMonths": {
+      "min": 120,
+      "max": 240
+    },
+    "initialStats": {
+      "health": 70,
+      "sanity": 65,
+      "rehab": 25,
+      "respect": 60,
+      "funds": 320
+    },
+    "familySupport": 1,
+    "isWrongful": false
+  },
+  {
+    "id": "SMUGGLING_RING",
+    "category": "NARCOTICS",
+    "name": "Buôn lậu hàng cấm xuyên biên giới",
+    "spawnWeight": 4,
+    "sentenceMonths": {
+      "min": 60,
+      "max": 144
+    },
+    "initialStats": {
+      "health": 75,
+      "sanity": 70,
+      "rehab": 40,
+      "respect": 50,
+      "funds": 300
+    },
+    "familySupport": 2,
+    "isWrongful": false
+  },
+  {
+    "id": "COUNTERFEITING",
+    "category": "NARCOTICS",
+    "name": "Sản xuất và lưu hành tiền giả",
+    "spawnWeight": 3,
+    "sentenceMonths": {
+      "min": 72,
+      "max": 168
+    },
+    "initialStats": {
+      "health": 75,
+      "sanity": 70,
+      "rehab": 45,
+      "respect": 35,
+      "funds": 260
+    },
+    "familySupport": 2,
+    "isWrongful": false
+  },
+  {
+    "id": "ORGANIZED_CRIME",
+    "category": "ORGANIZED_SPECIAL",
+    "name": "Tội phạm có tổ chức / Bảo kê địa bàn",
+    "spawnWeight": 4,
+    "sentenceMonths": {
+      "min": 120,
+      "max": 240
+    },
+    "initialStats": {
+      "health": 80,
+      "sanity": 65,
+      "rehab": 20,
+      "respect": 75,
+      "funds": 200
+    },
+    "familySupport": 2,
+    "defaultGangTierIfHasGangs": 1,
+    "isWrongful": false
+  },
+  {
+    "id": "EXTORTION_LOANSHARK",
+    "category": "ORGANIZED_SPECIAL",
+    "name": "Tín dụng đen / Cưỡng đoạt tài sản có tổ chức",
+    "spawnWeight": 3,
+    "sentenceMonths": {
+      "min": 72,
+      "max": 168
+    },
+    "initialStats": {
+      "health": 80,
+      "sanity": 65,
+      "rehab": 30,
+      "respect": 60,
+      "funds": 300
+    },
+    "familySupport": 2,
+    "defaultGangTierIfHasGangs": 1,
+    "isWrongful": false
+  },
+  {
+    "id": "CORRUPTION_BRIBERY",
+    "category": "ORGANIZED_SPECIAL",
+    "name": "Nhận hối lộ / Lợi dụng chức vụ quyền hạn",
+    "spawnWeight": 3,
+    "sentenceMonths": {
+      "min": 72,
+      "max": 180
+    },
+    "initialStats": {
+      "health": 70,
+      "sanity": 65,
+      "rehab": 60,
+      "respect": 25,
+      "funds": 500
+    },
+    "familySupport": 3,
+    "isWrongful": false
+  },
+  {
+    "id": "ESPIONAGE_LEAK",
+    "category": "ORGANIZED_SPECIAL",
+    "name": "Tiết lộ bí mật / Gián điệp công nghiệp",
+    "spawnWeight": 2,
+    "sentenceMonths": {
+      "min": 84,
+      "max": 204
+    },
+    "initialStats": {
+      "health": 75,
+      "sanity": 65,
+      "rehab": 50,
+      "respect": 30,
+      "funds": 350
+    },
+    "familySupport": 2,
+    "isWrongful": false
+  },
+  {
+    "id": "WRONGFUL",
+    "category": "ORGANIZED_SPECIAL",
+    "name": "Án oan nghiêm trọng",
+    "spawnWeight": 3,
+    "sentenceMonths": {
+      "min": 120,
+      "max": 240
+    },
+    "initialStats": {
+      "health": 75,
+      "sanity": 45,
+      "rehab": 70,
+      "respect": 15,
+      "funds": 120
+    },
+    "familySupport": 3,
+    "isWrongful": true
+  }
+]
