@@ -1,0 +1,636 @@
+[
+  {
+    "id": "FACT_US_POP_01",
+    "countryId": "US",
+    "category": "POPULATION",
+    "text": "Năm 2023, Hoa Kỳ giam giữ khoảng 1.833.700 người (tỷ lệ 542/100.000 dân) trải rộng qua nhà tù liên bang, tiểu bang và local jails.",
+    "referenceDate": "2023",
+    "status": "verified",
+    "sourceIds": [
+      "WPB"
+    ],
+    "displaySlot": "SPAWN",
+    "collectionStatus": "DONE"
+  },
+  {
+    "id": "FACT_US_LIFE_01",
+    "countryId": "US",
+    "category": "PRISON_LIFE",
+    "text": "Báo cáo PREA công bố năm 2025 của BJS ghi nhận 4,1% phạm nhân tại nhà tù tiểu bang và liên bang báo cáo từng bị xâm hại tình dục giai đoạn 2023–2024.",
+    "referenceDate": "2023-2024",
+    "status": "verified",
+    "sourceIds": [
+      "BJS_2025"
+    ],
+    "displaySlot": "COUNTRY_CARD",
+    "collectionStatus": "DONE"
+  },
+  {
+    "id": "FACT_US_REINT_01",
+    "countryId": "US",
+    "category": "REINTEGRATION",
+    "text": "Nghiên cứu theo dõi của BJS tại 34 bang chỉ ra 71% người được thả từ nhà tù tiểu bang bị bắt lại trong 5 năm, và 46% quay lại trại giam do vi phạm giám sát hoặc án mới.",
+    "referenceDate": "2012-2017",
+    "status": "verified",
+    "sourceIds": [
+      "BJS_2025"
+    ],
+    "displaySlot": "COUNTRY_CARD",
+    "collectionStatus": "DONE"
+  },
+  {
+    "id": "FACT_US_LEGAL_01",
+    "countryId": "US",
+    "category": "LEGAL",
+    "text": "Từ ngày 01/11/1987 theo Đạo luật Cải cách Tuyên án, hệ thống liên bang Mỹ đã bãi bỏ cơ chế parole truyền thống, chuyển sang giám sát hậu chấp hành án.",
+    "referenceDate": "1987-11-01",
+    "status": "verified",
+    "sourceIds": [
+      "BOP"
+    ],
+    "displaySlot": "SPAWN",
+    "collectionStatus": "DONE"
+  },
+  {
+    "id": "FACT_VN_POP_01",
+    "countryId": "VN",
+    "category": "POPULATION",
+    "text": "Tính đến tháng 06/2022, quy mô giam giữ tại Việt Nam đạt 133.986 người, tương đương 135 người/100.000 dân, tỷ lệ tạm giam 11,5%.",
+    "referenceDate": "2022-06-01",
+    "status": "verified",
+    "sourceIds": [
+      "WPB"
+    ],
+    "displaySlot": "SPAWN",
+    "collectionStatus": "DONE"
+  },
+  {
+    "id": "FACT_VN_LIFE_01",
+    "countryId": "VN",
+    "category": "PRISON_LIFE",
+    "text": "Chế độ gặp thân nhân được luật hóa tại Điều 52 Luật Thi hành án hình sự 2019: gặp định kỳ 01 lần/tháng và có thể tăng quyền lợi nếu xếp loại cải tạo tốt.",
+    "referenceDate": "2019-06-14",
+    "status": "verified",
+    "sourceIds": [
+      "VN_LAW_41_2019"
+    ],
+    "displaySlot": "COUNTRY_CARD",
+    "collectionStatus": "DONE"
+  },
+  {
+    "id": "FACT_VN_REINT_01",
+    "countryId": "VN",
+    "category": "REINTEGRATION",
+    "text": "Quá trình giáo dục, lao động, học nghề và xếp loại chấp hành án gắn liền với công tác chuẩn bị tái hòa nhập cộng đồng trước ngày mãn hạn.",
+    "referenceDate": "2019-06-14",
+    "status": "verified",
+    "sourceIds": [
+      "VN_LAW_41_2019"
+    ],
+    "displaySlot": "COUNTRY_CARD",
+    "collectionStatus": "DONE"
+  },
+  {
+    "id": "FACT_VN_LEGAL_01",
+    "countryId": "VN",
+    "category": "LEGAL",
+    "text": "Pháp luật Việt Nam phân định rạch ròi giữa 'Giảm thời hạn chấp hành án phạt tù' (xét định kỳ theo xếp loại cải tạo) và 'Đặc xá' (đặc ân do Chủ tịch nước quyết định vào dịp lễ lớn).",
+    "referenceDate": "2019-06-14",
+    "status": "verified",
+    "sourceIds": [
+      "VN_LAW_41_2019"
+    ],
+    "displaySlot": "SPAWN",
+    "collectionStatus": "DONE"
+  },
+  {
+    "id": "FACT_SV_POP_01",
+    "countryId": "SV",
+    "category": "POPULATION",
+    "text": "World Prison Brief ghi nhận El Salvador có 109.519 người bị giam giữ (1.659/100.000 dân, công suất 162,8%) vào tháng 03/2024; báo cáo SSPAS 11/2025 ước tính tăng lên 1.894/100.000 dân.",
+    "referenceDate": "2024-03 / 2025-11",
+    "status": "verified",
+    "sourceIds": [
+      "WPB",
+      "SSPAS_2025"
+    ],
+    "displaySlot": "SPAWN",
+    "collectionStatus": "DONE"
+  },
+  {
+    "id": "FACT_SV_LIFE_01",
+    "countryId": "SV",
+    "category": "PRISON_LIFE",
+    "text": "Báo cáo IACHR 2025 ghi nhận tình trạng khẩn cấp duy trì từ tháng 03/2022 kéo theo hạn chế nghiêm trọng liên lạc gia đình, khó tiếp cận luật sư và quá tải nặng tại các trại thông thường.",
+    "referenceDate": "2025",
+    "status": "verified",
+    "sourceIds": [
+      "IACHR_2025"
+    ],
+    "displaySlot": "COUNTRY_CARD",
+    "collectionStatus": "DONE"
+  },
+  {
+    "id": "FACT_SV_REINT_01",
+    "countryId": "SV",
+    "category": "REINTEGRATION",
+    "text": "Quy mô giam giữ mở rộng nhanh cùng thời gian tạm giam trước xét xử kéo dài tạo ra rào cản lớn cho khả năng tái hòa nhập cộng đồng.",
+    "referenceDate": "2025",
+    "status": "verified",
+    "sourceIds": [
+      "IACHR_2025"
+    ],
+    "displaySlot": "COUNTRY_CARD",
+    "collectionStatus": "DONE"
+  },
+  {
+    "id": "FACT_SV_LEGAL_01",
+    "countryId": "SV",
+    "category": "LEGAL",
+    "text": "Báo cáo IACHR 2025 lưu ý việc duy trì Điều 79-A dưới tình trạng khẩn cấp dẫn đến gia tăng tạm giam trước xét xử và nhiều quan ngại về bảo đảm tố tụng.",
+    "referenceDate": "2025",
+    "status": "verified",
+    "sourceIds": [
+      "IACHR_2025"
+    ],
+    "displaySlot": "SPAWN",
+    "collectionStatus": "DONE"
+  },
+  {
+    "id": "FACT_NO_POP_01",
+    "countryId": "NO",
+    "category": "POPULATION",
+    "text": "Na Uy có 3.071 người bị giam giữ (tỷ lệ 54/100.000 dân) tại mốc 31/10/2026 và mức sử dụng công suất 81,1% tại mốc 31/01/2025.",
+    "referenceDate": "2026-10-31",
+    "status": "verified",
+    "sourceIds": [
+      "WPB",
+      "NCS"
+    ],
+    "displaySlot": "SPAWN",
+    "collectionStatus": "DONE"
+  },
+  {
+    "id": "FACT_NO_LIFE_01",
+    "countryId": "NO",
+    "category": "PRISON_LIFE",
+    "text": "Na Uy áp dụng Nguyên tắc Bình thường hóa và Mô hình Nhập khẩu (Import Model): dịch vụ y tế, giáo dục và thư viện trong trại do cơ quan cộng đồng cung cấp.",
+    "referenceDate": "2026",
+    "status": "verified",
+    "sourceIds": [
+      "NCS"
+    ],
+    "displaySlot": "COUNTRY_CARD",
+    "collectionStatus": "DONE"
+  },
+  {
+    "id": "FACT_NO_REINT_01",
+    "countryId": "NO",
+    "category": "REINTEGRATION",
+    "text": "Nghiên cứu KRUS (12/2020) trên 22.068 người được thả giai đoạn 2015–2018 ghi nhận tỷ lệ tái giam giữ với bản án mới sau 2 năm là 22,9% ở nam và 13,4% ở nữ.",
+    "referenceDate": "2020-12-01",
+    "status": "verified",
+    "sourceIds": [
+      "KRUS_2020"
+    ],
+    "displaySlot": "COUNTRY_CARD",
+    "collectionStatus": "DONE"
+  },
+  {
+    "id": "FACT_NO_LEGAL_01",
+    "countryId": "NO",
+    "category": "LEGAL",
+    "text": "Mô hình Tiến trình Thụ án của Na Uy cho phép phạm nhân chuyển dần từ cơ sở an ninh cao sang cơ sở an ninh thấp, nhà trung chuyển (halfway house) và thi hành án cộng đồng.",
+    "referenceDate": "2026",
+    "status": "verified",
+    "sourceIds": [
+      "NCS"
+    ],
+    "displaySlot": "SPAWN",
+    "collectionStatus": "DONE"
+  },
+  {
+    "id": "FACT_US_LIFE_02",
+    "countryId": "US",
+    "category": "PRISON_LIFE",
+    "text": "Lương lao động tù nhân tại Mỹ thường rất thấp (khoảng $0,12–$0,52/giờ ở trại liên bang, có bang $0), tạo áp lực lớn khi mua đồ commissary hoặc gọi điện.",
+    "referenceDate": "2023-2024",
+    "status": "estimated",
+    "sourceIds": [
+      "BOP",
+      "PPI_US"
+    ],
+    "displaySlot": "FACT_OF_MONTH",
+    "collectionStatus": "TO_VERIFY"
+  },
+  {
+    "id": "FACT_US_LIFE_03",
+    "countryId": "US",
+    "category": "PRISON_LIFE",
+    "text": "Bệnh lý mãn tính là nguyên nhân tử vong hàng đầu tại nhà tù Mỹ; nhiều bang vẫn thu phí đồng chi trả khám bệnh (co-pay) dù thu nhập trong trại rất thấp.",
+    "referenceDate": "2022-2024",
+    "status": "estimated",
+    "sourceIds": [
+      "BJS_MORTALITY",
+      "PPI_US"
+    ],
+    "displaySlot": "FACT_OF_MONTH",
+    "collectionStatus": "TO_VERIFY"
+  },
+  {
+    "id": "FACT_US_LEGAL_02",
+    "countryId": "US",
+    "category": "LEGAL",
+    "text": "Hệ thống giam giữ Mỹ năm 2023 phân tách rõ: khoảng 1,01 triệu người ở nhà tù tiểu bang, 664.200 người ở local jails và 156.000 người ở nhà tù liên bang.",
+    "referenceDate": "2023",
+    "status": "verified",
+    "sourceIds": [
+      "WPB"
+    ],
+    "displaySlot": "FACT_OF_MONTH",
+    "collectionStatus": "DONE"
+  },
+  {
+    "id": "FACT_US_REINT_02",
+    "countryId": "US",
+    "category": "REINTEGRATION",
+    "text": "Kiểm tra lý lịch tư pháp (background check) khi xin việc và thuê nhà là một trong những rào cản lớn nhất khiến tỷ lệ thất nghiệp của cựu phạm nhân Mỹ tăng cao.",
+    "referenceDate": "2018-2024",
+    "status": "estimated",
+    "sourceIds": [
+      "BJS_2025",
+      "PPI_US"
+    ],
+    "displaySlot": "FACT_OF_MONTH",
+    "collectionStatus": "TO_VERIFY"
+  },
+  {
+    "id": "FACT_VN_LIFE_02",
+    "countryId": "VN",
+    "category": "PRISON_LIFE",
+    "text": "Theo Điều 52 Luật THAHS 2019, phạm nhân cải tạo tốt có thể được kéo dài thời gian gặp thân nhân tới 3 giờ hoặc gặp vợ/chồng tại phòng riêng tối đa 24 giờ.",
+    "referenceDate": "2019-06-14",
+    "status": "verified",
+    "sourceIds": [
+      "VN_LAW_41_2019"
+    ],
+    "displaySlot": "FACT_OF_MONTH",
+    "collectionStatus": "DONE"
+  },
+  {
+    "id": "FACT_VN_LIFE_03",
+    "countryId": "VN",
+    "category": "PRISON_LIFE",
+    "text": "Phạm nhân tại Việt Nam được xếp loại chấp hành án định kỳ (Tốt, Khá, Trung bình, Kém) và có quyền nhận quà tiếp tế, tiền lưu ký theo định mức pháp luật.",
+    "referenceDate": "2020-11-09",
+    "status": "dated",
+    "sourceIds": [
+      "VN_LAW_41_2019",
+      "VN_ND_133_2020"
+    ],
+    "displaySlot": "FACT_OF_MONTH",
+    "collectionStatus": "TO_VERIFY"
+  },
+  {
+    "id": "FACT_VN_LEGAL_02",
+    "countryId": "VN",
+    "category": "LEGAL",
+    "text": "Theo Điều 63 BLHS 2015 (sửa đổi 2017), phạm nhân án tù có thời hạn cần chấp hành tối thiểu 1/3 bản án và có nhiều tiến bộ mới đủ điều kiện xét giảm án lần đầu.",
+    "referenceDate": "2015-11-27",
+    "status": "dated",
+    "sourceIds": [
+      "VN_BLHS_2015"
+    ],
+    "displaySlot": "FACT_OF_MONTH",
+    "collectionStatus": "TO_VERIFY"
+  },
+  {
+    "id": "FACT_VN_REINT_02",
+    "countryId": "VN",
+    "category": "REINTEGRATION",
+    "text": "Quyết định 22/2023/QĐ-TTg mở chính sách vay vốn ưu đãi qua Ngân hàng Chính sách Xã hội hỗ trợ người chấp hành xong án phạt tù học nghề và sản xuất kinh doanh.",
+    "referenceDate": "2023-08-17",
+    "status": "dated",
+    "sourceIds": [
+      "VN_QD_22_2023"
+    ],
+    "displaySlot": "FACT_OF_MONTH",
+    "collectionStatus": "TO_VERIFY"
+  },
+  {
+    "id": "FACT_SV_POP_02",
+    "countryId": "SV",
+    "category": "POPULATION",
+    "text": "Ước tính SSPAS tháng 11/2025 ghi nhận sự chênh lệch lớn tại El Salvador: các trại giam thông thường quá tải tới 387,5% trong khi CECOT đạt 36,4% công suất.",
+    "referenceDate": "2025-11-01",
+    "status": "estimated",
+    "sourceIds": [
+      "SSPAS_2025"
+    ],
+    "displaySlot": "FACT_OF_MONTH",
+    "collectionStatus": "DONE"
+  },
+  {
+    "id": "FACT_SV_LIFE_02",
+    "countryId": "SV",
+    "category": "PRISON_LIFE",
+    "text": "Các báo cáo giám sát nhân quyền ghi nhận nhiều lo ngại về thiếu thuốc, suy dinh dưỡng và hàng trăm ca tử vong trong giam giữ từ khi áp dụng tình trạng khẩn cấp.",
+    "referenceDate": "2022-2025",
+    "status": "estimated",
+    "sourceIds": [
+      "IACHR_2025",
+      "CRISTOSAL_SV"
+    ],
+    "displaySlot": "FACT_OF_MONTH",
+    "collectionStatus": "TO_VERIFY"
+  },
+  {
+    "id": "FACT_SV_LEGAL_02",
+    "countryId": "SV",
+    "category": "LEGAL",
+    "text": "Cải cách tố tụng dưới tình trạng khẩn cấp tại El Salvador cho phép xét xử tập thể hàng trăm bị cáo cùng lúc, làm dấy lên lo ngại từ IACHR về quyền bào chữa.",
+    "referenceDate": "2023-2025",
+    "status": "estimated",
+    "sourceIds": [
+      "IACHR_2025"
+    ],
+    "displaySlot": "FACT_OF_MONTH",
+    "collectionStatus": "TO_VERIFY"
+  },
+  {
+    "id": "FACT_SV_REINT_02",
+    "countryId": "SV",
+    "category": "REINTEGRATION",
+    "text": "Việc hạn chế liên lạc gia đình kéo dài và khó tiếp cận thông tin pháp lý tạo rào cản nặng nề cho người bị giam giữ tại El Salvador khi trở lại cộng đồng.",
+    "referenceDate": "2025",
+    "status": "estimated",
+    "sourceIds": [
+      "IACHR_2025",
+      "SSPAS_2025"
+    ],
+    "displaySlot": "FACT_OF_MONTH",
+    "collectionStatus": "TO_VERIFY"
+  },
+  {
+    "id": "FACT_NO_POP_02",
+    "countryId": "NO",
+    "category": "POPULATION",
+    "text": "Tại mốc 31/10/2026, 31,0% phạm nhân ở Na Uy mang quốc tịch nước ngoài và 29,8% đang trong diện tạm giam — hai thách thức lớn của hệ thống cải huấn nước này.",
+    "referenceDate": "2026-10-31",
+    "status": "verified",
+    "sourceIds": [
+      "WPB"
+    ],
+    "displaySlot": "FACT_OF_MONTH",
+    "collectionStatus": "DONE"
+  },
+  {
+    "id": "FACT_NO_LIFE_02",
+    "countryId": "NO",
+    "category": "PRISON_LIFE",
+    "text": "Phạm nhân tham gia lao động hoặc học tập tại Na Uy nhận phụ cấp ngày (dagpenger) và tại nhiều cơ sở được tự mua thực phẩm nấu ăn để giữ kỹ năng sống độc lập.",
+    "referenceDate": "2024-2026",
+    "status": "estimated",
+    "sourceIds": [
+      "NCS"
+    ],
+    "displaySlot": "FACT_OF_MONTH",
+    "collectionStatus": "TO_VERIFY"
+  },
+  {
+    "id": "FACT_NO_LEGAL_02",
+    "countryId": "NO",
+    "category": "LEGAL",
+    "text": "Lộ trình cải huấn tại Na Uy cho phép phạm nhân đủ điều kiện an ninh chuyển dần sang trại mở, nhà trung chuyển (halfway house) hoặc giám sát điện tử cộng đồng.",
+    "referenceDate": "2026",
+    "status": "verified",
+    "sourceIds": [
+      "NCS"
+    ],
+    "displaySlot": "FACT_OF_MONTH",
+    "collectionStatus": "DONE"
+  },
+  {
+    "id": "FACT_NO_REINT_02",
+    "countryId": "NO",
+    "category": "REINTEGRATION",
+    "text": "Theo mô hình bảo lãnh tái hòa nhập tại Na Uy, cơ quan phúc lợi NAV phối hợp ngay trước ngày mãn hạn để hỗ trợ nhà ở, đào tạo nghề và việc làm cho công dân.",
+    "referenceDate": "2026",
+    "status": "estimated",
+    "sourceIds": [
+      "NCS",
+      "NAV_NO"
+    ],
+    "displaySlot": "FACT_OF_MONTH",
+    "collectionStatus": "TO_VERIFY"
+  },
+  {
+    "id": "FACT_US_POP_02",
+    "countryId": "US",
+    "category": "POPULATION",
+    "text": "Năm 2023, người tạm giam chờ xét xử chiếm 25,5% tổng số người bị giam giữ tại Mỹ, còn phạm nhân nữ chiếm 9,8%.",
+    "referenceDate": "2023",
+    "status": "verified",
+    "sourceIds": [
+      "WPB"
+    ],
+    "displaySlot": "FACT_OF_MONTH",
+    "collectionStatus": "DONE"
+  },
+  {
+    "id": "FACT_US_POP_03",
+    "countryId": "US",
+    "category": "POPULATION",
+    "text": "Công suất sử dụng trung bình tại Mỹ đạt 86,1% (mốc 2022), song tình trạng quá tải chênh lệch rất lớn giữa từng tiểu bang và trại tạm giam địa phương.",
+    "referenceDate": "2022",
+    "status": "dated",
+    "sourceIds": [
+      "WPB"
+    ],
+    "displaySlot": "FACT_OF_MONTH",
+    "collectionStatus": "DONE"
+  },
+  {
+    "id": "FACT_US_LEGAL_03",
+    "countryId": "US",
+    "category": "LEGAL",
+    "text": "Quy định biệt giam và parole tại Mỹ phân hóa mạnh theo bang: khoảng 16 bang thu hẹp hoặc bãi bỏ parole tùy nghi, còn New York giới hạn biệt giam 15 ngày.",
+    "referenceDate": "2022-2024",
+    "status": "estimated",
+    "sourceIds": [
+      "BOP",
+      "PPI_US"
+    ],
+    "displaySlot": "FACT_OF_MONTH",
+    "collectionStatus": "TO_VERIFY"
+  },
+  {
+    "id": "FACT_US_REINT_03",
+    "countryId": "US",
+    "category": "REINTEGRATION",
+    "text": "Theo nghiên cứu BJS tại 34 bang, tỷ lệ bị bắt lại của người rời nhà tù tiểu bang đã đạt 62% chỉ sau 3 năm, trước khi tăng lên 71% ở mốc 5 năm.",
+    "referenceDate": "2012-2017",
+    "status": "verified",
+    "sourceIds": [
+      "BJS_2025"
+    ],
+    "displaySlot": "FACT_OF_MONTH",
+    "collectionStatus": "DONE"
+  },
+  {
+    "id": "FACT_VN_POP_02",
+    "countryId": "VN",
+    "category": "POPULATION",
+    "text": "Theo thống kê World Prison Brief (mốc 2019), phạm nhân nữ chiếm 12,1% tổng số người bị giam giữ tại Việt Nam — tỷ lệ cao nhất trong 4 quốc gia đối chiếu.",
+    "referenceDate": "2019",
+    "status": "dated",
+    "sourceIds": [
+      "WPB"
+    ],
+    "displaySlot": "FACT_OF_MONTH",
+    "collectionStatus": "DONE"
+  },
+  {
+    "id": "FACT_VN_POP_03",
+    "countryId": "VN",
+    "category": "POPULATION",
+    "text": "Tỷ lệ tạm giam chờ xét xử tại Việt Nam ở mức 11,5% (WPB 06/2022), thấp hơn đáng kể so với Mỹ (25,5%, 2023) và Na Uy (29,8%, 10/2026).",
+    "referenceDate": "2022-06",
+    "status": "verified",
+    "sourceIds": [
+      "WPB"
+    ],
+    "displaySlot": "FACT_OF_MONTH",
+    "collectionStatus": "DONE"
+  },
+  {
+    "id": "FACT_VN_LEGAL_03",
+    "countryId": "VN",
+    "category": "LEGAL",
+    "text": "Theo Điều 43 Luật Thi hành án hình sự 2019, hình thức kỷ luật giam tại buồng kỷ luật đối với phạm nhân vi phạm nội quy có thời hạn tối đa 10 ngày mỗi lần.",
+    "referenceDate": "2019-06-14",
+    "status": "estimated",
+    "sourceIds": [
+      "VN_LAW_41_2019"
+    ],
+    "displaySlot": "FACT_OF_MONTH",
+    "collectionStatus": "TO_VERIFY"
+  },
+  {
+    "id": "FACT_VN_REINT_03",
+    "countryId": "VN",
+    "category": "REINTEGRATION",
+    "text": "Theo Điều 70 Bộ luật Hình sự 2015, người chấp hành xong án phạt tù được đương nhiên xóa án tích sau thời hạn từ 1 đến 5 năm tùy mức án nếu không phạm tội mới.",
+    "referenceDate": "2015-11-27",
+    "status": "estimated",
+    "sourceIds": [
+      "VN_BLHS_2015"
+    ],
+    "displaySlot": "FACT_OF_MONTH",
+    "collectionStatus": "TO_VERIFY"
+  },
+  {
+    "id": "FACT_SV_POP_03",
+    "countryId": "SV",
+    "category": "POPULATION",
+    "text": "Trước tình trạng khẩn cấp năm 2022, số liệu World Prison Brief (03/2021) ghi nhận El Salvador có 23,1% người tạm giam chờ xét xử và 7,4% phạm nhân nữ.",
+    "referenceDate": "2021-03",
+    "status": "dated",
+    "sourceIds": [
+      "WPB"
+    ],
+    "displaySlot": "FACT_OF_MONTH",
+    "collectionStatus": "DONE"
+  },
+  {
+    "id": "FACT_SV_LIFE_03",
+    "countryId": "SV",
+    "category": "PRISON_LIFE",
+    "text": "Theo giám sát IACHR (2025), việc đình chỉ liên lạc với thân nhân và luật sư tại El Salvador áp dụng nghiêm ngặt nhất với nhóm bị bắt trong chiến dịch chống băng đảng.",
+    "referenceDate": "2025",
+    "status": "verified",
+    "sourceIds": [
+      "IACHR_2025"
+    ],
+    "displaySlot": "FACT_OF_MONTH",
+    "collectionStatus": "DONE"
+  },
+  {
+    "id": "FACT_SV_LEGAL_03",
+    "countryId": "SV",
+    "category": "LEGAL",
+    "text": "Chế độ khẩn cấp (Régimen de Excepción) được El Salvador áp dụng từ tháng 03/2022 đã mở rộng mạnh quyền bắt giữ và kéo dài giam giữ trước xét xử.",
+    "referenceDate": "2022-03",
+    "status": "verified",
+    "sourceIds": [
+      "IACHR_2025"
+    ],
+    "displaySlot": "FACT_OF_MONTH",
+    "collectionStatus": "DONE"
+  },
+  {
+    "id": "FACT_SV_REINT_03",
+    "countryId": "SV",
+    "category": "REINTEGRATION",
+    "text": "Theo báo cáo giám sát IACHR (2025), người được trả tự do có điều kiện tại El Salvador vẫn đối mặt với rào cản hồ sơ lý lịch và nguy cơ bị tái bắt giữ.",
+    "referenceDate": "2025",
+    "status": "estimated",
+    "sourceIds": [
+      "IACHR_2025"
+    ],
+    "displaySlot": "FACT_OF_MONTH",
+    "collectionStatus": "TO_VERIFY"
+  },
+  {
+    "id": "FACT_NO_POP_03",
+    "countryId": "NO",
+    "category": "POPULATION",
+    "text": "Tính đến 31/10/2026, Na Uy chỉ có 3.071 người bị giam giữ trên toàn quốc, trong đó phạm nhân nữ chiếm 5,5% — mức thấp nhất trong 4 nước đối chiếu.",
+    "referenceDate": "2026-10-31",
+    "status": "verified",
+    "sourceIds": [
+      "WPB"
+    ],
+    "displaySlot": "FACT_OF_MONTH",
+    "collectionStatus": "DONE"
+  },
+  {
+    "id": "FACT_NO_LIFE_03",
+    "countryId": "NO",
+    "category": "PRISON_LIFE",
+    "text": "Theo Nguyên tắc Bình thường hóa của Kriminalomsorgen, hình phạt chính là tước quyền tự do; việc hạn chế liên hệ gia đình chỉ áp dụng khi có căn cứ an ninh cụ thể.",
+    "referenceDate": "2026",
+    "status": "verified",
+    "sourceIds": [
+      "NCS"
+    ],
+    "displaySlot": "FACT_OF_MONTH",
+    "collectionStatus": "DONE"
+  },
+  {
+    "id": "FACT_NO_LEGAL_03",
+    "countryId": "NO",
+    "category": "LEGAL",
+    "text": "Theo Đạo luật Thi hành án Na Uy, phạm nhân thường có thể được xem xét thả sớm có điều kiện (prøveløslatelse) sau khi chấp hành 2/3 bản án (tối thiểu 60 ngày).",
+    "referenceDate": "2026",
+    "status": "estimated",
+    "sourceIds": [
+      "NCS"
+    ],
+    "displaySlot": "FACT_OF_MONTH",
+    "collectionStatus": "TO_VERIFY"
+  },
+  {
+    "id": "FACT_NO_REINT_03",
+    "countryId": "NO",
+    "category": "REINTEGRATION",
+    "text": "Nghiên cứu KRUS (2020) cho thấy tỷ lệ tái giam giữ sau 2 năm ở Na Uy giảm dần theo từng năm thả: 31,1% (nhóm 2015), 26,7% (nhóm 2016) và 16,4% (nhóm 2017).",
+    "referenceDate": "2020-12",
+    "status": "verified",
+    "sourceIds": [
+      "KRUS_2020"
+    ],
+    "displaySlot": "FACT_OF_MONTH",
+    "collectionStatus": "DONE"
+  }
+]

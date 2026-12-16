@@ -5,6 +5,10 @@
     "priority": "MANDATORY",
     "weight": 80,
     "oneTime": true,
+    "tags": [
+      "VIOLENCE",
+      "SURVIVAL"
+    ],
     "conditions": {
       "allOf": [
         {
@@ -53,6 +57,10 @@
     "priority": "HIGH",
     "weight": 75,
     "oneTime": true,
+    "tags": [
+      "HUMANE_CARE",
+      "NORMATIVE_REHAB"
+    ],
     "conditions": {
       "allOf": [
         {
@@ -96,6 +104,11 @@
     "priority": "NORMAL",
     "weight": 60,
     "oneTime": true,
+    "tags": [
+      "EDUCATION",
+      "VOCATIONAL_TRAINING",
+      "PROGRESSION"
+    ],
     "conditions": {
       "allOf": [
         {
@@ -143,6 +156,9 @@
     "priority": "HIGH",
     "weight": 70,
     "oneTime": true,
+    "tags": [
+      "DISCIPLINE_REHAB"
+    ],
     "conditions": {
       "allOf": [
         {
@@ -187,6 +203,9 @@
     "weight": 40,
     "oneTime": false,
     "cooldownMonths": 6,
+    "tags": [
+      "SURVIVAL"
+    ],
     "conditions": {
       "allOf": [
         {
@@ -239,6 +258,10 @@
     "weight": 55,
     "oneTime": false,
     "cooldownMonths": 6,
+    "tags": [
+      "SURVIVAL",
+      "HUMANE_CARE"
+    ],
     "conditions": {
       "allOf": [
         {
@@ -279,6 +302,9 @@
     "weight": 45,
     "oneTime": false,
     "cooldownMonths": 6,
+    "tags": [
+      "LABOR"
+    ],
     "conditions": {
       "allOf": [
         {
@@ -319,6 +345,10 @@
     "weight": 50,
     "oneTime": false,
     "cooldownMonths": 6,
+    "tags": [
+      "LABOR",
+      "DISCIPLINE_REHAB"
+    ],
     "conditions": {
       "allOf": [
         {
@@ -367,6 +397,10 @@
     "weight": 55,
     "oneTime": false,
     "cooldownMonths": 12,
+    "tags": [
+      "FAMILY_VISIT",
+      "FAMILY_REUNION"
+    ],
     "conditions": {
       "allOf": [
         {
@@ -415,6 +449,9 @@
     "priority": "HIGH",
     "weight": 35,
     "oneTime": true,
+    "tags": [
+      "EXTREME_ISOLATION"
+    ],
     "conditions": {
       "allOf": [
         {
@@ -463,6 +500,10 @@
     "priority": "HIGH",
     "weight": 50,
     "oneTime": true,
+    "tags": [
+      "GANG",
+      "GANG_PRESSURE"
+    ],
     "conditions": {
       "allOf": [
         {
@@ -513,6 +554,11 @@
     "priority": "HIGH",
     "weight": 40,
     "oneTime": true,
+    "tags": [
+      "GANG",
+      "GANG_WAR",
+      "VIOLENCE"
+    ],
     "conditions": {
       "allOf": [
         {
@@ -568,6 +614,10 @@
     "priority": "HIGH",
     "weight": 30,
     "oneTime": true,
+    "tags": [
+      "GANG",
+      "GANG_WAR"
+    ],
     "conditions": {
       "allOf": [
         {
@@ -624,6 +674,9 @@
     "weight": 40,
     "oneTime": false,
     "cooldownMonths": 6,
+    "tags": [
+      "CONTRABAND"
+    ],
     "conditions": {
       "allOf": [
         {
@@ -669,6 +722,11 @@
     "weight": 30,
     "oneTime": false,
     "cooldownMonths": 12,
+    "tags": [
+      "VIOLENCE",
+      "VIOLENT_OUTBREAK",
+      "PRISON_STRIKE"
+    ],
     "conditions": {
       "allOf": [
         {
@@ -716,6 +774,10 @@
     "priority": "NORMAL",
     "weight": 55,
     "oneTime": true,
+    "tags": [
+      "STATE_AMNESTY",
+      "DISCIPLINE_REHAB"
+    ],
     "conditions": {
       "allOf": [
         {
@@ -749,6 +811,10 @@
     "priority": "MANDATORY",
     "weight": 60,
     "oneTime": true,
+    "tags": [
+      "STATE_AMNESTY",
+      "DISCIPLINE_REHAB"
+    ],
     "conditions": {
       "allOf": [
         {
@@ -788,6 +854,11 @@
     "priority": "NORMAL",
     "weight": 55,
     "oneTime": true,
+    "tags": [
+      "EDUCATION",
+      "VOCATIONAL_TRAINING",
+      "PROGRESSION"
+    ],
     "conditions": {
       "allOf": [
         {
@@ -833,6 +904,11 @@
     "weight": 30,
     "oneTime": false,
     "cooldownMonths": 12,
+    "tags": [
+      "MILITARY_CONTROL",
+      "EXTREME_ISOLATION",
+      "SURVIVAL"
+    ],
     "conditions": {
       "allOf": [
         {
@@ -863,6 +939,10 @@
     "priority": "NORMAL",
     "weight": 35,
     "oneTime": true,
+    "tags": [
+      "GANG",
+      "DISCIPLINE_REHAB"
+    ],
     "conditions": {
       "anyOf": [
         {
@@ -914,6 +994,10 @@
     "priority": "MANDATORY",
     "weight": 60,
     "oneTime": true,
+    "tags": [
+      "VIOLENCE",
+      "GANG"
+    ],
     "conditions": {
       "allOf": [
         {
@@ -954,6 +1038,9 @@
     "priority": "HIGH",
     "weight": 40,
     "oneTime": true,
+    "tags": [
+      "LEGAL_APPEAL"
+    ],
     "conditions": {
       "allOf": [
         {
@@ -1005,6 +1092,9 @@
     "priority": "NORMAL",
     "weight": 20,
     "oneTime": true,
+    "tags": [
+      "SURVIVAL"
+    ],
     "conditions": {
       "allOf": [
         {
@@ -1054,6 +1144,9 @@
     "priority": "HIGH",
     "weight": 90,
     "oneTime": true,
+    "tags": [
+      "REINTEGRATION"
+    ],
     "conditions": {
       "allOf": [
         {
@@ -1093,6 +1186,9 @@
     "weight": 60,
     "oneTime": false,
     "cooldownMonths": 12,
+    "tags": [
+      "REINTEGRATION"
+    ],
     "conditions": {
       "anyOf": [
         {
@@ -1136,6 +1232,9 @@
     "priority": "NORMAL",
     "weight": 65,
     "oneTime": true,
+    "tags": [
+      "REINTEGRATION"
+    ],
     "conditions": {
       "allOf": [
         {
@@ -1178,6 +1277,10 @@
     "priority": "NORMAL",
     "weight": 50,
     "oneTime": true,
+    "tags": [
+      "FAMILY_REUNION",
+      "REINTEGRATION"
+    ],
     "conditions": {
       "allOf": [
         {
@@ -1222,6 +1325,9 @@
     "weight": 55,
     "oneTime": false,
     "cooldownMonths": 6,
+    "tags": [
+      "REINTEGRATION"
+    ],
     "conditions": {
       "allOf": [
         {
@@ -1262,6 +1368,9 @@
     "priority": "NORMAL",
     "weight": 45,
     "oneTime": true,
+    "tags": [
+      "REINTEGRATION"
+    ],
     "conditions": {
       "allOf": [
         {
@@ -1300,6 +1409,10 @@
     "priority": "NORMAL",
     "weight": 50,
     "oneTime": true,
+    "tags": [
+      "REINTEGRATION",
+      "VOCATIONAL_TRAINING"
+    ],
     "conditions": {
       "allOf": [
         {
@@ -1342,6 +1455,10 @@
     "weight": 100,
     "oneTime": false,
     "cooldownMonths": 6,
+    "tags": [
+      "SURVIVAL",
+      "EXTREME_ISOLATION"
+    ],
     "conditions": {
       "allOf": [
         {
@@ -1384,6 +1501,9 @@
     "weight": 100,
     "oneTime": false,
     "cooldownMonths": 6,
+    "tags": [
+      "SURVIVAL"
+    ],
     "conditions": {
       "allOf": [
         {
@@ -1421,6 +1541,10 @@
     "priority": "HIGH",
     "weight": 70,
     "oneTime": true,
+    "tags": [
+      "VIOLENCE",
+      "GANG_PRESSURE"
+    ],
     "conditions": {
       "allOf": [
         {
@@ -1466,6 +1590,10 @@
     "weight": 50,
     "oneTime": false,
     "cooldownMonths": 12,
+    "tags": [
+      "FAMILY_VISIT",
+      "FAMILY_REUNION"
+    ],
     "conditions": {
       "allOf": [
         {
@@ -1503,6 +1631,9 @@
     "priority": "NORMAL",
     "weight": 45,
     "oneTime": true,
+    "tags": [
+      "SURVIVAL"
+    ],
     "conditions": {
       "allOf": [
         {
@@ -1540,6 +1671,10 @@
     "priority": "NORMAL",
     "weight": 40,
     "oneTime": true,
+    "tags": [
+      "DISCIPLINE_REHAB",
+      "HUMANE_CARE"
+    ],
     "conditions": {
       "allOf": [
         {
@@ -1578,6 +1713,10 @@
     "priority": "MANDATORY",
     "weight": 100,
     "oneTime": true,
+    "tags": [
+      "PROGRESSION",
+      "REINTEGRATION"
+    ],
     "conditions": {
       "allOf": [
         {
@@ -1607,6 +1746,9 @@
     "priority": "MANDATORY",
     "weight": 100,
     "oneTime": true,
+    "tags": [
+      "REINTEGRATION"
+    ],
     "conditions": {
       "allOf": [
         {

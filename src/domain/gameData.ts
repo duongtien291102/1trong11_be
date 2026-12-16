@@ -1,3 +1,22 @@
+export interface FactItem {
+  id: string
+  countryId: 'US' | 'VN' | 'SV' | 'NO'
+  category: 'POPULATION' | 'PRISON_LIFE' | 'REINTEGRATION' | 'LEGAL'
+  text: string
+  referenceDate: string
+  status: string
+  sourceIds: string[]
+  displaySlot: string
+  collectionStatus: 'DONE'
+}
+
+export interface EndingItem {
+  id: string
+  title: string
+  variants: string[]
+  summary: string
+}
+
 export interface CatalogPayload {
   version: '2.3'
   countries: unknown[]
@@ -5,6 +24,8 @@ export interface CatalogPayload {
   events: unknown[]
   micros: unknown[]
   sources: unknown[]
+  facts: FactItem[]
+  endings: EndingItem[]
   policy: Record<string, unknown>
 }
 
@@ -19,6 +40,32 @@ export function isValidSaveId(id: string): boolean {
 
 export function isValidSaveToken(token: string): boolean {
   return SAVE_TOKEN_PATTERN.test(token)
+}
+
+export function filterDoneFacts(rawFacts: unknown[]): FactItem[] {
+  return rawFacts.filter((item): item is FactItem => {
+    if (!item || typeof item !== 'object') return false
+    const record = item as Record<string, unknown>
+    return record.collectionStatus === 'DONE'
+  })
+}
+
+export function validateCatalogPayload(payload: CatalogPayload): void {
+  if (payload.countries.length !== 4) throw new Error('Invalid countries count')
+  if (payload.crimes.length !== 30) throw new Error('Invalid crimes count')
+  if (payload.events.length !== 38) throw new Error('Invalid events count')
+  for (const ev of payload.events) {
+    if (!ev || typeof ev !== 'object' || !Array.isArray((ev as Record<string, unknown>).tags)) {
+      throw new Error('Event missing tags array')
+    }
+  }
+  if (payload.micros.length !== 12) throw new Error('Invalid micros count')
+  if (payload.sources.length !== 18) throw new Error('Invalid sources count')
+  if (payload.facts.length === 0 || payload.facts.some(f => f.collectionStatus !== 'DONE')) {
+    throw new Error('Invalid facts payload')
+  }
+  if (payload.endings.length !== 6) throw new Error('Invalid endings count')
+  if (!payload.policy || typeof payload.policy !== 'object') throw new Error('Invalid policy')
 }
 
 export function validateSavePayload(raw: unknown): raw is Record<string, unknown> {

@@ -1,0 +1,41 @@
+[
+  {
+    "id": "REHABILITATED",
+    "title": "Hoàn lương thành công (Rehabilitated Citizen)",
+    "variants": [
+      "Tái hòa nhập vững vàng (sanity >= 40 && funds >= 100)",
+      "Tái hòa nhập chật vật"
+    ],
+    "summary": "Người chơi vượt qua rào cản mặc cảm, tái hòa nhập vững chắc, xây dựng lại công việc và cuộc sống đời thường."
+  },
+  {
+    "id": "EXONERATED",
+    "title": "Án oan được minh oan (Exonerated & Vindicated)",
+    "variants": [],
+    "summary": "Bản án bị hủy bỏ, nhà nước bồi thường tổn thất danh dự và tự do, được xã hội đón nhận với tư cách nạn nhân kiên cường của nền tư pháp."
+  },
+  {
+    "id": "KINGPIN",
+    "title": "Ông trùm trong song sắt (Prison Kingpin)",
+    "variants": [],
+    "summary": "Không cần quay về xã hội, người chơi thống trị toàn bộ thế giới ngầm trong nhà tù, biến buồng giam thành đế chế ngầm bất khả xâm phạm."
+  },
+  {
+    "id": "ESCAPED",
+    "title": "Kẻ đào tẩu (Fugitive of Justice)",
+    "variants": [],
+    "summary": "Trốn thoát ngoạn mục khỏi hệ thống an ninh trại giam, vĩnh viễn sống dưới danh tính giả ở một vùng đất mới ngoài vòng pháp luật."
+  },
+  {
+    "id": "RECIDIVIST",
+    "title": "Ngựa quen đường cũ (Recidivist Return)",
+    "variants": [],
+    "summary": "Không thắng nổi định kiến và sự túng quẫn ngoài xã hội, người chơi nhanh chóng bị bắt giữ trở lại và chịu mức án tăng nặng."
+  },
+  {
+    "id": "DECEASED",
+    "title": "Bỏ mạng sau song sắt (Perished Behind Bars)",
+    "variants": [],
+    "summary": "Tên của người chơi trở thành một con số thống kê lạnh lùng trong báo cáo thường niên của Cục Quản lý Trại giam."
+  }
+]

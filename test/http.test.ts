@@ -57,17 +57,25 @@ test('GET /api/health and GET /api/catalog return canonical v2.3 data', async ()
       version: string
       countries: unknown[]
       crimes: unknown[]
-      events: unknown[]
+      events: Array<{ tags?: unknown }>
       micros: unknown[]
       sources: unknown[]
+      facts: Array<{ collectionStatus: string }>
+      endings: Array<{ id: string }>
       policy: Record<string, unknown>
+      tuningNotes?: unknown
     }
     assert.equal(catalog.version, '2.3')
     assert.equal(catalog.countries.length, 4)
     assert.equal(catalog.crimes.length, 30)
     assert.equal(catalog.events.length, 38)
+    assert.ok(catalog.events.every(e => Array.isArray(e.tags)))
     assert.equal(catalog.micros.length, 12)
-    assert.equal(catalog.sources.length, 8)
+    assert.equal(catalog.sources.length, 18)
+    assert.equal(catalog.facts.length, 32)
+    assert.ok(catalog.facts.every(f => f.collectionStatus === 'DONE'))
+    assert.equal(catalog.endings.length, 6)
+    assert.equal('tuningNotes' in catalog, false)
     assert.ok(catalog.policy.default)
   } finally {
     await server.close()

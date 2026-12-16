@@ -9,6 +9,7 @@
     "dev": "tsx watch src/main.ts",
     "build": "tsc",
     "start": "node dist/main.js",
+    "validate:data": "node scripts/validate-data.mjs",
     "test": "tsx --test \"test/**/*.test.ts\""
   },
   "devDependencies": {

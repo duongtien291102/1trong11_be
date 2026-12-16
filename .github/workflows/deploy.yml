@@ -17,9 +17,10 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Install, Test & Build on Runner
+      - name: Install, Validate Data, Test & Build on Runner
         run: |
           npm install
+          npm run validate:data
           npm test
           npm run build
 

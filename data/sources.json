@@ -3,48 +3,162 @@
     "id": "WPB",
     "name": "World Prison Brief (Institute for Crime & Justice Policy Research)",
     "url": "https://www.prisonstudies.org/",
-    "accessDate": "2026-12-16"
+    "countryScope": "ALL",
+    "reliability": "high",
+    "accessDate": "2026-12-16",
+    "status": "VERIFIED"
   },
   {
     "id": "BJS_2025",
     "name": "Bureau of Justice Statistics (US Department of Justice)",
     "url": "https://bjs.ojp.gov/",
-    "accessDate": "2026-12-16"
+    "countryScope": "US",
+    "reliability": "high",
+    "accessDate": "2026-12-16",
+    "status": "VERIFIED"
   },
   {
     "id": "BOP",
     "name": "Federal Bureau of Prisons (Sentencing Reform Act 1984)",
     "url": "https://www.bop.gov/",
-    "accessDate": "2026-12-16"
+    "countryScope": "US",
+    "reliability": "high",
+    "accessDate": "2026-12-16",
+    "status": "VERIFIED"
   },
   {
     "id": "VN_LAW_41_2019",
-    "name": "Luật Thi hành án hình sự số 41/2019/QH14 & BLHS 2015",
+    "name": "Luật Thi hành án hình sự số 41/2019/QH14",
     "url": "https://vbpl.vn/",
-    "accessDate": "2026-12-16"
+    "countryScope": "VN",
+    "reliability": "high",
+    "accessDate": "2026-12-16",
+    "status": "VERIFIED"
   },
   {
     "id": "SSPAS_2025",
     "name": "Servicio Social Pasionista (Báo cáo ước tính giam giữ El Salvador)",
     "url": "https://sspas.org.sv/",
-    "accessDate": "2026-12-16"
+    "countryScope": "SV",
+    "reliability": "medium",
+    "accessDate": "2026-12-16",
+    "status": "VERIFIED"
   },
   {
     "id": "IACHR_2025",
     "name": "Inter-American Commission on Human Rights (Báo cáo Tình trạng khẩn cấp El Salvador)",
     "url": "https://www.oas.org/en/iachr/",
-    "accessDate": "2026-12-16"
+    "countryScope": "SV",
+    "reliability": "high",
+    "accessDate": "2026-12-16",
+    "status": "VERIFIED"
   },
   {
     "id": "NCS",
     "name": "Kriminalomsorgen (Norwegian Correctional Service)",
     "url": "https://www.kriminalomsorgen.no/",
-    "accessDate": "2026-12-16"
+    "countryScope": "NO",
+    "reliability": "high",
+    "accessDate": "2026-12-16",
+    "status": "VERIFIED"
   },
   {
     "id": "KRUS_2020",
     "name": "Kriminalomsorgens høgskole og utdanningssenter KRUS (Nghiên cứu tái phạm 12/2020)",
     "url": "https://www.krus.no/",
-    "accessDate": "2026-12-16"
+    "countryScope": "NO",
+    "reliability": "high",
+    "accessDate": "2026-12-16",
+    "status": "VERIFIED"
+  },
+  {
+    "id": "UNODC",
+    "name": "United Nations Office on Drugs and Crime (dataUNODC)",
+    "url": "https://dataunodc.un.org/",
+    "countryScope": "ALL",
+    "reliability": "high",
+    "accessDate": null,
+    "status": "CANDIDATE"
+  },
+  {
+    "id": "PPI_US",
+    "name": "Prison Policy Initiative",
+    "url": "https://www.prisonpolicy.org/",
+    "countryScope": "US",
+    "reliability": "medium",
+    "accessDate": null,
+    "status": "CANDIDATE"
+  },
+  {
+    "id": "VN_BLHS_2015",
+    "name": "Bộ luật Hình sự 2015 (sửa đổi 2017) & Luật Đặc xá 2018",
+    "url": "https://vbpl.vn/",
+    "countryScope": "VN",
+    "reliability": "high",
+    "accessDate": null,
+    "status": "CANDIDATE"
+  },
+  {
+    "id": "VN_QD_22_2023",
+    "name": "Quyết định 22/2023/QĐ-TTg về tín dụng đối với người chấp hành xong án phạt tù",
+    "url": "https://vbpl.vn/",
+    "countryScope": "VN",
+    "reliability": "high",
+    "accessDate": null,
+    "status": "CANDIDATE"
+  },
+  {
+    "id": "SSB_NO",
+    "name": "Statistics Norway (Statistisk sentralbyrå)",
+    "url": "https://www.ssb.no/en",
+    "countryScope": "NO",
+    "reliability": "high",
+    "accessDate": null,
+    "status": "CANDIDATE"
+  },
+  {
+    "id": "VN_ND_133_2020",
+    "name": "Nghị định 133/2020/NĐ-CP & Luật Đặc xá số 30/2018/QH14",
+    "url": "https://vbpl.vn/",
+    "countryScope": "VN",
+    "reliability": "high",
+    "accessDate": null,
+    "status": "CANDIDATE"
+  },
+  {
+    "id": "FCC_US",
+    "name": "Federal Communications Commission (Incarcerated People's Communications Services)",
+    "url": "https://www.fcc.gov/",
+    "countryScope": "US",
+    "reliability": "high",
+    "accessDate": null,
+    "status": "CANDIDATE"
+  },
+  {
+    "id": "BJS_MORTALITY",
+    "name": "Bureau of Justice Statistics — Mortality in State and Federal Prisons",
+    "url": "https://bjs.ojp.gov/",
+    "countryScope": "US",
+    "reliability": "high",
+    "accessDate": null,
+    "status": "CANDIDATE"
+  },
+  {
+    "id": "NAV_NO",
+    "name": "Norwegian Labour and Welfare Administration (NAV)",
+    "url": "https://www.nav.no/en/home",
+    "countryScope": "NO",
+    "reliability": "high",
+    "accessDate": null,
+    "status": "CANDIDATE"
+  },
+  {
+    "id": "CRISTOSAL_SV",
+    "name": "Cristosal (Human Rights Monitoring Reports — El Salvador)",
+    "url": "https://cristosal.org/",
+    "countryScope": "SV",
+    "reliability": "medium",
+    "accessDate": null,
+    "status": "CANDIDATE"
   }
 ]

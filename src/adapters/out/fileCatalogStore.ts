@@ -1,7 +1,12 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import type { CatalogStore } from '../../application/ports/catalogStore.js'
-import type { CatalogPayload } from '../../domain/gameData.js'
+import {
+  filterDoneFacts,
+  validateCatalogPayload,
+  type CatalogPayload,
+  type EndingItem,
+} from '../../domain/gameData.js'
 
 export class FileCatalogStore implements CatalogStore {
   private readonly dataDir: string
@@ -11,23 +16,29 @@ export class FileCatalogStore implements CatalogStore {
   }
 
   async load(): Promise<CatalogPayload> {
-    const [countries, crimes, events, micros, sources, policy] = await Promise.all([
+    const [countries, crimes, events, micros, sources, rawFacts, endings, policy] = await Promise.all([
       this.readJson<unknown[]>('countries.json'),
       this.readJson<unknown[]>('crimes.json'),
       this.readJson<unknown[]>('events.json'),
       this.readJson<unknown[]>('micro_events.json'),
       this.readJson<unknown[]>('sources.json'),
+      this.readJson<unknown[]>('facts.json'),
+      this.readJson<EndingItem[]>('endings.json'),
       this.readJson<Record<string, unknown>>('config/npc-policy.json'),
     ])
-    return {
+    const payload: CatalogPayload = {
       version: '2.3',
       countries,
       crimes,
       events,
       micros,
       sources,
+      facts: filterDoneFacts(rawFacts),
+      endings,
       policy,
     }
+    validateCatalogPayload(payload)
+    return payload
   }
 
   private async readJson<T>(relativePath: string): Promise<T> {
