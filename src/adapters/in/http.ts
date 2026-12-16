@@ -95,7 +95,7 @@ export function createApi(service?: GameApiService, options: ApiOptions = {}) {
 
     try {
       if (request.method === 'GET' && pathname === '/api/health') {
-        sendJson(response, 200, { status: 'ok', version: '2.3' })
+        sendJson(response, 200, { status: 'ok', version: '2.4-draft' })
         return
       }
 

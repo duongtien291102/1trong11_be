@@ -18,7 +18,7 @@ export interface EndingItem {
 }
 
 export interface CatalogPayload {
-  version: '2.3'
+  version: '2.4-draft'
   countries: unknown[]
   crimes: unknown[]
   events: unknown[]
@@ -53,7 +53,7 @@ export function filterDoneFacts(rawFacts: unknown[]): FactItem[] {
 export function validateCatalogPayload(payload: CatalogPayload): void {
   if (payload.countries.length !== 4) throw new Error('Invalid countries count')
   if (payload.crimes.length !== 30) throw new Error('Invalid crimes count')
-  if (payload.events.length !== 38) throw new Error('Invalid events count')
+  if (payload.events.length !== 49) throw new Error('Invalid events count')
   for (const ev of payload.events) {
     if (!ev || typeof ev !== 'object' || !Array.isArray((ev as Record<string, unknown>).tags)) {
       throw new Error('Event missing tags array')
@@ -71,7 +71,7 @@ export function validateCatalogPayload(payload: CatalogPayload): void {
 export function validateSavePayload(raw: unknown): raw is Record<string, unknown> {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return false
   const record = raw as Record<string, unknown>
-  if (record.version !== '2.3') return false
+  if (record.version !== '2.4-draft' && record.version !== '2.3') return false
   if (!record.player || typeof record.player !== 'object' || Array.isArray(record.player)) return false
   if (!Array.isArray(record.npcs) || record.npcs.length !== 3) return false
   return true

@@ -101,15 +101,15 @@
         "note": "Hệ thống liên bang bãi bỏ parole truyền thống từ 01/11/1987; các tiểu bang có quy chế parole hoặc supervised release riêng."
       },
       "recidivism": {
-        "value": 46.0,
+        "value": 46,
         "status": "verified",
         "sourceIds": [
           "BJS_2025"
         ],
         "cohort": "BJS Multi-Year Cohort Study (34 States)",
-        "rearrest3YearPercent": 62.0,
-        "rearrest5YearPercent": 71.0,
-        "returnToPrison5YearPercent": 46.0,
+        "rearrest3YearPercent": 62,
+        "rearrest5YearPercent": 71,
+        "returnToPrison5YearPercent": 46,
         "note": "Chỉ tính phạm nhân được thả từ nhà tù tiểu bang tại 34 bang, không đại diện toàn bộ hệ thống giam giữ Mỹ."
       },
       "factSnippets": {
@@ -127,7 +127,7 @@
         "sanity": -1
       },
       "violenceRate": 0.35,
-      "sentenceReviewMod": 1.0,
+      "sentenceReviewMod": 1,
       "minSentenceRatioForReview": 0.5,
       "recidivismGameplayChance": 0.45,
       "legalCostMultiplier": 1.5,
@@ -137,7 +137,6 @@
         "hasVocationalDegree": false
       },
       "specificEvents": [
-        "EVT_INIT_01",
         "EVT_FOOD_01",
         "EVT_GANG_01",
         "EVT_GANG_02",
@@ -266,7 +265,7 @@
       "sentenceReviewMod": 1.25,
       "minSentenceRatioForReview": 0.33,
       "recidivismGameplayChance": 0.25,
-      "legalCostMultiplier": 1.0,
+      "legalCostMultiplier": 1,
       "features": {
         "allowFamilyVisit": true,
         "hasGangs": false,
@@ -413,7 +412,7 @@
       "sentenceReviewMod": 0.1,
       "minSentenceRatioForReview": 0.85,
       "recidivismGameplayChance": 0.4,
-      "legalCostMultiplier": 1.0,
+      "legalCostMultiplier": 1,
       "features": {
         "allowFamilyVisit": false,
         "hasGangs": true,
@@ -479,7 +478,7 @@
         ]
       },
       "foreignPrisonersPercent": {
-        "value": 31.0,
+        "value": 31,
         "status": "verified",
         "referenceDate": "2026-10-31",
         "sourceIds": [

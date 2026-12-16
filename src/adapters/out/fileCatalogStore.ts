@@ -27,7 +27,7 @@ export class FileCatalogStore implements CatalogStore {
       this.readJson<Record<string, unknown>>('config/npc-policy.json'),
     ])
     const payload: CatalogPayload = {
-      version: '2.3',
+      version: '2.4-draft',
       countries,
       crimes,
       events,

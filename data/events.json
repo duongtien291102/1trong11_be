@@ -1,9 +1,9 @@
 [
   {
-    "id": "EVT_INIT_01",
+    "id": "EVT_CELL_US_01",
     "phase": "EARLY",
     "priority": "MANDATORY",
-    "weight": 80,
+    "weight": 110,
     "oneTime": true,
     "tags": [
       "VIOLENCE",
@@ -12,42 +12,842 @@
     "conditions": {
       "allOf": [
         {
-          "maxServedMonths": 1
-        },
-        {
-          "maxRespect": 49
-        },
-        {
-          "excludedCountries": [
-            "NO"
+          "countries": [
+            "US"
           ]
+        },
+        {
+          "minServedMonths": 1
+        },
+        {
+          "maxServedMonths": 1
         }
       ]
     },
-    "title": "Lễ nhập môn buồng giam",
-    "description": "Nhóm đại bàng buồng giam vây quanh bạn ngay khi cửa sắt đóng sập. Tên đầu sỏ yêu cầu bạn nộp toàn bộ tư trang cá nhân và nhận vị trí ngủ cạnh nhà vệ sinh.",
+    "title": "Tháng 1 — Cửa sắt khép lại & ánh mắt dò xét",
+    "description": "Tiếng khóa sập vang dội. Trong dãy buồng giam ồn ào của Mỹ, người đàn ông bặm trợn nằm giường tầng dưới hất hàm hỏi bạn có thuốc lá, tiền mặt hay 'hàng' gì mang theo không.",
     "choices": [
       {
-        "text": "Cắn răng chấp nhận nộp đồ để yên thân",
+        "text": "Giữ im lặng, quan sát xung quanh và không vội trả lời",
+        "archetypeDelta": {
+          "PRAGMATIC_SURVIVOR": 2,
+          "CALCULATING": 1
+        },
         "effects": {
           "stats": {
-            "funds": -50,
-            "respect": -10,
-            "sanity": -10
+            "sanity": -3,
+            "respect": -2
           }
         },
-        "log": "Bạn chấp nhận nhún nhường, chịu mất sạch đồ lưu ký nhưng tránh được trận đòn."
+        "log": "Bạn giữ nhịp thở đều, quan sát từng ánh mắt trong phòng trước khi lên tiếng.",
+        "logByArchetype": {
+          "PRAGMATIC_SURVIVOR": "Bạn không đôi co, âm thầm ghi nhớ từng gương mặt và khoảng cách an toàn trong buồng.",
+          "CALCULATING": "Bạn im lặng định giá tình thế, chưa vội để lộ quân bài hay mức chịu đựng của mình."
+        }
       },
       {
-        "text": "Bật lại tới cùng để khẳng định vị thế",
+        "text": "Bật lại thẳng thừng, tuyên bố không nộp thứ gì",
+        "archetypeDelta": {
+          "DEFIANT": 2
+        },
         "effects": {
           "stats": {
-            "health": -25,
-            "respect": 20,
+            "health": -10,
+            "respect": 8,
+            "sanity": 2
+          }
+        },
+        "log": "Một cú đẩy va vào thành sắt khiến bạn rớm máu, nhưng giọng điệu lì lợm buộc hắn phải chùn lại.",
+        "logByArchetype": {
+          "DEFIANT": "Dù lãnh trọn cú va vào thành sắt, bạn vẫn ngẩng cao đầu — không chịu cúi đầu ngay từ phút đầu."
+        }
+      },
+      {
+        "text": "Chủ động chia một ít funds/đồ nhỏ để đổi lấy chỗ ngủ yên ổn",
+        "archetypeDelta": {
+          "CALCULATING": 2,
+          "PRAGMATIC_SURVIVOR": 1
+        },
+        "effects": {
+          "stats": {
+            "funds": -20,
+            "sanity": 4,
+            "respect": 2
+          }
+        },
+        "log": "Khoản chi nhỏ đổi lấy một góc giường sạch sẽ và bớt đi một cái gai trước mắt.",
+        "logByArchetype": {
+          "CALCULATING": "Bạn tính nhanh cái giá rẻ nhất để mua sự yên thân trong tuần đầu tiên đầy biến động."
+        }
+      }
+    ]
+  },
+  {
+    "id": "EVT_CELL_US_02",
+    "phase": "EARLY",
+    "priority": "MANDATORY",
+    "weight": 100,
+    "oneTime": true,
+    "tags": [
+      "SURVIVAL",
+      "GANG_PRESSURE"
+    ],
+    "conditions": {
+      "allOf": [
+        {
+          "countries": [
+            "US"
+          ]
+        },
+        {
+          "minServedMonths": 2
+        },
+        {
+          "maxServedMonths": 2
+        }
+      ]
+    },
+    "title": "Tháng 2 — Luật bất thành văn của khu giam",
+    "description": "Sang tháng thứ hai, nhóm cầm đầu phân chia khu vực ngồi sinh hoạt và ra hiệu bạn phải dọn dẹp khu rửa mặt chung mỗi sáng.",
+    "choices": [
+      {
+        "text": "Chấp hành phần việc được giao và giữ nề nếp gọn gàng",
+        "archetypeDelta": {
+          "DISCIPLINED": 2,
+          "PRAGMATIC_SURVIVOR": 1
+        },
+        "effects": {
+          "stats": {
+            "health": -3,
+            "rehab": 4,
+            "sanity": -2
+          }
+        },
+        "log": "Bạn hoàn thành phần việc đúng giờ, không gây thêm cớ để ai bắt bẻ.",
+        "logByArchetype": {
+          "DISCIPLINED": "Bạn biến phần việc bị ép buộc thành kỷ luật tự giác để giữ nhịp sống không bị xáo trộn."
+        }
+      },
+      {
+        "text": "Đàm phán chia ca công bằng với người cùng phòng mới vào",
+        "archetypeDelta": {
+          "CALCULATING": 2,
+          "DISCIPLINED": 1
+        },
+        "effects": {
+          "stats": {
+            "funds": -10,
+            "respect": 4,
+            "sanity": 2
+          }
+        },
+        "log": "Bạn đề xuất phương án chia lịch rõ ràng, giảm bớt phần gánh nặng một mình.",
+        "logByArchetype": {
+          "CALCULATING": "Bạn tận dụng lợi ích chung để kéo thêm đồng minh nhỏ, tránh bị cô lập một mình."
+        }
+      },
+      {
+        "text": "Phản đối công khai cách phân chia thiên vị",
+        "archetypeDelta": {
+          "DEFIANT": 2
+        },
+        "effects": {
+          "stats": {
+            "health": -5,
+            "respect": 5,
+            "sanity": -3
+          }
+        },
+        "log": "Lời phản bác khiến không khí căng như dây đàn, nhưng vài người bắt đầu để ý tới bản lĩnh của bạn.",
+        "logByArchetype": {
+          "DEFIANT": "Bạn không chấp nhận sự áp đặt mù quáng dù biết cái giá phải trả ngay trước mắt."
+        }
+      }
+    ]
+  },
+  {
+    "id": "EVT_CELL_US_03",
+    "phase": "EARLY",
+    "priority": "MANDATORY",
+    "weight": 90,
+    "oneTime": true,
+    "tags": [
+      "SURVIVAL",
+      "DISCIPLINE_REHAB"
+    ],
+    "conditions": {
+      "allOf": [
+        {
+          "countries": [
+            "US"
+          ]
+        },
+        {
+          "minServedMonths": 3
+        },
+        {
+          "maxServedMonths": 3
+        }
+      ]
+    },
+    "title": "Tháng 3 — Ngã rẽ đầu tiên sau cú sốc nhập trại",
+    "description": "Hết quý đầu tiên, ranh giới giữa các nhóm sinh hoạt trong khu giam lộ rõ. Một bạn tù lớn tuổi gợi ý bạn chọn hướng đi dài hơi.",
+    "choices": [
+      {
+        "text": "Tập trung hồ sơ cải tạo, tránh xa mọi tranh chấp",
+        "archetypeDelta": {
+          "DISCIPLINED": 2
+        },
+        "effects": {
+          "stats": {
+            "rehab": 5,
+            "sanity": 4,
+            "respect": -3
+          }
+        },
+        "log": "Bạn chọn đi con đường kỷ luật, gác lại những cuộc tranh hơn thua trong buồng.",
+        "logByArchetype": {
+          "DISCIPLINED": "Bạn giữ vững mục tiêu dài hạn, không để những xô xát nhất thời làm chệch hướng cải tạo."
+        }
+      },
+      {
+        "text": "Giữ thế trung lập linh hoạt, tùy cơ ứng biến",
+        "archetypeDelta": {
+          "PRAGMATIC_SURVIVOR": 2,
+          "CALCULATING": 1
+        },
+        "effects": {
+          "stats": {
+            "sanity": 3,
+            "respect": 2
+          }
+        },
+        "log": "Bạn không đứng hẳn về phe nào, giữ khoảng cách an toàn trước mọi biến động.",
+        "logByArchetype": {
+          "PRAGMATIC_SURVIVOR": "Bạn chọn đứng ở vùng đệm an toàn, quan sát cục diện thay vì lao vào vòng xoáy."
+        }
+      }
+    ]
+  },
+  {
+    "id": "EVT_CELL_VN_01",
+    "phase": "EARLY",
+    "priority": "MANDATORY",
+    "weight": 110,
+    "oneTime": true,
+    "tags": [
+      "DISCIPLINE_REHAB"
+    ],
+    "conditions": {
+      "allOf": [
+        {
+          "countries": [
+            "VN"
+          ]
+        },
+        {
+          "minServedMonths": 1
+        },
+        {
+          "maxServedMonths": 1
+        }
+      ]
+    },
+    "title": "Tháng 1 — Nhận chỗ nằm & làm quen buồng giam",
+    "description": "Bước vào buồng giam tập thể tại Việt Nam, bạn được chỉ vị trí trên bệ gạch và nghe phổ biến các quy tắc sinh hoạt chung của phòng.",
+    "choices": [
+      {
+        "text": "Nghiêm túc lắng nghe, xếp gọn tư trang đúng quy định",
+        "archetypeDelta": {
+          "DISCIPLINED": 2
+        },
+        "effects": {
+          "stats": {
+            "rehab": 6,
+            "sanity": 2
+          }
+        },
+        "log": "Tác phong gọn gàng giúp bạn nhanh chóng hòa nhập với nếp sinh hoạt chung.",
+        "logByArchetype": {
+          "DISCIPLINED": "Bạn tiếp nhận kỷ luật một cách chủ động, coi trật tự là điểm tựa đầu tiên trong trại."
+        }
+      },
+      {
+        "text": "Im lặng chào hỏi chừng mực, quan sát nếp phòng",
+        "archetypeDelta": {
+          "PRAGMATIC_SURVIVOR": 2
+        },
+        "effects": {
+          "stats": {
+            "sanity": 3,
+            "respect": 1
+          }
+        },
+        "log": "Bạn giữ thái độ điềm đạm, nhã nhặn nhưng chưa vội mở lòng quá sớm.",
+        "logByArchetype": {
+          "PRAGMATIC_SURVIVOR": "Bạn giữ sự chừng mực cần thiết để hiểu rõ người cùng buồng trước khi gắn kết."
+        }
+      },
+      {
+        "text": "Tỏ vẻ bất mãn, gắt gỏng khi bị sắp xếp chỗ nằm chật chội",
+        "archetypeDelta": {
+          "DEFIANT": 2
+        },
+        "effects": {
+          "stats": {
+            "health": -5,
+            "respect": 5,
+            "rehab": -4
+          }
+        },
+        "log": "Thái độ gai góc khiến bạn mất điểm thi đua ngay từ những ngày đầu.",
+        "logByArchetype": {
+          "DEFIANT": "Bạn bộc lộ sự bức bối không che giấu trước cảm giác bị dồn ép trong không gian chật hẹp."
+        }
+      }
+    ]
+  },
+  {
+    "id": "EVT_CELL_VN_02",
+    "phase": "EARLY",
+    "priority": "MANDATORY",
+    "weight": 100,
+    "oneTime": true,
+    "tags": [
+      "DISCIPLINE_REHAB",
+      "LABOR"
+    ],
+    "conditions": {
+      "allOf": [
+        {
+          "countries": [
+            "VN"
+          ]
+        },
+        {
+          "minServedMonths": 2
+        },
+        {
+          "maxServedMonths": 2
+        }
+      ]
+    },
+    "title": "Tháng 2 — Phân công trực buồng & chia sẻ khẩu phần",
+    "description": "Sang tháng thứ hai, buồng giam luân phiên trực vệ sinh và chia sẻ đồ ăn tiếp tế/căn-tin giữa những người cùng phòng.",
+    "choices": [
+      {
+        "text": "Nhận phần trực khó và hỗ trợ người lớn tuổi trong phòng",
+        "archetypeDelta": {
+          "DISCIPLINED": 1,
+          "DEFIANT": 1
+        },
+        "effects": {
+          "stats": {
+            "health": -4,
+            "respect": 7,
+            "rehab": 4
+          }
+        },
+        "log": "Sự thẳng thắn và nhiệt tình giúp bạn tạo được thiện cảm rõ rệt trong buồng.",
+        "logByArchetype": {
+          "DEFIANT": "Bạn đứng ra nhận phần nặng vì không muốn thấy người yếu thế bị chèn ép."
+        }
+      },
+      {
+        "text": "Trao đổi khéo léo để hoán đổi ca trực cho hợp lịch sinh hoạt",
+        "archetypeDelta": {
+          "CALCULATING": 2,
+          "PRAGMATIC_SURVIVOR": 1
+        },
+        "effects": {
+          "stats": {
+            "funds": -10,
+            "sanity": 4,
+            "rehab": 2
+          }
+        },
+        "log": "Cách thương lượng nhẹ nhàng giúp bạn giữ được sức khỏe và sự thoải mái.",
+        "logByArchetype": {
+          "CALCULATING": "Bạn cân đối thời gian và chi phí nhỏ để đổi lấy nhịp sinh hoạt thuận lợi nhất."
+        }
+      }
+    ]
+  },
+  {
+    "id": "EVT_CELL_VN_03",
+    "phase": "EARLY",
+    "priority": "MANDATORY",
+    "weight": 90,
+    "oneTime": true,
+    "tags": [
+      "DISCIPLINE_REHAB"
+    ],
+    "conditions": {
+      "allOf": [
+        {
+          "countries": [
+            "VN"
+          ]
+        },
+        {
+          "minServedMonths": 3
+        },
+        {
+          "maxServedMonths": 3
+        }
+      ]
+    },
+    "title": "Tháng 3 — Định hình nếp cải tạo ban đầu",
+    "description": "Ba tháng trôi qua, bạn đã quen tiếng kẻng báo thức và nhịp sinh hoạt tập thể. Đã đến lúc chọn cách đi đường dài.",
+    "choices": [
+      {
+        "text": "Kiên trì giữ kỷ luật, hướng tới xếp loại cải tạo tốt",
+        "archetypeDelta": {
+          "DISCIPLINED": 2
+        },
+        "effects": {
+          "stats": {
+            "rehab": 6,
+            "sanity": 3
+          }
+        },
+        "log": "Bạn đặt trọng tâm vào việc rèn luyện bản thân để mở đường cho các đợt xét giảm án.",
+        "logByArchetype": {
+          "DISCIPLINED": "Từng bước đi kỷ luật của bạn đang tạo nền tảng vững chắc cho chặng đường dài phía trước."
+        }
+      },
+      {
+        "text": "Giữ thế cân bằng, vừa giữ sức vừa nắm bắt cơ hội",
+        "archetypeDelta": {
+          "CALCULATING": 1,
+          "PRAGMATIC_SURVIVOR": 1
+        },
+        "effects": {
+          "stats": {
+            "health": 2,
+            "respect": 3
+          }
+        },
+        "log": "Bạn chọn cách đi không quá phô trương nhưng vẫn chủ động trước các tình huống.",
+        "logByArchetype": {
+          "PRAGMATIC_SURVIVOR": "Bạn giữ nhịp sống đều đặn, không để cảm xúc chi phối các quyết định quan trọng."
+        }
+      }
+    ]
+  },
+  {
+    "id": "EVT_CELL_SV_01",
+    "phase": "EARLY",
+    "priority": "MANDATORY",
+    "weight": 110,
+    "oneTime": true,
+    "tags": [
+      "MILITARY_CONTROL",
+      "SURVIVAL"
+    ],
+    "conditions": {
+      "allOf": [
+        {
+          "countries": [
+            "SV"
+          ]
+        },
+        {
+          "minServedMonths": 1
+        },
+        {
+          "maxServedMonths": 1
+        }
+      ]
+    },
+    "title": "Tháng 1 — Không khí ngột ngạt dưới chế độ khẩn cấp",
+    "description": "Trong không gian chật chội và căng thẳng cao độ tại El Salvador, mọi cử động đều bị giám sát gắt gao và áp lực từ các nhóm giam giữ đè nặng.",
+    "choices": [
+      {
+        "text": "Nép sát góc buồng, giữ im lặng tuyệt đối để tránh chú ý",
+        "archetypeDelta": {
+          "PRAGMATIC_SURVIVOR": 2
+        },
+        "effects": {
+          "stats": {
+            "sanity": -4,
+            "health": -3
+          }
+        },
+        "log": "Bạn thu mình lại, cố gắng giảm thiểu mọi va chạm trong môi trường cực kỳ căng thẳng.",
+        "logByArchetype": {
+          "PRAGMATIC_SURVIVOR": "Sự thận trọng tối đa giúp bạn né được những xung đột đầu tiên đầy rủi ro."
+        }
+      },
+      {
+        "text": "Đáp trả cứng rắn khi bị chèn ép giành chỗ đứng",
+        "archetypeDelta": {
+          "DEFIANT": 2
+        },
+        "effects": {
+          "stats": {
+            "health": -12,
+            "respect": 8,
+            "sanity": -2
+          }
+        },
+        "log": "Bạn chịu thương tích sau màn xô xát chớp nhoáng nhưng không chịu lùi bước hoàn toàn.",
+        "logByArchetype": {
+          "DEFIANT": "Giữa sức ép ngột ngạt, bạn vẫn giữ ngọn lửa phản kháng không chịu khuất phục."
+        }
+      },
+      {
+        "text": "Quan sát kỹ quy luật ngầm và tìm cách thích nghi nhanh",
+        "archetypeDelta": {
+          "CALCULATING": 2,
+          "PRAGMATIC_SURVIVOR": 1
+        },
+        "effects": {
+          "stats": {
+            "sanity": -2,
+            "rehab": 2
+          }
+        },
+        "log": "Bạn đọc nhanh quy tắc sinh tồn khắc nghiệt để tự điều chỉnh cách ứng xử.",
+        "logByArchetype": {
+          "CALCULATING": "Bạn phân tích lạnh lùng rủi ro từng ngày để bảo toàn vốn liếng sinh tồn."
+        }
+      }
+    ]
+  },
+  {
+    "id": "EVT_CELL_SV_02",
+    "phase": "EARLY",
+    "priority": "MANDATORY",
+    "weight": 100,
+    "oneTime": true,
+    "tags": [
+      "EXTREME_ISOLATION",
+      "SURVIVAL"
+    ],
+    "conditions": {
+      "allOf": [
+        {
+          "countries": [
+            "SV"
+          ]
+        },
+        {
+          "minServedMonths": 2
+        },
+        {
+          "maxServedMonths": 2
+        }
+      ]
+    },
+    "title": "Tháng 2 — Tranh giành nguồn lực tối thiểu",
+    "description": "Khẩu phần ít ỏi và không gian bí bách khiến mâu thuẫn dễ bùng phát chỉ vì một chút nước uống hay chỗ tựa lưng.",
+    "choices": [
+      {
+        "text": "Nhường phần nhỉnh hơn cho người kiệt sức để đổi sự bình yên",
+        "archetypeDelta": {
+          "PRAGMATIC_SURVIVOR": 1,
+          "CALCULATING": 1
+        },
+        "effects": {
+          "stats": {
+            "health": -4,
+            "respect": 4,
+            "sanity": 2
+          }
+        },
+        "log": "Sự nhún nhường đúng lúc giúp hạ nhiệt căng thẳng trong buồng giam.",
+        "logByArchetype": {
+          "CALCULATING": "Bạn đổi một phần lợi nhỏ để mua sự ổn định lâu dài trong phòng."
+        }
+      },
+      {
+        "text": "Giữ chặt phần của mình, không nhân nhượng thêm",
+        "archetypeDelta": {
+          "DEFIANT": 1,
+          "PRAGMATIC_SURVIVOR": 1
+        },
+        "effects": {
+          "stats": {
+            "health": -6,
+            "funds": -10,
+            "sanity": -3
+          }
+        },
+        "log": "Bạn giữ được phần của mình nhưng phải trả giá bằng sức lực và sự căng thẳng.",
+        "logByArchetype": {
+          "DEFIANT": "Bạn vạch rõ lằn ranh cá nhân giữa môi trường tước đoạt liên tục."
+        }
+      }
+    ]
+  },
+  {
+    "id": "EVT_CELL_SV_03",
+    "phase": "EARLY",
+    "priority": "MANDATORY",
+    "weight": 90,
+    "oneTime": true,
+    "tags": [
+      "SURVIVAL"
+    ],
+    "conditions": {
+      "allOf": [
+        {
+          "countries": [
+            "SV"
+          ]
+        },
+        {
+          "minServedMonths": 3
+        },
+        {
+          "maxServedMonths": 3
+        }
+      ]
+    },
+    "title": "Tháng 3 — Vượt qua quý đầu khắc nghiệt",
+    "description": "Ba tháng đầu tiên khép lại. Bạn đã phần nào làm quen với nhịp sống khắc nghiệt và sức ép liên tục của hệ thống.",
+    "choices": [
+      {
+        "text": "Giữ nhịp kỷ luật cá nhân, tập trung bảo toàn sức khỏe",
+        "archetypeDelta": {
+          "DISCIPLINED": 2,
+          "PRAGMATIC_SURVIVOR": 1
+        },
+        "effects": {
+          "stats": {
+            "health": 4,
+            "sanity": 3,
+            "rehab": 3
+          }
+        },
+        "log": "Bạn củng cố lại thể lực và sự tỉnh táo để bước tiếp.",
+        "logByArchetype": {
+          "DISCIPLINED": "Ngay cả trong điều kiện khắc nghiệt nhất, bạn vẫn giữ được kỷ luật tối thiểu cho bản thân."
+        }
+      },
+      {
+        "text": "Tập trung xoay xở mọi nguồn lực sẵn có để tồn tại",
+        "archetypeDelta": {
+          "CALCULATING": 2
+        },
+        "effects": {
+          "stats": {
+            "funds": -10,
+            "sanity": 4,
+            "respect": 3
+          }
+        },
+        "log": "Bạn tính toán kỹ từng bước đi để không rơi vào thế bị động.",
+        "logByArchetype": {
+          "CALCULATING": "Bạn biến sự tính toán thực tế thành lá chắn sinh tồn trước những biến cố bất ngờ."
+        }
+      }
+    ]
+  },
+  {
+    "id": "EVT_CELL_NO_01",
+    "phase": "EARLY",
+    "priority": "MANDATORY",
+    "weight": 110,
+    "oneTime": true,
+    "tags": [
+      "HUMANE_CARE",
+      "NORMATIVE_REHAB"
+    ],
+    "conditions": {
+      "allOf": [
+        {
+          "countries": [
+            "NO"
+          ]
+        },
+        {
+          "minServedMonths": 1
+        },
+        {
+          "maxServedMonths": 1
+        }
+      ]
+    },
+    "title": "Tháng 1 — Chìa khóa phòng riêng & nhịp sống mới",
+    "description": "Khác với hình dung về nhà tù truyền thống, bạn nhận phòng riêng có cửa sổ và được cán bộ trao đổi cởi mở về nếp sinh hoạt tại Na Uy.",
+    "choices": [
+      {
+        "text": "Lập thời gian biểu sinh hoạt, đọc sách và rèn luyện đều đặn",
+        "archetypeDelta": {
+          "DISCIPLINED": 2
+        },
+        "effects": {
+          "stats": {
+            "rehab": 6,
+            "sanity": 6
+          }
+        },
+        "log": "Bạn nhanh chóng thiết lập nếp sinh hoạt điều độ trong không gian yên tĩnh.",
+        "logByArchetype": {
+          "DISCIPLINED": "Không gian trật tự giúp bạn phát huy tối đa tinh thần tự giác và kỷ luật cá nhân."
+        }
+      },
+      {
+        "text": "Hỏi kỹ cán bộ về quyền lợi, học tập và hỗ trợ tái hòa nhập",
+        "archetypeDelta": {
+          "CALCULATING": 2,
+          "DISCIPLINED": 1
+        },
+        "effects": {
+          "stats": {
+            "rehab": 4,
             "sanity": 5
           }
         },
-        "log": "Bạn lao vào ẩu đả. Dù bầm dập khắp người, ánh mắt lì lợm khiến cả phòng kiêng nể."
+        "log": "Bạn nắm rõ các cơ chế hỗ trợ ngay từ tháng đầu để lên kế hoạch chủ động.",
+        "logByArchetype": {
+          "CALCULATING": "Bạn tận dụng thông tin và nguồn lực sẵn có để tối ưu lộ trình cải tạo của mình."
+        }
+      },
+      {
+        "text": "Dành thời gian yên tĩnh trong phòng riêng để tự cân bằng",
+        "archetypeDelta": {
+          "PRAGMATIC_SURVIVOR": 2
+        },
+        "effects": {
+          "stats": {
+            "sanity": 7,
+            "health": 2
+          }
+        },
+        "log": "Khoảng lặng riêng tư giúp bạn xoa dịu áp lực tâm lý sau biến cố pháp lý.",
+        "logByArchetype": {
+          "PRAGMATIC_SURVIVOR": "Bạn chọn nhịp chậm rãi, quan sát và tự chữa lành trước khi tham gia tập thể."
+        }
+      }
+    ]
+  },
+  {
+    "id": "EVT_CELL_NO_02",
+    "phase": "EARLY",
+    "priority": "MANDATORY",
+    "weight": 100,
+    "oneTime": true,
+    "tags": [
+      "EDUCATION",
+      "HUMANE_CARE"
+    ],
+    "conditions": {
+      "allOf": [
+        {
+          "countries": [
+            "NO"
+          ]
+        },
+        {
+          "minServedMonths": 2
+        },
+        {
+          "maxServedMonths": 2
+        }
+      ]
+    },
+    "title": "Tháng 2 — Sinh hoạt đơn vị & không gian đối thoại",
+    "description": "Trong các buổi sinh hoạt chung của đơn vị, mọi người tự nấu ăn và trao đổi ý kiến về việc giữ trật tự, tôn trọng ranh giới cá nhân.",
+    "choices": [
+      {
+        "text": "Góp ý thẳng thắn khi thấy cách phân chia chưa hợp lý",
+        "archetypeDelta": {
+          "DEFIANT": 1,
+          "CALCULATING": 1
+        },
+        "effects": {
+          "stats": {
+            "sanity": 4,
+            "rehab": 3
+          }
+        },
+        "log": "Bạn bày tỏ quan điểm rõ ràng trong buổi họp đơn vị mà không cần va chạm thể xác.",
+        "logByArchetype": {
+          "DEFIANT": "Bạn giữ lập trường riêng một cách thẳng thắn ngay cả trong môi trường ôn hòa."
+        }
+      },
+      {
+        "text": "Hòa đồng vừa phải, cùng nấu ăn và giữ bầu không khí nhẹ nhàng",
+        "archetypeDelta": {
+          "PRAGMATIC_SURVIVOR": 1,
+          "DISCIPLINED": 1
+        },
+        "effects": {
+          "stats": {
+            "sanity": 6,
+            "health": 3
+          }
+        },
+        "log": "Những bữa ăn chung giản dị giúp bạn giảm bớt cảm giác xa lạ.",
+        "logByArchetype": {
+          "PRAGMATIC_SURVIVOR": "Bạn duy trì sự hài hòa và giữ khoảng cách hợp lý với mọi người xung quanh."
+        }
+      }
+    ]
+  },
+  {
+    "id": "EVT_CELL_NO_03",
+    "phase": "EARLY",
+    "priority": "MANDATORY",
+    "weight": 90,
+    "oneTime": true,
+    "tags": [
+      "PROGRESSION",
+      "EDUCATION"
+    ],
+    "conditions": {
+      "allOf": [
+        {
+          "countries": [
+            "NO"
+          ]
+        },
+        {
+          "minServedMonths": 3
+        },
+        {
+          "maxServedMonths": 3
+        }
+      ]
+    },
+    "title": "Tháng 3 — Xác lập hướng đi cho chặng thụ án",
+    "description": "Sau 3 tháng ổn định tại cơ sở cải huấn, bạn bắt đầu định hình rõ hơn việc mình muốn tập trung vào đâu trước khi bước sang giai đoạn tiếp theo.",
+    "choices": [
+      {
+        "text": "Theo đuổi mục tiêu học tập và cải thiện lý lịch dài hạn",
+        "archetypeDelta": {
+          "DISCIPLINED": 2,
+          "CALCULATING": 1
+        },
+        "effects": {
+          "stats": {
+            "rehab": 6,
+            "sanity": 5
+          }
+        },
+        "log": "Bạn chọn đầu tư cho tri thức và lộ trình quay lại xã hội vững vàng.",
+        "logByArchetype": {
+          "CALCULATING": "Bạn nhìn xa tới ngày mãn hạn và chọn khoản đầu tư có giá trị lâu dài nhất."
+        }
+      },
+      {
+        "text": "Giữ nhịp sống chừng mực, lắng nghe thêm trước khi quyết định",
+        "archetypeDelta": {
+          "PRAGMATIC_SURVIVOR": 2
+        },
+        "effects": {
+          "stats": {
+            "sanity": 5,
+            "rehab": 3
+          }
+        },
+        "log": "Bạn giữ sự bình thản, không vội vàng chạy theo mọi hoạt động.",
+        "logByArchetype": {
+          "PRAGMATIC_SURVIVOR": "Bạn giữ vững sự chủ động nội tâm, đi từng bước chắc chắn."
+        }
       }
     ]
   },
@@ -69,7 +869,10 @@
           ]
         },
         {
-          "maxServedMonths": 3
+          "minServedMonths": 4
+        },
+        {
+          "maxServedMonths": 6
         }
       ]
     },
@@ -165,6 +968,9 @@
           "countries": [
             "VN"
           ]
+        },
+        {
+          "minServedMonths": 4
         },
         {
           "maxServedMonths": 6

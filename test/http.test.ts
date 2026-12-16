@@ -49,7 +49,7 @@ test('GET /api/health and GET /api/catalog return canonical v2.3 data', async ()
   try {
     const healthRes = await fetch(`${server.url}/api/health`)
     assert.equal(healthRes.status, 200)
-    assert.deepEqual(await healthRes.json(), { status: 'ok', version: '2.3' })
+    assert.deepEqual(await healthRes.json(), { status: 'ok', version: '2.4-draft' })
 
     const catRes = await fetch(`${server.url}/api/catalog`)
     assert.equal(catRes.status, 200)
@@ -65,10 +65,10 @@ test('GET /api/health and GET /api/catalog return canonical v2.3 data', async ()
       policy: Record<string, unknown>
       tuningNotes?: unknown
     }
-    assert.equal(catalog.version, '2.3')
+    assert.equal(catalog.version, '2.4-draft')
     assert.equal(catalog.countries.length, 4)
     assert.equal(catalog.crimes.length, 30)
-    assert.equal(catalog.events.length, 38)
+    assert.equal(catalog.events.length, 49)
     assert.ok(catalog.events.every(e => Array.isArray(e.tags)))
     assert.equal(catalog.micros.length, 12)
     assert.equal(catalog.sources.length, 18)
