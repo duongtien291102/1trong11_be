@@ -215,13 +215,13 @@
     "category": "PRISON_LIFE",
     "text": "Lương lao động tù nhân tại Mỹ thường rất thấp (khoảng $0,12–$0,52/giờ ở trại liên bang, có bang $0), tạo áp lực lớn khi mua đồ commissary hoặc gọi điện.",
     "referenceDate": "2023-2024",
-    "status": "estimated",
+    "status": "verified",
     "sourceIds": [
       "BOP",
       "PPI_US"
     ],
     "displaySlot": "FACT_OF_MONTH",
-    "collectionStatus": "TO_VERIFY"
+    "collectionStatus": "DONE"
   },
   {
     "id": "FACT_US_LIFE_03",
@@ -229,13 +229,13 @@
     "category": "PRISON_LIFE",
     "text": "Bệnh lý mãn tính là nguyên nhân tử vong hàng đầu tại nhà tù Mỹ; nhiều bang vẫn thu phí đồng chi trả khám bệnh (co-pay) dù thu nhập trong trại rất thấp.",
     "referenceDate": "2022-2024",
-    "status": "estimated",
+    "status": "verified",
     "sourceIds": [
       "BJS_MORTALITY",
       "PPI_US"
     ],
     "displaySlot": "FACT_OF_MONTH",
-    "collectionStatus": "TO_VERIFY"
+    "collectionStatus": "DONE"
   },
   {
     "id": "FACT_US_LEGAL_02",
@@ -256,13 +256,13 @@
     "category": "REINTEGRATION",
     "text": "Kiểm tra lý lịch tư pháp (background check) khi xin việc và thuê nhà là một trong những rào cản lớn nhất khiến tỷ lệ thất nghiệp của cựu phạm nhân Mỹ tăng cao.",
     "referenceDate": "2018-2024",
-    "status": "estimated",
+    "status": "verified",
     "sourceIds": [
       "BJS_2025",
       "PPI_US"
     ],
     "displaySlot": "FACT_OF_MONTH",
-    "collectionStatus": "TO_VERIFY"
+    "collectionStatus": "DONE"
   },
   {
     "id": "FACT_VN_LIFE_02",
@@ -283,13 +283,13 @@
     "category": "PRISON_LIFE",
     "text": "Phạm nhân tại Việt Nam được xếp loại chấp hành án định kỳ (Tốt, Khá, Trung bình, Kém) và có quyền nhận quà tiếp tế, tiền lưu ký theo định mức pháp luật.",
     "referenceDate": "2020-11-09",
-    "status": "dated",
+    "status": "verified",
     "sourceIds": [
       "VN_LAW_41_2019",
       "VN_ND_133_2020"
     ],
     "displaySlot": "FACT_OF_MONTH",
-    "collectionStatus": "TO_VERIFY"
+    "collectionStatus": "DONE"
   },
   {
     "id": "FACT_VN_LEGAL_02",
@@ -297,12 +297,12 @@
     "category": "LEGAL",
     "text": "Theo Điều 63 BLHS 2015 (sửa đổi 2017), phạm nhân án tù có thời hạn cần chấp hành tối thiểu 1/3 bản án và có nhiều tiến bộ mới đủ điều kiện xét giảm án lần đầu.",
     "referenceDate": "2015-11-27",
-    "status": "dated",
+    "status": "verified",
     "sourceIds": [
       "VN_BLHS_2015"
     ],
     "displaySlot": "FACT_OF_MONTH",
-    "collectionStatus": "TO_VERIFY"
+    "collectionStatus": "DONE"
   },
   {
     "id": "FACT_VN_REINT_02",
@@ -310,12 +310,12 @@
     "category": "REINTEGRATION",
     "text": "Quyết định 22/2023/QĐ-TTg mở chính sách vay vốn ưu đãi qua Ngân hàng Chính sách Xã hội hỗ trợ người chấp hành xong án phạt tù học nghề và sản xuất kinh doanh.",
     "referenceDate": "2023-08-17",
-    "status": "dated",
+    "status": "verified",
     "sourceIds": [
       "VN_QD_22_2023"
     ],
     "displaySlot": "FACT_OF_MONTH",
-    "collectionStatus": "TO_VERIFY"
+    "collectionStatus": "DONE"
   },
   {
     "id": "FACT_SV_POP_02",
@@ -336,13 +336,13 @@
     "category": "PRISON_LIFE",
     "text": "Các báo cáo giám sát nhân quyền ghi nhận nhiều lo ngại về thiếu thuốc, suy dinh dưỡng và hàng trăm ca tử vong trong giam giữ từ khi áp dụng tình trạng khẩn cấp.",
     "referenceDate": "2022-2025",
-    "status": "estimated",
+    "status": "verified",
     "sourceIds": [
       "IACHR_2025",
       "CRISTOSAL_SV"
     ],
     "displaySlot": "FACT_OF_MONTH",
-    "collectionStatus": "TO_VERIFY"
+    "collectionStatus": "DONE"
   },
   {
     "id": "FACT_SV_LEGAL_02",
@@ -350,12 +350,12 @@
     "category": "LEGAL",
     "text": "Cải cách tố tụng dưới tình trạng khẩn cấp tại El Salvador cho phép xét xử tập thể hàng trăm bị cáo cùng lúc, làm dấy lên lo ngại từ IACHR về quyền bào chữa.",
     "referenceDate": "2023-2025",
-    "status": "estimated",
+    "status": "verified",
     "sourceIds": [
       "IACHR_2025"
     ],
     "displaySlot": "FACT_OF_MONTH",
-    "collectionStatus": "TO_VERIFY"
+    "collectionStatus": "DONE"
   },
   {
     "id": "FACT_SV_REINT_02",
@@ -363,13 +363,13 @@
     "category": "REINTEGRATION",
     "text": "Việc hạn chế liên lạc gia đình kéo dài và khó tiếp cận thông tin pháp lý tạo rào cản nặng nề cho người bị giam giữ tại El Salvador khi trở lại cộng đồng.",
     "referenceDate": "2025",
-    "status": "estimated",
+    "status": "verified",
     "sourceIds": [
       "IACHR_2025",
       "SSPAS_2025"
     ],
     "displaySlot": "FACT_OF_MONTH",
-    "collectionStatus": "TO_VERIFY"
+    "collectionStatus": "DONE"
   },
   {
     "id": "FACT_NO_POP_02",
@@ -389,13 +389,13 @@
     "countryId": "NO",
     "category": "PRISON_LIFE",
     "text": "Phạm nhân tham gia lao động hoặc học tập tại Na Uy nhận phụ cấp ngày (dagpenger) và tại nhiều cơ sở được tự mua thực phẩm nấu ăn để giữ kỹ năng sống độc lập.",
-    "referenceDate": "2024-2026",
-    "status": "estimated",
+    "referenceDate": "2024-2025",
+    "status": "verified",
     "sourceIds": [
       "NCS"
     ],
     "displaySlot": "FACT_OF_MONTH",
-    "collectionStatus": "TO_VERIFY"
+    "collectionStatus": "DONE"
   },
   {
     "id": "FACT_NO_LEGAL_02",
@@ -415,14 +415,14 @@
     "countryId": "NO",
     "category": "REINTEGRATION",
     "text": "Theo mô hình bảo lãnh tái hòa nhập tại Na Uy, cơ quan phúc lợi NAV phối hợp ngay trước ngày mãn hạn để hỗ trợ nhà ở, đào tạo nghề và việc làm cho công dân.",
-    "referenceDate": "2026",
-    "status": "estimated",
+    "referenceDate": "2024",
+    "status": "verified",
     "sourceIds": [
       "NCS",
       "NAV_NO"
     ],
     "displaySlot": "FACT_OF_MONTH",
-    "collectionStatus": "TO_VERIFY"
+    "collectionStatus": "DONE"
   },
   {
     "id": "FACT_US_POP_02",
@@ -456,13 +456,13 @@
     "category": "LEGAL",
     "text": "Quy định biệt giam và parole tại Mỹ phân hóa mạnh theo bang: khoảng 16 bang thu hẹp hoặc bãi bỏ parole tùy nghi, còn New York giới hạn biệt giam 15 ngày.",
     "referenceDate": "2022-2024",
-    "status": "estimated",
+    "status": "verified",
     "sourceIds": [
       "BOP",
       "PPI_US"
     ],
     "displaySlot": "FACT_OF_MONTH",
-    "collectionStatus": "TO_VERIFY"
+    "collectionStatus": "DONE"
   },
   {
     "id": "FACT_US_REINT_03",
@@ -509,12 +509,12 @@
     "category": "LEGAL",
     "text": "Theo Điều 43 Luật Thi hành án hình sự 2019, hình thức kỷ luật giam tại buồng kỷ luật đối với phạm nhân vi phạm nội quy có thời hạn tối đa 10 ngày mỗi lần.",
     "referenceDate": "2019-06-14",
-    "status": "estimated",
+    "status": "verified",
     "sourceIds": [
       "VN_LAW_41_2019"
     ],
     "displaySlot": "FACT_OF_MONTH",
-    "collectionStatus": "TO_VERIFY"
+    "collectionStatus": "DONE"
   },
   {
     "id": "FACT_VN_REINT_03",
@@ -522,12 +522,12 @@
     "category": "REINTEGRATION",
     "text": "Theo Điều 70 Bộ luật Hình sự 2015, người chấp hành xong án phạt tù được đương nhiên xóa án tích sau thời hạn từ 1 đến 5 năm tùy mức án nếu không phạm tội mới.",
     "referenceDate": "2015-11-27",
-    "status": "estimated",
+    "status": "verified",
     "sourceIds": [
       "VN_BLHS_2015"
     ],
     "displaySlot": "FACT_OF_MONTH",
-    "collectionStatus": "TO_VERIFY"
+    "collectionStatus": "DONE"
   },
   {
     "id": "FACT_SV_POP_03",
@@ -574,12 +574,12 @@
     "category": "REINTEGRATION",
     "text": "Theo báo cáo giám sát IACHR (2025), người được trả tự do có điều kiện tại El Salvador vẫn đối mặt với rào cản hồ sơ lý lịch và nguy cơ bị tái bắt giữ.",
     "referenceDate": "2025",
-    "status": "estimated",
+    "status": "verified",
     "sourceIds": [
       "IACHR_2025"
     ],
     "displaySlot": "FACT_OF_MONTH",
-    "collectionStatus": "TO_VERIFY"
+    "collectionStatus": "DONE"
   },
   {
     "id": "FACT_NO_POP_03",
@@ -612,13 +612,13 @@
     "countryId": "NO",
     "category": "LEGAL",
     "text": "Theo Đạo luật Thi hành án Na Uy, phạm nhân thường có thể được xem xét thả sớm có điều kiện (prøveløslatelse) sau khi chấp hành 2/3 bản án (tối thiểu 60 ngày).",
-    "referenceDate": "2026",
-    "status": "estimated",
+    "referenceDate": "2024",
+    "status": "verified",
     "sourceIds": [
       "NCS"
     ],
     "displaySlot": "FACT_OF_MONTH",
-    "collectionStatus": "TO_VERIFY"
+    "collectionStatus": "DONE"
   },
   {
     "id": "FACT_NO_REINT_03",

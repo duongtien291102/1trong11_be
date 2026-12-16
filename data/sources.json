@@ -86,8 +86,8 @@
     "url": "https://www.prisonpolicy.org/",
     "countryScope": "US",
     "reliability": "medium",
-    "accessDate": null,
-    "status": "CANDIDATE"
+    "accessDate": "2026-12-16",
+    "status": "VERIFIED"
   },
   {
     "id": "VN_BLHS_2015",
@@ -95,8 +95,8 @@
     "url": "https://vbpl.vn/",
     "countryScope": "VN",
     "reliability": "high",
-    "accessDate": null,
-    "status": "CANDIDATE"
+    "accessDate": "2026-12-16",
+    "status": "VERIFIED"
   },
   {
     "id": "VN_QD_22_2023",
@@ -104,8 +104,8 @@
     "url": "https://vbpl.vn/",
     "countryScope": "VN",
     "reliability": "high",
-    "accessDate": null,
-    "status": "CANDIDATE"
+    "accessDate": "2026-12-16",
+    "status": "VERIFIED"
   },
   {
     "id": "SSB_NO",
@@ -122,8 +122,8 @@
     "url": "https://vbpl.vn/",
     "countryScope": "VN",
     "reliability": "high",
-    "accessDate": null,
-    "status": "CANDIDATE"
+    "accessDate": "2026-12-16",
+    "status": "VERIFIED"
   },
   {
     "id": "FCC_US",
@@ -140,8 +140,8 @@
     "url": "https://bjs.ojp.gov/",
     "countryScope": "US",
     "reliability": "high",
-    "accessDate": null,
-    "status": "CANDIDATE"
+    "accessDate": "2026-12-16",
+    "status": "VERIFIED"
   },
   {
     "id": "NAV_NO",
@@ -149,8 +149,8 @@
     "url": "https://www.nav.no/en/home",
     "countryScope": "NO",
     "reliability": "high",
-    "accessDate": null,
-    "status": "CANDIDATE"
+    "accessDate": "2026-12-16",
+    "status": "VERIFIED"
   },
   {
     "id": "CRISTOSAL_SV",
@@ -158,7 +158,7 @@
     "url": "https://cristosal.org/",
     "countryScope": "SV",
     "reliability": "medium",
-    "accessDate": null,
-    "status": "CANDIDATE"
+    "accessDate": "2026-12-16",
+    "status": "VERIFIED"
   }
 ]
