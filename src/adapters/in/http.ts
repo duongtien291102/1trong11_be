@@ -2,6 +2,12 @@ import { createServer, type IncomingMessage, type ServerResponse } from 'node:ht
 import type { GameApiService } from '../../application/gameApiService.js'
 import { MAX_SAVE_BYTES } from '../../domain/gameData.js'
 
+export interface ApiOptions {
+  corsOrigin?: string
+  rateLimitMax?: number
+  rateLimitWindowMs?: number
+}
+
 function sendJson(response: ServerResponse, status: number, body: unknown, cacheControl = 'no-store') {
   response.setHeader('Content-Type', 'application/json; charset=utf-8')
   response.setHeader('Cache-Control', cacheControl)
@@ -32,11 +38,52 @@ function readBody(request: IncomingMessage, maxBytes: number): Promise<string> {
   })
 }
 
-export function createApi(service?: GameApiService) {
+function clientIp(request: IncomingMessage): string {
+  const fwd = request.headers['x-forwarded-for']
+  if (typeof fwd === 'string' && fwd.trim()) {
+    return fwd.split(',')[0]!.trim()
+  }
+  return request.socket.remoteAddress ?? 'unknown'
+}
+
+export function createApi(service?: GameApiService, options: ApiOptions = {}) {
+  const allowedOrigins = options.corsOrigin
+    ? options.corsOrigin.split(',').map(s => s.trim()).filter(Boolean)
+    : null
+  const limitMax = options.rateLimitMax ?? 25
+  const limitWindowMs = options.rateLimitWindowMs ?? 60_000
+  const buckets = new Map<string, { count: number; resetAt: number }>()
+
+  function checkRateLimit(ip: string): boolean {
+    const now = Date.now()
+    if (buckets.size > 1000) {
+      for (const [k, b] of buckets) {
+        if (b.resetAt <= now) buckets.delete(k)
+      }
+    }
+    const entry = buckets.get(ip)
+    if (!entry || entry.resetAt <= now) {
+      buckets.set(ip, { count: 1, resetAt: now + limitWindowMs })
+      return true
+    }
+    if (entry.count >= limitMax) return false
+    entry.count++
+    return true
+  }
+
   return createServer(async (request, response) => {
-    response.setHeader('Access-Control-Allow-Origin', '*')
+    const origin = request.headers.origin
+    if (!allowedOrigins) {
+      response.setHeader('Access-Control-Allow-Origin', '*')
+    } else if (origin && allowedOrigins.includes(origin)) {
+      response.setHeader('Access-Control-Allow-Origin', origin)
+      response.setHeader('Vary', 'Origin')
+    }
     response.setHeader('Access-Control-Allow-Methods', 'GET, PUT, OPTIONS')
-    response.setHeader('Access-Control-Allow-Headers', 'Content-Type')
+    response.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-Save-Token')
+    response.setHeader('X-Content-Type-Options', 'nosniff')
+    response.setHeader('X-Frame-Options', 'DENY')
+    response.setHeader('Referrer-Policy', 'no-referrer')
 
     if (request.method === 'OPTIONS') {
       response.writeHead(204).end()
@@ -60,10 +107,17 @@ export function createApi(service?: GameApiService) {
 
       if (service && pathname.startsWith('/api/saves/')) {
         const id = decodeURIComponent(pathname.slice('/api/saves/'.length))
+        const rawToken = request.headers['x-save-token']
+        const token = typeof rawToken === 'string' ? rawToken : undefined
+
         if (request.method === 'GET') {
-          const result = await service.getSave(id)
+          const result = await service.getSave(id, token)
           if (result.status === 'invalid_id') {
             sendJson(response, 400, { error: 'INVALID_SAVE_ID' })
+            return
+          }
+          if (result.status === 'forbidden') {
+            sendJson(response, 403, { error: 'FORBIDDEN_SAVE_TOKEN' })
             return
           }
           if (result.status === 'not_found') {
@@ -77,6 +131,12 @@ export function createApi(service?: GameApiService) {
         }
 
         if (request.method === 'PUT') {
+          if (!checkRateLimit(clientIp(request))) {
+            response.setHeader('Retry-After', String(Math.ceil(limitWindowMs / 1000)))
+            sendJson(response, 429, { error: 'RATE_LIMITED' })
+            return
+          }
+
           let rawBody = ''
           try {
             rawBody = await readBody(request, MAX_SAVE_BYTES)
@@ -88,9 +148,13 @@ export function createApi(service?: GameApiService) {
             throw err
           }
 
-          const result = await service.putSave(id, rawBody)
+          const result = await service.putSave(id, rawBody, token)
           if (result.status === 'invalid_id') {
             sendJson(response, 400, { error: 'INVALID_SAVE_ID' })
+            return
+          }
+          if (result.status === 'forbidden') {
+            sendJson(response, 403, { error: 'FORBIDDEN_SAVE_TOKEN' })
             return
           }
           if (result.status === 'too_large') {

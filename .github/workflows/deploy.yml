@@ -37,8 +37,8 @@ jobs:
           chmod 600 ~/.ssh/id_deploy
           ssh-keyscan -H "${{ secrets.VPS_HOST }}" >> ~/.ssh/known_hosts
 
-      - name: Upload Pre-built Bundle & Restart PM2
+      - name: Upload Pre-built Bundle & Restart PM2 (non-root)
         run: |
-          ssh -i ~/.ssh/id_deploy "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}" "mkdir -p /var/www/1trong11_be/saves && (iptables -C INPUT -p tcp -m tcp --dport 2222 -j ACCEPT 2>/dev/null || iptables -A INPUT -p tcp -m tcp --dport 2222 -j ACCEPT)"
+          ssh -i ~/.ssh/id_deploy "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}" "id -u app1trong11 >/dev/null 2>&1 || useradd -r -m -s /bin/bash app1trong11; mkdir -p /var/www/1trong11_be/saves && (iptables -C INPUT -p tcp -m tcp --dport 2222 -j ACCEPT 2>/dev/null || iptables -A INPUT -p tcp -m tcp --dport 2222 -j ACCEPT)"
           scp -i ~/.ssh/id_deploy -r deploy_bundle/* "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}:/var/www/1trong11_be/"
-          ssh -i ~/.ssh/id_deploy "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}" "PORT=2222 HOST=0.0.0.0 pm2 restart 1trong11-be --update-env || PORT=2222 HOST=0.0.0.0 pm2 start /var/www/1trong11_be/dist/main.js --name 1trong11-be && pm2 save"
+          ssh -i ~/.ssh/id_deploy "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}" "chown -R app1trong11:app1trong11 /var/www/1trong11_be && chmod 750 /var/www/1trong11_be/saves && su - app1trong11 -c 'PORT=2222 HOST=0.0.0.0 pm2 restart 1trong11-be --update-env || PORT=2222 HOST=0.0.0.0 pm2 start /var/www/1trong11_be/dist/main.js --name 1trong11-be && pm2 save'"

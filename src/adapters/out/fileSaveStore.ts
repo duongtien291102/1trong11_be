@@ -6,7 +6,7 @@ export class FileSaveStore implements SaveStore {
   private readonly savesDir: string
   private readonly maxFiles: number
 
-  constructor(savesDir: string, maxFiles = 500) {
+  constructor(savesDir: string, maxFiles = 200) {
     this.savesDir = savesDir
     this.maxFiles = maxFiles
   }
