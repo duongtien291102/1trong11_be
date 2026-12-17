@@ -2075,15 +2075,12 @@
       "REINTEGRATION"
     ],
     "conditions": {
-      "anyOf": [
-        {
-          "maxFunds": 100
-        },
-        {
-          "maxSanity": 30
-        },
+      "allOf": [
         {
           "minPostReleaseMonths": 18
+        },
+        {
+          "maxFunds": 100
         }
       ]
     },
