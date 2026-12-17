@@ -1,0 +1,350 @@
+{
+  "_meta": {
+    "description": "32 Sự kiện thụ động (16 risk + 16 benefit, mỗi stance 4 risk và 4 benefit), chạy hàng tháng gắn với stance hiện tại.",
+    "recommendedChancePerMonth": 0.2,
+    "schemaNote": "Mỗi event có stance, chance, effects, conditions (optional)."
+  },
+  "riskEvents": [
+    {
+      "id": "PAS_RISK_HARD_LABOR_01",
+      "stance": "HARD_LABOR",
+      "chance": 0.05,
+      "text": "Tai nạn lao động nhẹ: một thanh gỗ rơi trúng vai bạn.",
+      "effects": {
+        "health": -5
+      }
+    },
+    {
+      "id": "PAS_RISK_HARD_LABOR_02",
+      "stance": "HARD_LABOR",
+      "chance": 0.03,
+      "text": "Bạn bị kiệt sức vì làm việc quá sức, phải nằm nghỉ nửa ngày.",
+      "effects": {
+        "health": -3,
+        "sanity": -1
+      }
+    },
+    {
+      "id": "PAS_RISK_HARD_LABOR_03",
+      "stance": "HARD_LABOR",
+      "chance": 0.04,
+      "text": "Máy móc trục trặc làm hỏng lô hàng, bạn bị tổ trưởng phê bình.",
+      "effects": {
+        "rehab": -2,
+        "sanity": -1
+      }
+    },
+    {
+      "id": "PAS_RISK_HARD_LABOR_04",
+      "stance": "HARD_LABOR",
+      "chance": 0.03,
+      "text": "Bàn tay bị phồng rộp nặng sau nhiều ngày khuân vác liên tục.",
+      "effects": {
+        "health": -4
+      }
+    },
+    {
+      "id": "PAS_RISK_SOCIALIZE_01",
+      "stance": "SOCIALIZE",
+      "chance": 0.05,
+      "text": "Bạn dính líu vào một vụ ẩu đả nhỏ giữa các nhóm tù nhân.",
+      "effects": {
+        "health": -3,
+        "respect": -2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "maxRehab": 35
+          }
+        ]
+      }
+    },
+    {
+      "id": "PAS_RISK_SOCIALIZE_02",
+      "stance": "SOCIALIZE",
+      "chance": 0.04,
+      "text": "Bạn bị quản giáo bắt gặp đang tụ tập nói chuyện riêng.",
+      "effects": {
+        "rehab": -2,
+        "sanity": -1
+      }
+    },
+    {
+      "id": "PAS_RISK_SOCIALIZE_03",
+      "stance": "SOCIALIZE",
+      "chance": 0.04,
+      "text": "Một người bạn mới quen vay 15 Funds rồi lờ đi không trả.",
+      "effects": {
+        "funds": -15,
+        "sanity": -2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "minFunds": 15
+          }
+        ]
+      }
+    },
+    {
+      "id": "PAS_RISK_SOCIALIZE_04",
+      "stance": "SOCIALIZE",
+      "chance": 0.03,
+      "text": "Lời nói đùa vô tình làm phật lòng một tay anh chị trong buồng.",
+      "effects": {
+        "respect": -3,
+        "sanity": -1
+      }
+    },
+    {
+      "id": "PAS_RISK_TRAIN_STUDY_01",
+      "stance": "TRAIN_STUDY",
+      "chance": 0.03,
+      "text": "Bạn tập luyện quá sức, cơ thể đau nhức khắp nơi.",
+      "effects": {
+        "health": -3
+      }
+    },
+    {
+      "id": "PAS_RISK_TRAIN_STUDY_02",
+      "stance": "TRAIN_STUDY",
+      "chance": 0.04,
+      "text": "Thức khuya đọc sách trong ánh đèn mờ khiến mắt bạn mỏi nhừ.",
+      "effects": {
+        "health": -2,
+        "sanity": -1
+      }
+    },
+    {
+      "id": "PAS_RISK_TRAIN_STUDY_03",
+      "stance": "TRAIN_STUDY",
+      "chance": 0.03,
+      "text": "Bị trật cổ tay nhẹ khi chống đẩy sai tư thế.",
+      "effects": {
+        "health": -4
+      }
+    },
+    {
+      "id": "PAS_RISK_TRAIN_STUDY_04",
+      "stance": "TRAIN_STUDY",
+      "chance": 0.04,
+      "text": "Một kẻ khó chịu giật mất cuốn sách bạn đang đọc dở để trêu chọc.",
+      "effects": {
+        "sanity": -2,
+        "respect": -1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "maxRespect": 35
+          }
+        ]
+      }
+    },
+    {
+      "id": "PAS_RISK_LAY_LOW_01",
+      "stance": "LAY_LOW",
+      "chance": 0.08,
+      "text": "Bạn bị bắt nạt vì tỏ ra yếu thế, phải chịu đựng trong im lặng.",
+      "effects": {
+        "sanity": -2,
+        "respect": -2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "maxRespect": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "PAS_RISK_LAY_LOW_02",
+      "stance": "LAY_LOW",
+      "chance": 0.05,
+      "text": "Bạn bị bỏ quên trong các hoạt động chung, cảm thấy cô lập.",
+      "effects": {
+        "sanity": -2
+      }
+    },
+    {
+      "id": "PAS_RISK_LAY_LOW_03",
+      "stance": "LAY_LOW",
+      "chance": 0.04,
+      "text": "Ít vận động kéo dài làm cơ thể bạn uể oải, đau mỏi vai gáy.",
+      "effects": {
+        "health": -2
+      }
+    },
+    {
+      "id": "PAS_RISK_LAY_LOW_04",
+      "stance": "LAY_LOW",
+      "chance": 0.04,
+      "text": "Vì không giao du với ai, bạn bị đẩy vào ca trực vệ sinh nặng nhất.",
+      "effects": {
+        "health": -2,
+        "sanity": -1
+      }
+    }
+  ],
+  "benefitEvents": [
+    {
+      "id": "PAS_BEN_HARD_LABOR_01",
+      "stance": "HARD_LABOR",
+      "chance": 0.08,
+      "text": "Bạn được khen thưởng vì tinh thần lao động chăm chỉ.",
+      "effects": {
+        "rehab": 2,
+        "funds": 5
+      }
+    },
+    {
+      "id": "PAS_BEN_HARD_LABOR_02",
+      "stance": "HARD_LABOR",
+      "chance": 0.06,
+      "text": "Bạn hoàn thành xuất sắc phần việc được giao, được ghi nhận.",
+      "effects": {
+        "rehab": 2,
+        "sanity": 1
+      }
+    },
+    {
+      "id": "PAS_BEN_HARD_LABOR_03",
+      "stance": "HARD_LABOR",
+      "chance": 0.05,
+      "text": "Tay nghề thuần thục giúp bạn xong việc sớm và kiếm thêm 10 Funds.",
+      "effects": {
+        "funds": 10,
+        "sanity": 1
+      }
+    },
+    {
+      "id": "PAS_BEN_HARD_LABOR_04",
+      "stance": "HARD_LABOR",
+      "chance": 0.05,
+      "text": "Tổ trưởng đánh giá cao sự bền bỉ của bạn trước cả đội lao động.",
+      "effects": {
+        "rehab": 2,
+        "respect": 1
+      }
+    },
+    {
+      "id": "PAS_BEN_TRAIN_STUDY_01",
+      "stance": "TRAIN_STUDY",
+      "chance": 0.1,
+      "text": "Bạn học được một điều mới mẻ, đầu óc sáng ra.",
+      "effects": {
+        "rehab": 1,
+        "sanity": 1
+      }
+    },
+    {
+      "id": "PAS_BEN_TRAIN_STUDY_02",
+      "stance": "TRAIN_STUDY",
+      "chance": 0.07,
+      "text": "Buổi tập luyện hiệu quả, cơ thể dẻo dai hơn rõ rệt.",
+      "effects": {
+        "health": 2,
+        "sanity": 1
+      }
+    },
+    {
+      "id": "PAS_BEN_TRAIN_STUDY_03",
+      "stance": "TRAIN_STUDY",
+      "chance": 0.06,
+      "text": "Bạn hoàn thành bài tự học ngắn, thấy mình vẫn còn tương lai phía trước.",
+      "effects": {
+        "rehab": 2,
+        "sanity": 2
+      }
+    },
+    {
+      "id": "PAS_BEN_TRAIN_STUDY_04",
+      "stance": "TRAIN_STUDY",
+      "chance": 0.05,
+      "text": "Thể lực cải thiện rõ rệt giúp bạn ít bị ốm vặt hơn trước.",
+      "effects": {
+        "health": 3
+      }
+    },
+    {
+      "id": "PAS_BEN_LAY_LOW_01",
+      "stance": "LAY_LOW",
+      "chance": 0.15,
+      "text": "Bạn có một giấc ngủ ngon lành, tinh thần sảng khoái.",
+      "effects": {
+        "sanity": 2
+      }
+    },
+    {
+      "id": "PAS_BEN_LAY_LOW_02",
+      "stance": "LAY_LOW",
+      "chance": 0.1,
+      "text": "Bạn tìm được một góc yên tĩnh để đọc sách, tâm hồn thanh thản.",
+      "effects": {
+        "sanity": 1,
+        "rehab": 1
+      }
+    },
+    {
+      "id": "PAS_BEN_LAY_LOW_03",
+      "stance": "LAY_LOW",
+      "chance": 0.08,
+      "text": "Nhờ giữ mình kín đáo, bạn tránh được trọn vẹn một vụ lộn xộn trong buồng.",
+      "effects": {
+        "sanity": 2,
+        "rehab": 1
+      }
+    },
+    {
+      "id": "PAS_BEN_LAY_LOW_04",
+      "stance": "LAY_LOW",
+      "chance": 0.06,
+      "text": "Nghỉ ngơi đầy đủ giúp những vết bầm và cơn đau nhức cũ tan biến.",
+      "effects": {
+        "health": 2
+      }
+    },
+    {
+      "id": "PAS_BEN_SOCIALIZE_01",
+      "stance": "SOCIALIZE",
+      "chance": 0.08,
+      "text": "Bạn kết thêm một mối quan hệ mới trong buồng giam.",
+      "effects": {
+        "respect": 2,
+        "sanity": 1
+      }
+    },
+    {
+      "id": "PAS_BEN_SOCIALIZE_02",
+      "stance": "SOCIALIZE",
+      "chance": 0.06,
+      "text": "Bạn chia sẻ được một câu chuyện thú vị, được mọi người quý mến.",
+      "effects": {
+        "respect": 2,
+        "sanity": 1
+      }
+    },
+    {
+      "id": "PAS_BEN_SOCIALIZE_03",
+      "stance": "SOCIALIZE",
+      "chance": 0.05,
+      "text": "Một người bạn mới quen mách bạn mẹo tránh bị quản giáo soi mói.",
+      "effects": {
+        "respect": 1,
+        "rehab": 1
+      }
+    },
+    {
+      "id": "PAS_BEN_SOCIALIZE_04",
+      "stance": "SOCIALIZE",
+      "chance": 0.05,
+      "text": "Nhờ khéo ăn nói, bạn đổi được một món đồ hữu ích với giá hời.",
+      "effects": {
+        "funds": 8,
+        "respect": 1
+      }
+    }
+  ]
+}

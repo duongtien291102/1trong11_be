@@ -1,0 +1,345 @@
+{
+  "_meta": {
+    "description": "16 Sự kiện theo mùa và dịp lễ trong năm, chạy vào các tháng tương ứng (1–12), tạo nhịp thời gian rõ rệt cho từng quốc gia.",
+    "monthRangeNote": "monthRange: [start, end] — tính theo tháng lịch trong năm (1–12)."
+  },
+  "events": [
+    {
+      "id": "SEA_01",
+      "monthRange": [
+        1,
+        2
+      ],
+      "text": "Mùa lạnh kéo dài, bệnh cúm lây lan khắp khu giam.",
+      "effects": {
+        "health": -2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "excludedCountries": [
+              "NO"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "SEA_02",
+      "monthRange": [
+        1,
+        2
+      ],
+      "text": "Mùa đông Na Uy khắc nghiệt, nhưng hệ thống sưởi ấm trong tù vẫn hoạt động tốt.",
+      "effects": {
+        "health": 1,
+        "sanity": 1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "countries": [
+              "NO"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "SEA_03",
+      "monthRange": [
+        1,
+        2
+      ],
+      "text": "Không khí Tết Nguyên đán: bữa ăn có thêm bánh chưng và thịt kho, nỗi nhớ nhà xen lẫn chút ấm lòng.",
+      "effects": {
+        "health": 2,
+        "sanity": 2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "countries": [
+              "VN"
+            ]
+          },
+          {
+            "minFamilySupport": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "SEA_04",
+      "monthRange": [
+        1,
+        2
+      ],
+      "text": "Đêm giao thừa trong trại không có người thân thăm hỏi, lòng bạn chùng xuống.",
+      "effects": {
+        "sanity": -3
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "countries": [
+              "VN"
+            ]
+          },
+          {
+            "maxFamilySupport": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "SEA_05",
+      "monthRange": [
+        3,
+        4
+      ],
+      "text": "Tiết trời xuân ấm áp hơn, sân tập ngoài trời bớt ảm đạm.",
+      "effects": {
+        "sanity": 1,
+        "health": 1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "countries": [
+              "US",
+              "NO"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "SEA_06",
+      "monthRange": [
+        3,
+        4
+      ],
+      "text": "Nắng nóng đầu mùa ở Trung Mỹ khiến buồng giam ngột ngạt đến khó thở.",
+      "effects": {
+        "health": -2,
+        "sanity": -1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "countries": [
+              "SV"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "SEA_07",
+      "monthRange": [
+        4,
+        5
+      ],
+      "text": "Dịp lễ 30/4 tại Việt Nam: trại tổ chức sinh hoạt văn nghệ và phổ biến tiêu chuẩn thi đua.",
+      "effects": {
+        "sanity": 2,
+        "rehab": 1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "countries": [
+              "VN"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "SEA_08",
+      "monthRange": [
+        6,
+        7
+      ],
+      "text": "Trại tổ chức giải bóng đá giao hữu giữa các buồng giam.",
+      "effects": {
+        "health": 1,
+        "respect": 1,
+        "sanity": 2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "excludedCountries": [
+              "SV"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "SEA_09",
+      "monthRange": [
+        6,
+        7
+      ],
+      "text": "Mùa mưa bắt đầu, sân chung ngập nước, sinh hoạt đảo lộn.",
+      "effects": {
+        "sanity": -1,
+        "health": -1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "countries": [
+              "SV",
+              "VN"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "SEA_10",
+      "monthRange": [
+        7,
+        8
+      ],
+      "text": "Đợt nắng nóng đỉnh điểm mùa hè tại Mỹ khiến khu giam không điều hòa oi bức ngột ngạt.",
+      "effects": {
+        "health": -2,
+        "sanity": -1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "countries": [
+              "US"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "SEA_11",
+      "monthRange": [
+        7,
+        8
+      ],
+      "text": "Mùa hè Bắc Âu ngày dài nắng dịu, bạn có thêm thời gian sinh hoạt ngoài trời.",
+      "effects": {
+        "health": 2,
+        "sanity": 2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "countries": [
+              "NO"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "SEA_12",
+      "monthRange": [
+        9,
+        9
+      ],
+      "text": "Dịp Quốc khánh 2/9: nhiều phạm nhân bàn tán sôi nổi về đợt xét giảm án và đặc xá.",
+      "effects": {
+        "rehab": 1,
+        "sanity": 1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "countries": [
+              "VN"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "SEA_13",
+      "monthRange": [
+        10,
+        11
+      ],
+      "text": "Trời chuyển gió mùa se lạnh, buổi điểm danh sáng sớm trở nên khắc nghiệt hơn.",
+      "effects": {
+        "health": -1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "countries": [
+              "VN",
+              "US"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "SEA_14",
+      "monthRange": [
+        11,
+        11
+      ],
+      "text": "Dịp Lễ Tạ ơn tại Mỹ: nhà ăn phục vụ khẩu phần đặc biệt hiếm hoi trong năm.",
+      "effects": {
+        "health": 1,
+        "sanity": 2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "countries": [
+              "US"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "SEA_15",
+      "monthRange": [
+        12,
+        12
+      ],
+      "text": "Đêm Giáng sinh trong tù: tiếng hát vọng từ nhà nguyện xa, thư gia đình làm ấm lòng.",
+      "effects": {
+        "sanity": 3
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "minFamilySupport": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "SEA_16",
+      "monthRange": [
+        12,
+        12
+      ],
+      "text": "Đêm Giáng sinh trong tù: bạn nằm một mình, nhớ nhà da diết.",
+      "effects": {
+        "sanity": -3
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "maxFamilySupport": 1
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -16,7 +16,7 @@ export class FileCatalogStore implements CatalogStore {
   }
 
   async load(): Promise<CatalogPayload> {
-    const [countries, crimes, events, micros, sources, rawFacts, endings, policy] = await Promise.all([
+    const [countries, crimes, events, micros, sources, rawFacts, endings, policy, ambient, passive, seasonal, monthlyConfig] = await Promise.all([
       this.readJson<unknown[]>('countries.json'),
       this.readJson<unknown[]>('crimes.json'),
       this.readJson<unknown[]>('events.json'),
@@ -25,6 +25,10 @@ export class FileCatalogStore implements CatalogStore {
       this.readJson<unknown[]>('facts.json'),
       this.readJson<EndingItem[]>('endings.json'),
       this.readJson<Record<string, unknown>>('config/npc-policy.json'),
+      this.readJson<{events:unknown[]}>('ambient_events.json'),
+      this.readJson<{riskEvents:unknown[]; benefitEvents:unknown[]}>('passive_events.json'),
+      this.readJson<{events:unknown[]}>('seasonal_events.json'),
+      this.readJson<Record<string,unknown>>('config/event-engine.json'),
     ])
     const payload: CatalogPayload = {
       version: '2.4-draft',
@@ -32,6 +36,10 @@ export class FileCatalogStore implements CatalogStore {
       crimes,
       events,
       micros,
+      ambient:ambient.events,
+      passive:[...passive.riskEvents,...passive.benefitEvents],
+      seasonal:seasonal.events,
+      monthlyConfig,
       sources,
       facts: filterDoneFacts(rawFacts),
       endings,

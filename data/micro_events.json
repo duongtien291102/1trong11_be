@@ -88,5 +88,520 @@
     "effects": {
       "sanity": -1
     }
+  },
+  {
+    "id": "MIC_13",
+    "text": "Bạn tình cờ nghe được hai quản giáo bàn tán về đợt thanh tra sắp tới.",
+    "effects": {
+      "sanity": 1,
+      "respect": 1
+    }
+  },
+  {
+    "id": "MIC_14",
+    "text": "Một tù nhân mới chuyển đến buồng bên, ánh mắt lo lắng như thỏ con.",
+    "effects": {
+      "sanity": -1
+    }
+  },
+  {
+    "id": "MIC_15",
+    "text": "Phát hiện một con gián to bằng ngón tay út trong góc buồng giam.",
+    "effects": {
+      "sanity": -2
+    }
+  },
+  {
+    "id": "MIC_16",
+    "text": "Bữa trưa nay cơm sống, hạt cứng như đá, bạn phải nhai kỹ từng muỗng.",
+    "effects": {
+      "health": -1,
+      "sanity": -1
+    }
+  },
+  {
+    "id": "MIC_17",
+    "text": "Nhặt được tờ báo cũ ba tháng trước, đọc đi đọc lại từ đầu đến cuối.",
+    "effects": {
+      "sanity": 1
+    }
+  },
+  {
+    "id": "MIC_18",
+    "text": "Cắt tóc miễn phí cho bạn tù cùng buồng, được trả bằng gói mì tôm.",
+    "effects": {
+      "funds": 5,
+      "respect": 2
+    }
+  },
+  {
+    "id": "MIC_19",
+    "text": "Bạn viết được lá thư đầu tiên gửi về nhà sau nhiều tháng im lặng.",
+    "effects": {
+      "sanity": 3
+    }
+  },
+  {
+    "id": "MIC_20",
+    "text": "Một tù nhân kể chuyện cười cũ rích, cả buồng cười nghiêng ngả.",
+    "effects": {
+      "sanity": 2
+    }
+  },
+  {
+    "id": "MIC_21",
+    "text": "Quản giáo bất ngờ khen bạn có tinh thần tự giác trong buổi điểm danh.",
+    "effects": {
+      "rehab": 2,
+      "sanity": 1
+    }
+  },
+  {
+    "id": "MIC_22",
+    "text": "Bạn bị mất một chiếc tất trong đợt phơi đồ tập thể.",
+    "effects": {
+      "sanity": -1
+    }
+  },
+  {
+    "id": "MIC_23",
+    "text": "Nghe tin một bạn tù quen bị chuyển sang trại khác đột ngột.",
+    "effects": {
+      "sanity": -2
+    }
+  },
+  {
+    "id": "MIC_24",
+    "text": "Bạn được giao nhiệm vụ quét dọn hành lang, tình cờ nhặt được mẩu giấy ghi số điện thoại.",
+    "effects": {
+      "funds": 3,
+      "respect": 1
+    }
+  },
+  {
+    "id": "MIC_25",
+    "text": "Buổi tối trời quang đãng, bạn ngắm sao qua ô cửa nhỏ và nhớ nhà da diết.",
+    "effects": {
+      "sanity": -2,
+      "health": 1
+    }
+  },
+  {
+    "id": "MIC_26",
+    "text": "Một tù nhân lớn tuổi chia cho bạn điếu thuốc lá tự cuốn.",
+    "effects": {
+      "sanity": 1,
+      "respect": 1
+    }
+  },
+  {
+    "id": "MIC_27",
+    "text": "Bạn vô tình làm vỡ chiếc bát ăn, phải đền bằng 10 Funds.",
+    "effects": {
+      "funds": -10,
+      "sanity": -1
+    }
+  },
+  {
+    "id": "MIC_28",
+    "text": "Được ăn thêm một quả chuối chín trong bữa phụ chiều nay.",
+    "effects": {
+      "health": 1,
+      "sanity": 1
+    }
+  },
+  {
+    "id": "MIC_29",
+    "text": "Bạn nghe được tin đồn về một vụ vượt ngục thất bại ở trại lân cận.",
+    "effects": {
+      "respect": 1,
+      "sanity": -1
+    }
+  },
+  {
+    "id": "MIC_30",
+    "text": "Cơn đau răng hành hạ bạn suốt đêm nhưng chưa dám xin gặp y tế.",
+    "effects": {
+      "health": -2,
+      "sanity": -1
+    }
+  },
+  {
+    "id": "MIC_31",
+    "text": "Bạn được phân công giặt chăn mền cho cả buồng, nước lạnh buốt tay.",
+    "effects": {
+      "health": -1,
+      "rehab": 1
+    }
+  },
+  {
+    "id": "MIC_32",
+    "text": "Một tù nhân mới đến hỏi bạn đường đi nhà vệ sinh, bạn chỉ dẫn tận tình.",
+    "effects": {
+      "respect": 2
+    }
+  },
+  {
+    "id": "MIC_33",
+    "text": "Bạn tìm thấy một mẩu bút chì gãy trong khe tường, quý như vàng.",
+    "effects": {
+      "sanity": 2
+    }
+  },
+  {
+    "id": "MIC_34",
+    "text": "Bữa tối chỉ có cháo loãng và vài lát hành sống.",
+    "effects": {
+      "health": -1
+    }
+  },
+  {
+    "id": "MIC_35",
+    "text": "Một tù nhân kể về cuộc đời mình trước khi vào tù, bạn lắng nghe chăm chú.",
+    "effects": {
+      "sanity": 1,
+      "respect": 1
+    }
+  },
+  {
+    "id": "MIC_36",
+    "text": "Bạn bị đau lưng nhẹ do nằm nệm cứng quá lâu.",
+    "effects": {
+      "health": -1
+    }
+  },
+  {
+    "id": "MIC_37",
+    "text": "Có người gửi cho bạn một gói trà nhỏ qua đường dây tiếp tế.",
+    "effects": {
+      "funds": 5,
+      "sanity": 2
+    }
+  },
+  {
+    "id": "MIC_38",
+    "text": "Bạn nghe tiếng còi báo động từ xa vọng lại, lòng bất an.",
+    "effects": {
+      "sanity": -1
+    }
+  },
+  {
+    "id": "MIC_39",
+    "text": "Buổi chiều nắng đẹp, bạn ngồi im lặng nhìn bóng mình đổ dài trên sàn xi măng.",
+    "effects": {
+      "sanity": 1
+    }
+  },
+  {
+    "id": "MIC_40",
+    "text": "Bạn được giao nhiệm vụ trông coi kho dụng cụ, một công việc nhẹ nhàng hiếm có.",
+    "effects": {
+      "rehab": 2,
+      "funds": 5
+    }
+  },
+  {
+    "id": "MIC_41",
+    "text": "Đường ống nước khu vệ sinh bị rò rỉ cả đêm, tiếng nhỏ giọt gây ức chế.",
+    "effects": {
+      "sanity": -2
+    }
+  },
+  {
+    "id": "MIC_42",
+    "text": "Bạn khâu lại chiếc áo rách cho một bạn tù, nhận lại lời cảm ơn chân thành.",
+    "effects": {
+      "respect": 2,
+      "rehab": 1
+    }
+  },
+  {
+    "id": "MIC_43",
+    "text": "Khay cơm hôm nay bị nguội ngắt vì phát muộn hơn thường lệ.",
+    "effects": {
+      "health": -1,
+      "sanity": -1
+    }
+  },
+  {
+    "id": "MIC_44",
+    "text": "Một chú chim sẻ đậu trên bậu cửa sổ buồng giam hót líu lo suốt buổi sáng.",
+    "effects": {
+      "sanity": 2
+    }
+  },
+  {
+    "id": "MIC_45",
+    "text": "Buổi kiểm tra đột xuất làm đồ đạc cá nhân bị xới tung khắp sàn.",
+    "effects": {
+      "sanity": -2,
+      "rehab": 1
+    }
+  },
+  {
+    "id": "MIC_46",
+    "text": "Bạn thắng một ván cờ tự chế bằng nắp chai với người nằm giường bên.",
+    "effects": {
+      "sanity": 2,
+      "respect": 1
+    }
+  },
+  {
+    "id": "MIC_47",
+    "text": "Nước tắm hôm nay lạnh cắt da khiến bạn rùng mình suốt buổi tối.",
+    "effects": {
+      "health": -2
+    }
+  },
+  {
+    "id": "MIC_48",
+    "text": "Bạn ghi chép lại vài dòng nhật ký trên mặt sau tờ lịch cũ.",
+    "effects": {
+      "sanity": 2
+    }
+  },
+  {
+    "id": "MIC_49",
+    "text": "Một người cùng buồng bị sốt, cả phòng phải thay nhau chườm khăn.",
+    "effects": {
+      "health": -1,
+      "respect": 2
+    }
+  },
+  {
+    "id": "MIC_50",
+    "text": "Đài phát thanh nội bộ phát một bản nhạc cũ gợi nhớ thời niên thiếu.",
+    "effects": {
+      "sanity": 1
+    }
+  },
+  {
+    "id": "MIC_51",
+    "text": "Bạn trượt chân nhẹ trên sàn nhà tắm trơn ướt, bầm tím đầu gối.",
+    "effects": {
+      "health": -2
+    }
+  },
+  {
+    "id": "MIC_52",
+    "text": "Đổi hai gói cà phê hòa tan lấy một cuốn sách dạy ngoại ngữ cũ.",
+    "effects": {
+      "funds": -5,
+      "rehab": 2,
+      "sanity": 1
+    }
+  },
+  {
+    "id": "MIC_53",
+    "text": "Buổi điểm danh kéo dài bất thường vì thiếu một phạm nhân ở phân khu khác.",
+    "effects": {
+      "sanity": -2,
+      "health": -1
+    }
+  },
+  {
+    "id": "MIC_54",
+    "text": "Bạn tự tập giãn cơ 30 phút trong góc buồng, thấy người nhẹ nhõm hẳn.",
+    "effects": {
+      "health": 2,
+      "sanity": 1
+    }
+  },
+  {
+    "id": "MIC_55",
+    "text": "Canteen hết sạch loại mì bạn thích, đành mua tạm bánh khô.",
+    "effects": {
+      "sanity": -1
+    }
+  },
+  {
+    "id": "MIC_56",
+    "text": "Một phạm nhân sắp mãn hạn tặng lại bạn chiếc cốc nhựa và đôi dép còn tốt.",
+    "effects": {
+      "funds": 5,
+      "sanity": 1
+    }
+  },
+  {
+    "id": "MIC_57",
+    "text": "Mùi thuốc tẩy nồng nặc sau đợt khử trùng hành lang làm bạn cay mắt.",
+    "effects": {
+      "health": -1,
+      "sanity": -1
+    }
+  },
+  {
+    "id": "MIC_58",
+    "text": "Bạn sửa giúp chiếc quạt treo tường bị kẹt, cả buồng mát mẻ hơn hẳn.",
+    "effects": {
+      "respect": 2,
+      "rehab": 1
+    }
+  },
+  {
+    "id": "MIC_59",
+    "text": "Trằn trọc cả đêm vì nghĩ đến ngày ra tù vẫn còn quá xa.",
+    "effects": {
+      "sanity": -2
+    }
+  },
+  {
+    "id": "MIC_60",
+    "text": "Bữa sáng hôm nay có thêm một ly sữa ấm hiếm hoi.",
+    "effects": {
+      "health": 2,
+      "sanity": 1
+    }
+  },
+  {
+    "id": "MIC_61",
+    "text": "Một cuộc cãi vã nổ ra ở hàng xếp cơm, may mắn bạn đứng cách xa.",
+    "effects": {
+      "sanity": -1
+    }
+  },
+  {
+    "id": "MIC_62",
+    "text": "Bạn học được cách gấp giấy origami từ một người bạn cùng phòng khéo tay.",
+    "effects": {
+      "sanity": 2
+    }
+  },
+  {
+    "id": "MIC_63",
+    "text": "Đôi giày vải bị bung đế, bạn phải buộc tạm bằng dây nilon.",
+    "effects": {
+      "health": -1,
+      "sanity": -1
+    }
+  },
+  {
+    "id": "MIC_64",
+    "text": "Quản giáo mới nhận ca khá điềm đạm, không khí khu giam dịu lại đôi chút.",
+    "effects": {
+      "sanity": 2
+    }
+  },
+  {
+    "id": "MIC_65",
+    "text": "Bạn bị muỗi đốt chằng chịt suốt đêm vì lưới cửa sổ bị rách.",
+    "effects": {
+      "health": -1,
+      "sanity": -1
+    }
+  },
+  {
+    "id": "MIC_66",
+    "text": "Giúp tổ bếp khuân vác mấy bao gạo, được thưởng thêm một phần cơm.",
+    "effects": {
+      "health": 1,
+      "rehab": 2
+    }
+  },
+  {
+    "id": "MIC_67",
+    "text": "Bóng đèn buồng giam nhấp nháy liên tục cả buổi tối gây nhức mắt.",
+    "effects": {
+      "sanity": -2
+    }
+  },
+  {
+    "id": "MIC_68",
+    "text": "Một bạn tù vẽ tặng bạn bức ký họa chân dung bằng bút bi.",
+    "effects": {
+      "sanity": 2,
+      "respect": 1
+    }
+  },
+  {
+    "id": "MIC_69",
+    "text": "Bạn lỡ làm đổ khay thức ăn, đành nhịn đói qua bữa trưa.",
+    "effects": {
+      "health": -2,
+      "sanity": -1
+    }
+  },
+  {
+    "id": "MIC_70",
+    "text": "Nghe tin một chính sách hỗ trợ học nghề mới sắp được áp dụng tại trại.",
+    "effects": {
+      "sanity": 2,
+      "rehab": 1
+    }
+  },
+  {
+    "id": "MIC_71",
+    "text": "Trời nồm ẩm khiến quần áo phơi ba ngày vẫn có mùi hôi khó chịu.",
+    "effects": {
+      "sanity": -1,
+      "health": -1
+    }
+  },
+  {
+    "id": "MIC_72",
+    "text": "Bạn chỉ cho một phạm nhân trẻ cách sắp xếp đồ gọn gàng tránh bị phạt.",
+    "effects": {
+      "respect": 1,
+      "rehab": 1
+    }
+  },
+  {
+    "id": "MIC_73",
+    "text": "Tiếng khoan cắt sửa chữa hàng rào ngoài sân vang rền suốt buổi sáng.",
+    "effects": {
+      "sanity": -2
+    }
+  },
+  {
+    "id": "MIC_74",
+    "text": "Nhặt được một đồng xu cũ kẹt dưới chân giường, giữ làm vật may mắn.",
+    "effects": {
+      "sanity": 1,
+      "funds": 2
+    }
+  },
+  {
+    "id": "MIC_75",
+    "text": "Bạn bị đau bụng nhẹ do uống phải nước đun chưa kỹ.",
+    "effects": {
+      "health": -2
+    }
+  },
+  {
+    "id": "MIC_76",
+    "text": "Một buổi chiều hiếm hoi cả buồng giam im ắng, ai nấy đều chìm vào suy tư.",
+    "effects": {
+      "sanity": 1
+    }
+  },
+  {
+    "id": "MIC_77",
+    "text": "Bạn đổi được ít muối ớt từ bếp, bữa cơm nhạt nhẽo trở nên dễ nuốt hơn.",
+    "effects": {
+      "sanity": 1,
+      "health": 1
+    }
+  },
+  {
+    "id": "MIC_78",
+    "text": "Cán bộ trực nhắc nhở cả phòng giữ vệ sinh chung sau giờ ăn.",
+    "effects": {
+      "rehab": 1
+    }
+  },
+  {
+    "id": "MIC_79",
+    "text": "Bạn mơ thấy mình đang đi dạo ngoài phố, tỉnh dậy thấy lòng trống rỗng.",
+    "effects": {
+      "sanity": -2
+    }
+  },
+  {
+    "id": "MIC_80",
+    "text": "Hoàn thành một tuần không có bất kỳ va chạm nào, bạn thấy tự tin hơn.",
+    "effects": {
+      "sanity": 2,
+      "rehab": 1
+    }
   }
 ]

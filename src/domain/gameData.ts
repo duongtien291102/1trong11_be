@@ -23,6 +23,10 @@ export interface CatalogPayload {
   crimes: unknown[]
   events: unknown[]
   micros: unknown[]
+  ambient: unknown[]
+  passive: unknown[]
+  seasonal: unknown[]
+  monthlyConfig: Record<string, unknown>
   sources: unknown[]
   facts: FactItem[]
   endings: EndingItem[]
@@ -59,7 +63,7 @@ export function validateCatalogPayload(payload: CatalogPayload): void {
       throw new Error('Event missing tags array')
     }
   }
-  if (payload.micros.length !== 12) throw new Error('Invalid micros count')
+  if (payload.micros.length !== 80 || payload.ambient.length !== 80 || payload.passive.length !== 32 || payload.seasonal.length !== 16) throw new Error('Invalid monthly event counts')
   if (payload.sources.length !== 18) throw new Error('Invalid sources count')
   if (payload.facts.length === 0 || payload.facts.some(f => f.collectionStatus !== 'DONE')) {
     throw new Error('Invalid facts payload')

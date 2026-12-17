@@ -1,0 +1,10 @@
+{
+  "microEventChance": 0.7,
+  "ambientEventChance": 1.0,
+  "ambientEventsPerMonth": [
+    1,
+    2
+  ],
+  "passiveEventChance": 0.2,
+  "seasonalEventChance": 1.0
+}

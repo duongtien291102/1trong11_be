@@ -59,6 +59,9 @@ test('GET /api/health and GET /api/catalog return canonical v2.3 data', async ()
       crimes: unknown[]
       events: Array<{ tags?: unknown }>
       micros: unknown[]
+      ambient: unknown[]
+      passive: unknown[]
+      seasonal: unknown[]
       sources: unknown[]
       facts: Array<{ collectionStatus: string }>
       endings: Array<{ id: string }>
@@ -70,7 +73,7 @@ test('GET /api/health and GET /api/catalog return canonical v2.3 data', async ()
     assert.equal(catalog.crimes.length, 30)
     assert.equal(catalog.events.length, 49)
     assert.ok(catalog.events.every(e => Array.isArray(e.tags)))
-    assert.equal(catalog.micros.length, 12)
+    assert.deepEqual([catalog.micros.length,catalog.ambient.length,catalog.passive.length,catalog.seasonal.length],[80,80,32,16])
     assert.equal(catalog.sources.length, 18)
     assert.equal(catalog.facts.length, 48)
     assert.ok(catalog.facts.every(f => f.collectionStatus === 'DONE'))

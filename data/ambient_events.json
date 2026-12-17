@@ -1,0 +1,1351 @@
+{
+  "_meta": {
+    "description": "80 Ambient events chạy hàng tháng, không pop-up, tác động nhẹ (±1–3), phân bổ đều 5 chỉ số (16 Health, 16 Sanity, 16 Rehab, 16 Respect, 16 Funds).",
+    "recommendedChancePerMonth": 1.0,
+    "eventsPerMonth": [
+      1,
+      2
+    ],
+    "schemaNote": "Dùng conditions schema v2.3 (allOf/anyOf)."
+  },
+  "events": [
+    {
+      "id": "AMB_HEALTH_01",
+      "text": "Cơn đau đầu dai dẳng vì thiếu ngủ.",
+      "effects": {
+        "health": -1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "maxHealth": 40
+          }
+        ]
+      },
+      "weight": 10
+    },
+    {
+      "id": "AMB_HEALTH_02",
+      "text": "Bữa ăn hôm nay có thêm chút rau xanh, cơ thể nhẹ nhõm hơn.",
+      "effects": {
+        "health": 1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "stance": "LAY_LOW"
+          }
+        ]
+      },
+      "weight": 8
+    },
+    {
+      "id": "AMB_HEALTH_03",
+      "text": "Vết thương cũ tái phát khi trời trở lạnh.",
+      "effects": {
+        "health": -2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "maxHealth": 60
+          },
+          {
+            "countries": [
+              "US",
+              "SV"
+            ]
+          }
+        ]
+      },
+      "weight": 7
+    },
+    {
+      "id": "AMB_HEALTH_04",
+      "text": "Bạn tập thể dục đều đặn, gân cốt dẻo dai hơn.",
+      "effects": {
+        "health": 2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "stance": "TRAIN_STUDY"
+          }
+        ]
+      },
+      "weight": 9
+    },
+    {
+      "id": "AMB_HEALTH_05",
+      "text": "Bạn bị ngộ độc nhẹ sau bữa ăn không đảm bảo vệ sinh.",
+      "effects": {
+        "health": -2,
+        "sanity": -1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "countries": [
+              "US",
+              "SV"
+            ]
+          }
+        ]
+      },
+      "weight": 6
+    },
+    {
+      "id": "AMB_HEALTH_06",
+      "text": "Buổi sáng thức dậy, bạn thấy khỏe khoắn lạ thường.",
+      "effects": {
+        "health": 1,
+        "sanity": 1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "minHealth": 60
+          }
+        ]
+      },
+      "weight": 8
+    },
+    {
+      "id": "AMB_HEALTH_07",
+      "text": "Bạn lao động quá sức, tối về đau nhức khắp người.",
+      "effects": {
+        "health": -2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "stance": "HARD_LABOR"
+          }
+        ]
+      },
+      "weight": 7
+    },
+    {
+      "id": "AMB_HEALTH_08",
+      "text": "Một bạn tù chia cho bạn ít thuốc cảm còn dư.",
+      "effects": {
+        "health": 1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "minFunds": 30
+          }
+        ]
+      },
+      "weight": 5
+    },
+    {
+      "id": "AMB_HEALTH_09",
+      "text": "Không khí ẩm thấp trong buồng giam khiến cổ họng bạn đau rát.",
+      "effects": {
+        "health": -1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "countries": [
+              "VN",
+              "SV"
+            ]
+          }
+        ]
+      },
+      "weight": 7
+    },
+    {
+      "id": "AMB_HEALTH_10",
+      "text": "Được kiểm tra sức khỏe định kỳ và bổ sung vitamin miễn phí.",
+      "effects": {
+        "health": 2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "countries": [
+              "NO"
+            ]
+          }
+        ]
+      },
+      "weight": 8
+    },
+    {
+      "id": "AMB_HEALTH_11",
+      "text": "Cơ bắp săn chắc hơn rõ rệt sau nhiều tuần hít đất đều đặn.",
+      "effects": {
+        "health": 2,
+        "respect": 1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "stance": "TRAIN_STUDY"
+          },
+          {
+            "minHealth": 50
+          }
+        ]
+      },
+      "weight": 6
+    },
+    {
+      "id": "AMB_HEALTH_12",
+      "text": "Bụi bặm từ xưởng gia công làm bạn ho khan suốt buổi tối.",
+      "effects": {
+        "health": -2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "stance": "HARD_LABOR"
+          },
+          {
+            "excludedCountries": [
+              "NO"
+            ]
+          }
+        ]
+      },
+      "weight": 7
+    },
+    {
+      "id": "AMB_HEALTH_13",
+      "text": "Nhờ giữ nếp sinh hoạt điều độ, nhịp tim và giấc ngủ của bạn ổn định.",
+      "effects": {
+        "health": 1,
+        "sanity": 1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "minRehab": 55
+          }
+        ]
+      },
+      "weight": 6
+    },
+    {
+      "id": "AMB_HEALTH_14",
+      "text": "Căng thẳng kéo dài làm dạ dày bạn đau âm ỉ sau bữa tối.",
+      "effects": {
+        "health": -2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "maxSanity": 35
+          }
+        ]
+      },
+      "weight": 8
+    },
+    {
+      "id": "AMB_HEALTH_15",
+      "text": "Nhận được hộp thực phẩm bổ sung từ gói tiếp tế gia đình.",
+      "effects": {
+        "health": 2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "minFamilySupport": 2
+          },
+          {
+            "excludedCountries": [
+              "SV"
+            ]
+          }
+        ]
+      },
+      "weight": 6
+    },
+    {
+      "id": "AMB_HEALTH_16",
+      "text": "Sân tập nắng gắt khiến bạn bị say nắng nhẹ, hoa mắt chóng mặt.",
+      "effects": {
+        "health": -1,
+        "sanity": -1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "countries": [
+              "SV",
+              "VN"
+            ]
+          }
+        ]
+      },
+      "weight": 6
+    },
+    {
+      "id": "AMB_SANITY_01",
+      "text": "Nghe tiếng còi báo động trong mơ suốt đêm.",
+      "effects": {
+        "sanity": -1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "maxSanity": 50
+          }
+        ]
+      },
+      "weight": 10
+    },
+    {
+      "id": "AMB_SANITY_02",
+      "text": "Bức thư ngắn từ người thân được chuyển đến.",
+      "effects": {
+        "sanity": 2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "minFamilySupport": 1
+          },
+          {
+            "excludedCountries": [
+              "SV"
+            ]
+          }
+        ]
+      },
+      "weight": 9
+    },
+    {
+      "id": "AMB_SANITY_03",
+      "text": "Bạn nằm im nghe tiếng mưa rơi ngoài mái tôn, lòng dịu lại.",
+      "effects": {
+        "sanity": 2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "stance": "LAY_LOW"
+          }
+        ]
+      },
+      "weight": 7
+    },
+    {
+      "id": "AMB_SANITY_04",
+      "text": "Một tù nhân gây sự vô cớ, bạn phải nén giận.",
+      "effects": {
+        "sanity": -2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "maxRespect": 30
+          }
+        ]
+      },
+      "weight": 6
+    },
+    {
+      "id": "AMB_SANITY_05",
+      "text": "Bạn nhớ nhà da diết, nước mắt lăn dài trên gối.",
+      "effects": {
+        "sanity": -2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "maxFamilySupport": 1
+          }
+        ]
+      },
+      "weight": 8
+    },
+    {
+      "id": "AMB_SANITY_06",
+      "text": "Bạn thiền định mỗi tối, tâm trí dần tĩnh lặng.",
+      "effects": {
+        "sanity": 2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "stance": "TRAIN_STUDY"
+          }
+        ]
+      },
+      "weight": 7
+    },
+    {
+      "id": "AMB_SANITY_07",
+      "text": "Bạn kể chuyện cười cho cả buồng, tiếng cười xua tan căng thẳng.",
+      "effects": {
+        "sanity": 1,
+        "respect": 1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "stance": "SOCIALIZE"
+          }
+        ]
+      },
+      "weight": 6
+    },
+    {
+      "id": "AMB_SANITY_08",
+      "text": "Cơn ác mộng kéo dài khiến bạn tỉnh giấc giữa đêm, mồ hôi ướt đẫm.",
+      "effects": {
+        "sanity": -2,
+        "health": -1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "maxSanity": 30
+          }
+        ]
+      },
+      "weight": 8
+    },
+    {
+      "id": "AMB_SANITY_09",
+      "text": "Không gian phòng riêng yên tĩnh giúp bạn đọc hết một cuốn sách dày.",
+      "effects": {
+        "sanity": 2,
+        "rehab": 1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "countries": [
+              "NO"
+            ]
+          }
+        ]
+      },
+      "weight": 8
+    },
+    {
+      "id": "AMB_SANITY_10",
+      "text": "Tiếng quát tháo và cửa sắt đóng sập liên tục làm thần kinh bạn căng như dây đàn.",
+      "effects": {
+        "sanity": -2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "countries": [
+              "US",
+              "SV"
+            ]
+          }
+        ]
+      },
+      "weight": 7
+    },
+    {
+      "id": "AMB_SANITY_11",
+      "text": "Nhìn lịch đếm ngược từng tháng còn lại, bạn thấy thêm chút hy vọng.",
+      "effects": {
+        "sanity": 2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "maxSentenceRemaining": 24
+          }
+        ]
+      },
+      "weight": 7
+    },
+    {
+      "id": "AMB_SANITY_12",
+      "text": "Án phạt còn quá dài khiến bạn có lúc cảm thấy mọi nỗ lực đều vô nghĩa.",
+      "effects": {
+        "sanity": -2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "minSentenceRemaining": 96
+          }
+        ]
+      },
+      "weight": 6
+    },
+    {
+      "id": "AMB_SANITY_13",
+      "text": "Cảm giác luôn phải dè chừng sau lưng vì làm chỉ điểm làm bạn kiệt quệ tinh thần.",
+      "effects": {
+        "sanity": -3
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "isSnitch": true
+          }
+        ]
+      },
+      "weight": 9
+    },
+    {
+      "id": "AMB_SANITY_14",
+      "text": "Buổi trò chuyện cùng chuyên viên tâm lý trại giúp bạn giải tỏa nhiều áp lực.",
+      "effects": {
+        "sanity": 3
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "countries": [
+              "NO"
+            ]
+          }
+        ]
+      },
+      "weight": 6
+    },
+    {
+      "id": "AMB_SANITY_15",
+      "text": "Nỗi uất ức vì mang án oan lại trỗi dậy trong đêm khuya.",
+      "effects": {
+        "sanity": -2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "isWrongful": true
+          }
+        ]
+      },
+      "weight": 8
+    },
+    {
+      "id": "AMB_SANITY_16",
+      "text": "Bạn tự pha một tách trà nóng và ngắm nắng chiều qua song sắt.",
+      "effects": {
+        "sanity": 1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "minFunds": 20
+          }
+        ]
+      },
+      "weight": 6
+    },
+    {
+      "id": "AMB_REHAB_01",
+      "text": "Quản giáo nhắc nhở vì đi trễ điểm danh.",
+      "effects": {
+        "rehab": -1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "stance": "HARD_LABOR"
+          }
+        ]
+      },
+      "weight": 9
+    },
+    {
+      "id": "AMB_REHAB_02",
+      "text": "Hoàn thành tốt phần việc được giao, được ghi nhận.",
+      "effects": {
+        "rehab": 1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "stance": "HARD_LABOR"
+          }
+        ]
+      },
+      "weight": 9
+    },
+    {
+      "id": "AMB_REHAB_03",
+      "text": "Bạn tự nguyện dọn dẹp khu vực chung, không ai yêu cầu.",
+      "effects": {
+        "rehab": 2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "minRehab": 50
+          }
+        ]
+      },
+      "weight": 6
+    },
+    {
+      "id": "AMB_REHAB_04",
+      "text": "Bạn lỡ lời cãi lại quản giáo, bị nhắc nhở.",
+      "effects": {
+        "rehab": -2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "maxRehab": 40
+          }
+        ]
+      },
+      "weight": 6
+    },
+    {
+      "id": "AMB_REHAB_05",
+      "text": "Bạn tham gia lớp học nghề, tiếp thu thêm kỹ năng mới.",
+      "effects": {
+        "rehab": 2,
+        "sanity": 1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "stance": "TRAIN_STUDY"
+          }
+        ]
+      },
+      "weight": 7
+    },
+    {
+      "id": "AMB_REHAB_06",
+      "text": "Bạn bị lập biên bản nhắc nhở vì nói chuyện riêng trong giờ lao động.",
+      "effects": {
+        "rehab": -1,
+        "sanity": -1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "stance": "SOCIALIZE"
+          }
+        ]
+      },
+      "weight": 6
+    },
+    {
+      "id": "AMB_REHAB_07",
+      "text": "Bạn được biểu dương trong buổi sinh hoạt tổ.",
+      "effects": {
+        "rehab": 2,
+        "respect": 1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "minRehab": 60
+          }
+        ]
+      },
+      "weight": 5
+    },
+    {
+      "id": "AMB_REHAB_08",
+      "text": "Chấp hành nghiêm túc nội quy gấp chăn màn, được tổ trưởng cộng điểm thi đua.",
+      "effects": {
+        "rehab": 2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "countries": [
+              "VN"
+            ]
+          }
+        ]
+      },
+      "weight": 8
+    },
+    {
+      "id": "AMB_REHAB_09",
+      "text": "Tham gia nhóm đọc sách và thảo luận kỹ năng sống tại thư viện trại.",
+      "effects": {
+        "rehab": 2,
+        "sanity": 1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "countries": [
+              "NO",
+              "US"
+            ]
+          }
+        ]
+      },
+      "weight": 6
+    },
+    {
+      "id": "AMB_REHAB_10",
+      "text": "Quản giáo nghi ngờ bạn dính líu đến băng nhóm nên ghi chú xấu vào hồ sơ.",
+      "effects": {
+        "rehab": -2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "minGangTier": 1
+          }
+        ]
+      },
+      "weight": 8
+    },
+    {
+      "id": "AMB_REHAB_11",
+      "text": "Bạn giữ thái độ điềm tĩnh khi bị kiểm tra phòng đột xuất, được đánh giá tốt.",
+      "effects": {
+        "rehab": 1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "stance": "LAY_LOW"
+          }
+        ]
+      },
+      "weight": 7
+    },
+    {
+      "id": "AMB_REHAB_12",
+      "text": "Hoàn thành bài thu hoạch cải tạo hàng tháng đúng hạn.",
+      "effects": {
+        "rehab": 2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "countries": [
+              "VN"
+            ]
+          },
+          {
+            "minRehab": 40
+          }
+        ]
+      },
+      "weight": 7
+    },
+    {
+      "id": "AMB_REHAB_13",
+      "text": "Bạn quên đeo bảng tên đúng quy định khi ra sân tập, bị trừ điểm nề nếp.",
+      "effects": {
+        "rehab": -1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "maxRehab": 55
+          }
+        ]
+      },
+      "weight": 6
+    },
+    {
+      "id": "AMB_REHAB_14",
+      "text": "Đạt chứng chỉ hoàn thành chuyên đề kỹ năng nghề cơ bản.",
+      "effects": {
+        "rehab": 3,
+        "sanity": 1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "countries": [
+              "NO"
+            ]
+          },
+          {
+            "stance": "TRAIN_STUDY"
+          }
+        ]
+      },
+      "weight": 6
+    },
+    {
+      "id": "AMB_REHAB_15",
+      "text": "Thái độ khép kín quá mức khiến cán bộ khó đánh giá tiến bộ của bạn.",
+      "effects": {
+        "rehab": -1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "stance": "LAY_LOW"
+          },
+          {
+            "maxSanity": 40
+          }
+        ]
+      },
+      "weight": 5
+    },
+    {
+      "id": "AMB_REHAB_16",
+      "text": "Bạn chủ động hỗ trợ dịch giấy tờ cho một phạm nhân không rành ngôn ngữ.",
+      "effects": {
+        "rehab": 2,
+        "respect": 1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "minRehab": 50
+          }
+        ]
+      },
+      "weight": 5
+    },
+    {
+      "id": "AMB_RESPECT_01",
+      "text": "Một tù nhân mới chào hỏi bạn bằng ánh mắt dò xét.",
+      "effects": {
+        "respect": -1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "maxRespect": 30
+          }
+        ]
+      },
+      "weight": 8
+    },
+    {
+      "id": "AMB_RESPECT_02",
+      "text": "Bạn đứng ra can ngăn một vụ cãi vã nhỏ.",
+      "effects": {
+        "respect": 1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "stance": "SOCIALIZE"
+          }
+        ]
+      },
+      "weight": 7
+    },
+    {
+      "id": "AMB_RESPECT_03",
+      "text": "Bạn chia sẻ phần ăn của mình cho một bạn tù yếu thế.",
+      "effects": {
+        "respect": 2,
+        "health": -1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "minFunds": 50
+          }
+        ]
+      },
+      "weight": 5
+    },
+    {
+      "id": "AMB_RESPECT_04",
+      "text": "Một nhóm tù nhân lớn tiếng khiêu khích bạn.",
+      "effects": {
+        "respect": -2,
+        "sanity": -1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "maxRespect": 20
+          }
+        ]
+      },
+      "weight": 7
+    },
+    {
+      "id": "AMB_RESPECT_05",
+      "text": "Bạn giúp một tù nhân mới hiểu nội quy buồng giam.",
+      "effects": {
+        "respect": 2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "minRespect": 40
+          }
+        ]
+      },
+      "weight": 6
+    },
+    {
+      "id": "AMB_RESPECT_06",
+      "text": "Bạn kể một câu chuyện thú vị, cả buồng lắng nghe.",
+      "effects": {
+        "respect": 1,
+        "sanity": 1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "stance": "SOCIALIZE"
+          }
+        ]
+      },
+      "weight": 5
+    },
+    {
+      "id": "AMB_RESPECT_07",
+      "text": "Bạn bị đồn thổi điều tiếng không hay trong buồng giam.",
+      "effects": {
+        "respect": -2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "minRehab": 70
+          }
+        ]
+      },
+      "weight": 4
+    },
+    {
+      "id": "AMB_RESPECT_08",
+      "text": "Đàn em trong khu giam chủ động nhường chỗ đẹp ngoài sân tập cho bạn.",
+      "effects": {
+        "respect": 2,
+        "sanity": 1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "minRespect": 65
+          }
+        ]
+      },
+      "weight": 6
+    },
+    {
+      "id": "AMB_RESPECT_09",
+      "text": "Vài người xì xào gọi bạn là 'con ngoan của quản giáo'.",
+      "effects": {
+        "respect": -2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "minRehab": 75
+          },
+          {
+            "excludedCountries": [
+              "NO"
+            ]
+          }
+        ]
+      },
+      "weight": 6
+    },
+    {
+      "id": "AMB_RESPECT_10",
+      "text": "Bạn giữ lời hứa trả món nợ nhỏ đúng hẹn, tạo được uy tín trong buồng.",
+      "effects": {
+        "respect": 2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "minFunds": 20
+          }
+        ]
+      },
+      "weight": 6
+    },
+    {
+      "id": "AMB_RESPECT_11",
+      "text": "Tin đồn về việc bạn hay nói chuyện riêng với cán bộ lan ra trong phòng.",
+      "effects": {
+        "respect": -3
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "isSnitch": true
+          }
+        ]
+      },
+      "weight": 8
+    },
+    {
+      "id": "AMB_RESPECT_12",
+      "text": "Màn thể hiện sức bền ấn tượng ở khu xà đơn khiến nhiều người nể phục.",
+      "effects": {
+        "respect": 2,
+        "health": 1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "stance": "TRAIN_STUDY"
+          },
+          {
+            "minHealth": 70
+          }
+        ]
+      },
+      "weight": 6
+    },
+    {
+      "id": "AMB_RESPECT_13",
+      "text": "Bạn nhường bước quá nhanh trong một lần va chạm ở hành lang.",
+      "effects": {
+        "respect": -1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "stance": "LAY_LOW"
+          }
+        ]
+      },
+      "weight": 7
+    },
+    {
+      "id": "AMB_RESPECT_14",
+      "text": "Bạn đứng ra dàn xếp êm thấm mâu thuẫn phân chia chỗ ngủ trong buồng.",
+      "effects": {
+        "respect": 2,
+        "rehab": 1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "minRespect": 50
+          },
+          {
+            "minRehab": 50
+          }
+        ]
+      },
+      "weight": 6
+    },
+    {
+      "id": "AMB_RESPECT_15",
+      "text": "Băng nhóm trong khu giam gật đầu công nhận vị thế của bạn.",
+      "effects": {
+        "respect": 2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "minGangTier": 1
+          },
+          {
+            "countries": [
+              "US",
+              "SV"
+            ]
+          }
+        ]
+      },
+      "weight": 7
+    },
+    {
+      "id": "AMB_RESPECT_16",
+      "text": "Bạn từ chối tham gia trò cá cược chui, bị vài kẻ mỉa mai là nhát gan.",
+      "effects": {
+        "respect": -1,
+        "rehab": 1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "excludedCountries": [
+              "NO"
+            ]
+          }
+        ]
+      },
+      "weight": 5
+    },
+    {
+      "id": "AMB_FUNDS_01",
+      "text": "Mất 10 Funds vì quên khóa tủ đồ cá nhân.",
+      "effects": {
+        "funds": -10
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "minFunds": 10
+          }
+        ]
+      },
+      "weight": 8
+    },
+    {
+      "id": "AMB_FUNDS_02",
+      "text": "Nhặt được 5 Funds rơi ngoài sân tập.",
+      "effects": {
+        "funds": 5
+      },
+      "conditions": {},
+      "weight": 7
+    },
+    {
+      "id": "AMB_FUNDS_03",
+      "text": "Bạn bán được ít đồ thủ công cho bạn tù, kiếm chút tiền lẻ.",
+      "effects": {
+        "funds": 8,
+        "rehab": 1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "minRehab": 40
+          }
+        ]
+      },
+      "weight": 6
+    },
+    {
+      "id": "AMB_FUNDS_04",
+      "text": "Bạn phải chi 15 Funds mua thuốc cảm vì trời trở lạnh.",
+      "effects": {
+        "funds": -15,
+        "health": 1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "minFunds": 20
+          }
+        ]
+      },
+      "weight": 6
+    },
+    {
+      "id": "AMB_FUNDS_05",
+      "text": "Một bạn tù trả nợ cũ cho bạn bằng vài gói mì.",
+      "effects": {
+        "funds": 10,
+        "sanity": 1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "minRespect": 40
+          }
+        ]
+      },
+      "weight": 5
+    },
+    {
+      "id": "AMB_FUNDS_06",
+      "text": "Bạn bị mất trộm ít đồ lưu ký trong tủ cá nhân.",
+      "effects": {
+        "funds": -20,
+        "sanity": -1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "maxRespect": 25
+          },
+          {
+            "minFunds": 30
+          }
+        ]
+      },
+      "weight": 5
+    },
+    {
+      "id": "AMB_FUNDS_07",
+      "text": "Bạn làm thêm giờ ở xưởng, kiếm được 12 Funds.",
+      "effects": {
+        "funds": 12,
+        "health": -1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "stance": "HARD_LABOR"
+          }
+        ]
+      },
+      "weight": 7
+    },
+    {
+      "id": "AMB_FUNDS_08",
+      "text": "Giá nhu yếu phẩm tại canteen tăng nhẹ, bạn tốn thêm 10 Funds tháng này.",
+      "effects": {
+        "funds": -10
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "countries": [
+              "US"
+            ]
+          },
+          {
+            "minFunds": 15
+          }
+        ]
+      },
+      "weight": 7
+    },
+    {
+      "id": "AMB_FUNDS_09",
+      "text": "Nhận được khoản phụ cấp học tập/lao động (dagpenger) đều đặn.",
+      "effects": {
+        "funds": 15,
+        "sanity": 1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "countries": [
+              "NO"
+            ]
+          }
+        ]
+      },
+      "weight": 8
+    },
+    {
+      "id": "AMB_FUNDS_10",
+      "text": "Gia đình gửi thêm một khoản nhỏ vào tài khoản lưu ký của bạn.",
+      "effects": {
+        "funds": 20,
+        "sanity": 1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "minFamilySupport": 2
+          },
+          {
+            "excludedCountries": [
+              "SV"
+            ]
+          }
+        ]
+      },
+      "weight": 6
+    },
+    {
+      "id": "AMB_FUNDS_11",
+      "text": "Bạn viết giúp đơn từ cho bạn cùng buồng, được bồi dưỡng 10 Funds.",
+      "effects": {
+        "funds": 10,
+        "respect": 1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "stance": "TRAIN_STUDY"
+          }
+        ]
+      },
+      "weight": 6
+    },
+    {
+      "id": "AMB_FUNDS_12",
+      "text": "Chi 12 Funds mua thêm dầu gội, xà phòng và bàn chải mới.",
+      "effects": {
+        "funds": -12,
+        "health": 1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "minFunds": 15
+          }
+        ]
+      },
+      "weight": 7
+    },
+    {
+      "id": "AMB_FUNDS_13",
+      "text": "Đạt năng suất vượt định mức ở xưởng gia công, nhận thưởng 15 Funds.",
+      "effects": {
+        "funds": 15,
+        "rehab": 1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "stance": "HARD_LABOR"
+          },
+          {
+            "countries": [
+              "VN"
+            ]
+          }
+        ]
+      },
+      "weight": 7
+    },
+    {
+      "id": "AMB_FUNDS_14",
+      "text": "Bạn mời vài người cùng buồng uống trà để giữ mối quan hệ tốt.",
+      "effects": {
+        "funds": -10,
+        "respect": 2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "stance": "SOCIALIZE"
+          },
+          {
+            "minFunds": 15
+          }
+        ]
+      },
+      "weight": 6
+    },
+    {
+      "id": "AMB_FUNDS_15",
+      "text": "Phí gọi điện về nhà ngốn mất 15 Funds trong tài khoản lưu ký.",
+      "effects": {
+        "funds": -15,
+        "sanity": 2
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "countries": [
+              "US"
+            ]
+          },
+          {
+            "minFamilySupport": 1
+          },
+          {
+            "minFunds": 20
+          }
+        ]
+      },
+      "weight": 7
+    },
+    {
+      "id": "AMB_FUNDS_16",
+      "text": "Nhờ tiết kiệm chi tiêu cả tháng, bạn dư ra được một khoản nhỏ.",
+      "effects": {
+        "funds": 6,
+        "sanity": 1
+      },
+      "conditions": {
+        "allOf": [
+          {
+            "stance": "LAY_LOW"
+          }
+        ]
+      },
+      "weight": 6
+    }
+  ]
+}

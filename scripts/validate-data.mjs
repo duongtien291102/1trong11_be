@@ -9,6 +9,10 @@ const sources = read("sources.json");
 const crimes = read("crimes.json");
 const events = read("events.json");
 const microEvents = read("micro_events.json");
+const ambient = read("ambient_events.json").events;
+const passiveData = read("passive_events.json");
+const passive = [...passiveData.riskEvents, ...passiveData.benefitEvents];
+const seasonal = read("seasonal_events.json").events;
 const facts = read("facts.json");
 
 const errors = [];
@@ -26,7 +30,14 @@ const countryIds = checkUniqueIds(countries, "countries.json");
 const sourceIds = checkUniqueIds(sources, "sources.json");
 checkUniqueIds(crimes, "crimes.json");
 const eventIds = checkUniqueIds(events, "events.json");
-checkUniqueIds(microEvents, "micro_events.json");
+checkUniqueIds([...microEvents, ...ambient, ...passive, ...seasonal, ...events], "event catalog");
+for (const ev of [...ambient, ...passive, ...seasonal]) {
+  for (const clause of [...(ev.conditions?.allOf ?? []), ...(ev.conditions?.anyOf ?? [])]) {
+    for (const id of [...(clause.countries ?? []), ...(clause.excludedCountries ?? [])]) {
+      if (!countryIds.has(id)) errors.push(`[INVALID COUNTRY] ${ev.id} -> ${id}`);
+    }
+  }
+}
 checkUniqueIds(facts, "facts.json");
 
 const countryWeightSum = countries.reduce((s, c) => s + c.gameplayTuning.spawnWeight, 0);
@@ -54,4 +65,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`Validation PASSED! (${countries.length} countries, ${crimes.length} crimes, ${events.length} events, ${microEvents.length} micro-events, ${facts.length} facts, ${sources.length} sources)`);
+console.log(`Validation PASSED! (${countries.length} countries, ${crimes.length} crimes, ${events.length} main events, ${microEvents.length} micro, ${ambient.length} ambient, ${passive.length} passive, ${seasonal.length} seasonal, ${facts.length} facts, ${sources.length} sources)`);
