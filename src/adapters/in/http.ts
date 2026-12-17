@@ -1,11 +1,13 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
 import type { GameApiService } from '../../application/gameApiService.js'
+import { MpError, type MultiplayerService } from '../../application/multiplayerService.js'
 import { MAX_SAVE_BYTES } from '../../domain/gameData.js'
 
 export interface ApiOptions {
   corsOrigin?: string
   rateLimitMax?: number
   rateLimitWindowMs?: number
+  multiplayerService?: MultiplayerService
 }
 
 function sendJson(response: ServerResponse, status: number, body: unknown, cacheControl = 'no-store') {
@@ -46,7 +48,42 @@ function clientIp(request: IncomingMessage): string {
   return request.socket.remoteAddress ?? 'unknown'
 }
 
+async function readJsonBody(request: IncomingMessage): Promise<Record<string, unknown>> {
+  let raw = ''
+  try {
+    raw = await readBody(request, 16_384)
+  } catch (err: unknown) {
+    if (err instanceof Error && err.message === 'PAYLOAD_TOO_LARGE') {
+      throw new MpError(413, 'BAD_REQUEST', 'Payload quá lớn.')
+    }
+    throw err
+  }
+  if (!raw.trim()) return {}
+  try {
+    const parsed = JSON.parse(raw) as unknown
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      throw new MpError(400, 'BAD_REQUEST', 'Body phải là JSON object.')
+    }
+    return parsed as Record<string, unknown>
+  } catch (err) {
+    if (err instanceof MpError) throw err
+    throw new MpError(400, 'BAD_REQUEST', 'JSON body không hợp lệ.')
+  }
+}
+
+function sendMpError(response: ServerResponse, err: MpError) {
+  sendJson(response, err.status, {
+    ok: false,
+    error: {
+      code: err.code,
+      message: err.message,
+      ...(err.details ? { details: err.details } : {}),
+    },
+  })
+}
+
 export function createApi(service?: GameApiService, options: ApiOptions = {}) {
+  const mpService = options.multiplayerService
   const allowedOrigins = options.corsOrigin
     ? options.corsOrigin.split(',').map(s => s.trim()).filter(Boolean)
     : null
@@ -79,8 +116,8 @@ export function createApi(service?: GameApiService, options: ApiOptions = {}) {
       response.setHeader('Access-Control-Allow-Origin', origin)
       response.setHeader('Vary', 'Origin')
     }
-    response.setHeader('Access-Control-Allow-Methods', 'GET, PUT, OPTIONS')
-    response.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-Save-Token')
+    response.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, PUT, OPTIONS')
+    response.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-Save-Token, X-Player-Token')
     response.setHeader('X-Content-Type-Options', 'nosniff')
     response.setHeader('X-Frame-Options', 'DENY')
     response.setHeader('Referrer-Policy', 'no-referrer')
@@ -170,8 +207,74 @@ export function createApi(service?: GameApiService, options: ApiOptions = {}) {
         }
       }
 
+      if (mpService && pathname.startsWith('/api/mp/')) {
+        const rawPlayerToken = request.headers['x-player-token']
+        const playerToken = typeof rawPlayerToken === 'string' ? rawPlayerToken : undefined
+
+        if (request.method === 'POST' && pathname === '/api/mp/rooms') {
+          const body = await readJsonBody(request)
+          const data = await mpService.createRoom(body.hostName)
+          sendJson(response, 201, { ok: true, data })
+          return
+        }
+
+        const roomMatch = /^\/api\/mp\/rooms\/([^/]+)(?:\/(join|stance|commit|speed|quickchat|votekick))?$/.exec(
+          pathname,
+        )
+        if (roomMatch) {
+          const roomId = decodeURIComponent(roomMatch[1]!)
+          const action = roomMatch[2]
+
+          if (request.method === 'GET' && !action) {
+            const data = await mpService.getRoomState(roomId, playerToken)
+            sendJson(response, 200, { ok: true, data })
+            return
+          }
+          if (request.method === 'POST' && action === 'join') {
+            const body = await readJsonBody(request)
+            const data = await mpService.joinRoom(roomId, body.playerName)
+            sendJson(response, 201, { ok: true, data })
+            return
+          }
+          if (request.method === 'PATCH' && action === 'stance') {
+            const body = await readJsonBody(request)
+            const data = await mpService.setIntendedStance(roomId, playerToken, body.intendedStance)
+            sendJson(response, 200, { ok: true, data })
+            return
+          }
+          if (request.method === 'POST' && action === 'commit') {
+            const body = await readJsonBody(request)
+            const data = await mpService.commitStance(roomId, playerToken, body.stance)
+            sendJson(response, 200, { ok: true, data })
+            return
+          }
+          if (request.method === 'PATCH' && action === 'speed') {
+            const body = await readJsonBody(request)
+            const data = await mpService.setSharedSpeed(roomId, playerToken, body.speed)
+            sendJson(response, 200, { ok: true, data })
+            return
+          }
+          if (request.method === 'POST' && action === 'quickchat') {
+            const body = await readJsonBody(request)
+            const data = await mpService.sendQuickChat(roomId, playerToken, body.presetCode)
+            sendJson(response, 201, { ok: true, data })
+            return
+          }
+          if (request.method === 'POST' && action === 'votekick') {
+            const body = await readJsonBody(request)
+            const data = await mpService.voteKick(roomId, playerToken, body.targetPlayerId)
+            sendJson(response, 200, { ok: true, data })
+            return
+          }
+        }
+      }
+
       sendJson(response, 404, { error: 'NOT_FOUND' })
-    } catch {
+    } catch (err) {
+      if (err instanceof MpError) {
+        sendMpError(response, err)
+        return
+      }
       sendJson(response, 500, { error: 'INTERNAL_SERVER_ERROR' })
     }
   })

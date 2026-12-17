@@ -1,0 +1,628 @@
+import {
+  buildInitialMpGameState,
+  calculateSharedReputationDelta,
+  calculateSharedStanceBonus,
+  resolveMpPlayerMonth,
+  type MpCountryTuning,
+  type MpGameState,
+} from '../domain/mpTurnEngine.js'
+import {
+  QUICK_CHAT_PRESETS,
+  ownedGameState,
+  statsView,
+  effectView,
+  logView,
+  toPublicPlayerView,
+  toPrivatePlayerView,
+  type MpCountryId,
+  type MpMessage,
+  type MpVotekick,
+  type MpPlayerRecord,
+  type MpRoom,
+  type MpSpeed,
+  type MpStance,
+  type MpStats,
+  type PrivatePlayerView,
+  type PublicPlayerView,
+  type QuickChatCode,
+} from '../domain/multiplayer.js'
+import type { CatalogStore } from './ports/catalogStore.js'
+import type { MultiplayerStore } from './ports/multiplayerStore.js'
+import type { TokenHasher } from './ports/tokenHasher.js'
+
+export type MpErrorCode = 'UNAUTHORIZED' | 'FORBIDDEN' | 'NOT_FOUND' | 'CONFLICT' | 'BAD_REQUEST' | 'INTERNAL'
+
+export class MpError extends Error {
+  readonly status: number
+  readonly code: MpErrorCode
+  readonly details?: Record<string, unknown>
+
+  constructor(status: number, code: MpErrorCode, message: string, details?: Record<string, unknown>) {
+    super(message)
+    this.status = status
+    this.code = code
+    this.details = details
+  }
+}
+
+export interface MpRoomView {
+  id: string
+  roomCode: string
+  seed: string
+  countryId: MpCountryId
+  crimeId: string
+  sentenceTotal: number
+  initialStats: MpStats
+  familySupport: number
+  hostPlayerId: string | null
+  currentMonth: number
+  status: MpRoom['status']
+  maxPlayers: number
+  sharedSpeed: MpSpeed
+  sharedSpeedUpdatedBy: string | null
+  sharedSpeedUpdatedAt: string | null
+  currentTurnStartedAt: string | null
+  createdAt: string
+  startedAt: string | null
+  finishedAt: string | null
+}
+
+export interface MpCreateOrJoinResult {
+  room: MpRoomView
+  me: {
+    id: string
+    name: string
+    playerToken: string
+  }
+}
+
+export interface MpGetRoomResult {
+  mpVersion: '2.5-mp-alpha'
+  room: MpRoomView
+  players: PublicPlayerView[]
+  myPrivate: PrivatePlayerView
+  recentChats: MpMessage[]
+  soloState?: MpGameState
+  kickVotes: ReturnType<typeof summarizeVotes>[]
+}
+
+function summarizeVotes(targetPlayerId: string, ballots: MpVotekick[], activeCount: number, viewerId: string) {
+  const targetVotes = ballots.filter(v => v.targetPlayerId === targetPlayerId)
+  const votes = targetVotes.length
+  const needed = Math.max(1, Math.min(activeCount - 1, Math.ceil(activeCount * 2 / 3)))
+  return { targetPlayerId, votes, needed, passed: needed > 0 && votes >= needed,
+    hasVoted: targetVotes.some(v => v.voterId === viewerId) }
+}
+
+const VALID_STANCES = new Set<MpStance>(['HARD_LABOR', 'TRAIN_STUDY', 'SOCIALIZE', 'LAY_LOW'])
+const VALID_SPEEDS = new Set<MpSpeed>([1, 4, 16])
+const ROOM_CODE_REGEX = /^[A-Z0-9]{6,10}$/i
+
+interface WeightedItem {
+  spawnWeight?: number
+}
+
+interface CatalogCountryRaw extends WeightedItem {
+  id: MpCountryId
+  gameplayTuning?: { spawnWeight?: number; monthlyDecay?: { health: number; sanity: number } }
+}
+
+interface CatalogCrimeRaw extends WeightedItem {
+  id: string
+  spawnWeight?: number
+  sentenceMonths: { min: number; max: number }
+  initialStats: MpStats
+  familySupport: number
+  defaultGangTierIfHasGangs?: number
+  isWrongful?: boolean
+}
+
+function pickWeighted<T>(items: T[], weightOf: (item: T) => number, rng: () => number): T {
+  const total = items.reduce((sum, item) => sum + Math.max(0, weightOf(item)), 0)
+  if (total <= 0) return items[0]!
+  let roll = rng() * total
+  for (const item of items) {
+    roll -= Math.max(0, weightOf(item))
+    if (roll <= 0) return item
+  }
+  return items[items.length - 1]!
+}
+
+function validatePlayerName(raw: unknown): string {
+  if (typeof raw !== 'string') {
+    throw new MpError(400, 'BAD_REQUEST', 'Tên người chơi không hợp lệ.')
+  }
+  const trimmed = raw.trim()
+  if (trimmed.length < 1 || trimmed.length > 50) {
+    throw new MpError(400, 'BAD_REQUEST', 'Tên người chơi phải từ 1 đến 50 ký tự.')
+  }
+  return trimmed
+}
+
+function makeRoomCode(rng: () => number): string {
+  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+  let out = ''
+  for (let i = 0; i < 6; i++) {
+    out += alphabet[Math.floor(rng() * alphabet.length) % alphabet.length]
+  }
+  return out
+}
+
+function toRoomView(room: MpRoom): MpRoomView {
+  return {
+    id: room.id,
+    roomCode: room.roomCode,
+    seed: room.seed,
+    countryId: room.countryId,
+    crimeId: room.crimeId,
+    sentenceTotal: room.sentenceTotal,
+    initialStats: statsView(room.initialStats),
+    familySupport: room.familySupport,
+    hostPlayerId: room.hostPlayerId,
+    currentMonth: room.currentMonth,
+    status: room.status,
+    maxPlayers: room.maxPlayers,
+    sharedSpeed: room.sharedSpeed,
+    sharedSpeedUpdatedBy: room.sharedSpeedUpdatedBy,
+    sharedSpeedUpdatedAt: room.sharedSpeedUpdatedAt,
+    currentTurnStartedAt: room.currentTurnStartedAt,
+    createdAt: room.createdAt,
+    startedAt: room.startedAt,
+    finishedAt: room.finishedAt,
+  }
+}
+
+export class MultiplayerService {
+  private readonly store: MultiplayerStore
+  private readonly catalogStore: CatalogStore
+  private readonly tokenHasher: TokenHasher
+  private readonly rng: () => number
+  private readonly now: () => Date
+  private readonly randomUuid: () => string
+  private readonly turnWrites = new Map<string, Promise<unknown>>()
+
+  private async serializeTurn<T>(roomRef: string, action: (id: string) => Promise<T>): Promise<T> {
+    const room = await this.resolveRoom(roomRef)
+    if (!room) throw new MpError(404, 'NOT_FOUND', 'Không tìm thấy phòng.')
+    const previous = this.turnWrites.get(room.id) ?? Promise.resolve()
+    const write = previous.catch(() => undefined).then(() => action(room.id))
+    this.turnWrites.set(room.id, write)
+    try { return await write } finally {
+      if (this.turnWrites.get(room.id) === write) this.turnWrites.delete(room.id)
+    }
+  }
+
+  constructor(
+    store: MultiplayerStore,
+    catalogStore: CatalogStore,
+    tokenHasher: TokenHasher,
+    options: { rng?: () => number; now?: () => Date; randomUuid?: () => string } = {},
+  ) {
+    this.store = store
+    this.catalogStore = catalogStore
+    this.tokenHasher = tokenHasher
+    this.rng = options.rng ?? (() => Math.random())
+    this.now = options.now ?? (() => new Date())
+    this.randomUuid =
+      options.randomUuid ??
+      (() => `${Math.floor(this.rng() * 0xffffffff).toString(16).padStart(8, '0')}-${Date.now().toString(16)}`)
+  }
+
+  private async resolveRoom(roomRef: string): Promise<MpRoom | null> {
+    const trimmed = roomRef.trim()
+    if (!trimmed) return null
+    if (ROOM_CODE_REGEX.test(trimmed)) {
+      const byCode = await this.store.getRoomByCode(trimmed.toUpperCase())
+      if (byCode) return byCode
+    }
+    return this.store.getRoomById(trimmed)
+  }
+
+  private async authenticate(roomRef: string, rawToken?: string): Promise<{ room: MpRoom; player: MpPlayerRecord }> {
+    const token = rawToken?.trim()
+    if (!token) {
+      throw new MpError(401, 'UNAUTHORIZED', 'Thiếu X-Player-Token.')
+    }
+    const room = await this.resolveRoom(roomRef)
+    if (!room) {
+      throw new MpError(404, 'NOT_FOUND', 'Không tìm thấy phòng chơi.')
+    }
+    const tokenHash = this.tokenHasher.hash(token)
+    const player = await this.store.getPlayerByRoomAndTokenHash(room.id, tokenHash)
+    if (!player) {
+      throw new MpError(401, 'UNAUTHORIZED', 'X-Player-Token không hợp lệ hoặc không thuộc phòng này.')
+    }
+    return { room, player }
+  }
+
+  async createRoom(hostNameInput: unknown): Promise<MpCreateOrJoinResult> {
+    const hostName = validatePlayerName(hostNameInput)
+    const catalog = await this.catalogStore.load()
+    const countries = catalog.countries as unknown as CatalogCountryRaw[]
+    const crimes = catalog.crimes as unknown as CatalogCrimeRaw[]
+    if (!countries.length || !crimes.length) {
+      throw new MpError(500, 'INTERNAL', 'Dữ liệu quốc gia hoặc tội danh chưa sẵn sàng.')
+    }
+
+    const pickedCountry = pickWeighted(
+      countries,
+      c => c.gameplayTuning?.spawnWeight ?? c.spawnWeight ?? 1,
+      this.rng,
+    )
+    const pickedCrime = pickWeighted(crimes, c => c.spawnWeight ?? 1, this.rng)
+    const minM = pickedCrime.sentenceMonths.min
+    const maxM = pickedCrime.sentenceMonths.max
+    const sentenceTotal = minM + Math.floor(this.rng() * (maxM - minM + 1))
+    const familySupport = pickedCountry.id === 'SV' ? 0 : pickedCrime.familySupport
+    const initialStats: MpStats = { ...pickedCrime.initialStats }
+    const seed = `${pickedCountry.id}-${this.now().getUTCFullYear()}-${this.randomUuid().slice(0, 6).toUpperCase()}`
+
+    const room = await this.store.createRoom({
+      roomCode: makeRoomCode(this.rng),
+      seed,
+      countryId: pickedCountry.id,
+      crimeId: pickedCrime.id,
+      sentenceTotal,
+      initialStats,
+      familySupport,
+    })
+
+    const rawToken = this.randomUuid()
+    const hostId = this.randomUuid()
+    const gangTier =
+      pickedCountry.id === 'US' || pickedCountry.id === 'SV' ? (pickedCrime.defaultGangTierIfHasGangs ?? 0) : 0
+    const initialGameState = buildInitialMpGameState({
+      roomSeed: room.seed,
+      playerId: hostId,
+      displayName: hostName,
+      countryId: pickedCountry.id,
+      crimeId: pickedCrime.id,
+      sentenceTotal,
+      initialStats,
+      familySupport,
+      gangTier,
+      isWrongful: Boolean(pickedCrime.isWrongful),
+    })
+    const hostPlayer = await this.store.addPlayer({
+      id: hostId,
+      roomId: room.id,
+      displayName: hostName,
+      playerTokenHash: this.tokenHasher.hash(rawToken),
+      respect: initialStats.respect,
+      gangTier,
+      gameState: initialGameState,
+      privateState: {
+        stats: { ...initialStats },
+        isSnitch: false,
+        isWrongful: Boolean(pickedCrime.isWrongful),
+        consequenceTags: [],
+        pendingEffects: [],
+      },
+    })
+
+    const updatedRoom = await this.store.updateRoom(room.id, { hostPlayerId: hostPlayer.id })
+    return {
+      room: toRoomView(updatedRoom),
+      me: { id: hostPlayer.id, name: hostPlayer.displayName, playerToken: rawToken },
+    }
+  }
+
+  async joinRoom(roomRef: string, playerNameInput: unknown): Promise<MpCreateOrJoinResult> {
+    const playerName = validatePlayerName(playerNameInput)
+    const room = await this.resolveRoom(roomRef)
+    if (!room) {
+      throw new MpError(404, 'NOT_FOUND', 'Không tìm thấy phòng chơi.')
+    }
+    if (room.status !== 'lobby') {
+      throw new MpError(409, 'CONFLICT', 'Phòng đã bắt đầu hoặc đã kết thúc.')
+    }
+    const existingCount = await this.store.countPlayersByRoom(room.id)
+    if (existingCount >= room.maxPlayers) {
+      throw new MpError(409, 'CONFLICT', 'Phòng đã đủ người chơi.')
+    }
+
+    const catalog = await this.catalogStore.load()
+    const crime = (catalog.crimes as unknown as CatalogCrimeRaw[]).find(c => c.id === room.crimeId)
+    const gangTier =
+      room.countryId === 'US' || room.countryId === 'SV' ? (crime?.defaultGangTierIfHasGangs ?? 0) : 0
+
+    const rawToken = this.randomUuid()
+    const playerId = this.randomUuid()
+    const initialGameState = buildInitialMpGameState({
+      roomSeed: room.seed,
+      playerId,
+      displayName: playerName,
+      countryId: room.countryId,
+      crimeId: room.crimeId,
+      sentenceTotal: room.sentenceTotal,
+      initialStats: room.initialStats,
+      familySupport: room.familySupport,
+      gangTier,
+      isWrongful: Boolean(crime?.isWrongful),
+    })
+    const player = await this.store.addPlayer({
+      id: playerId,
+      roomId: room.id,
+      displayName: playerName,
+      playerTokenHash: this.tokenHasher.hash(rawToken),
+      respect: room.initialStats.respect,
+      gangTier,
+      gameState: initialGameState,
+      privateState: {
+        stats: { ...room.initialStats },
+        isSnitch: false,
+        isWrongful: Boolean(crime?.isWrongful),
+        consequenceTags: [],
+        pendingEffects: [],
+      },
+    })
+
+    let latestRoom = room
+    if (existingCount + 1 >= room.maxPlayers) {
+      const nowIso = this.now().toISOString()
+      latestRoom = await this.store.updateRoom(room.id, {
+        status: 'playing',
+        startedAt: nowIso,
+        currentTurnStartedAt: nowIso,
+      })
+    }
+
+    return {
+      room: toRoomView(latestRoom),
+      me: { id: player.id, name: player.displayName, playerToken: rawToken },
+    }
+  }
+
+  async getRoomState(roomRef: string, rawToken?: string): Promise<MpGetRoomResult> {
+    const { room, player } = await this.authenticate(roomRef, rawToken)
+    const now = this.now()
+    const nowIso = now.toISOString()
+    await this.store.updatePlayer(player.id, { lastSeenAt: nowIso, isOnline: true })
+
+    const [players, recentChats, ballots] = await Promise.all([
+      this.store.listPlayers(room.id),
+      this.store.listMessages(room.id, 20),
+      room.status === 'playing' ? this.store.listVotekicks(room.id) : [],
+    ])
+
+    const updatedViewer = players.find(p => p.id === player.id) ?? player
+    const active = players.filter(p => p.status === 'in_prison')
+    return {
+      mpVersion: '2.5-mp-alpha',
+      room: toRoomView(room),
+      players: players.map(p => toPublicPlayerView(p, now)),
+      myPrivate: toPrivatePlayerView(updatedViewer, now),
+      recentChats,
+      ...(room.status === 'finished' && active.length === 1 && active[0]?.id === player.id
+        ? { soloState: this.soloView(room, updatedViewer) } : {}),
+      kickVotes: active.map(p => summarizeVotes(p.id, ballots.filter(v => active.some(a => a.id === v.voterId)), active.length, player.id)),
+    }
+  }
+
+  async setIntendedStance(roomId: string, rawToken: string | undefined, stanceInput: unknown) {
+    const { player } = await this.authenticate(roomId, rawToken)
+    if (typeof stanceInput !== 'string' || !VALID_STANCES.has(stanceInput as MpStance)) {
+      throw new MpError(400, 'BAD_REQUEST', 'Chế độ sinh hoạt không hợp lệ.')
+    }
+    if (player.status !== 'in_prison') {
+      throw new MpError(409, 'CONFLICT', 'Người chơi hiện không còn ở trạng thái thụ án.')
+    }
+    if (player.committedStance !== null) {
+      throw new MpError(409, 'CONFLICT', 'Bạn đã chốt chế độ sinh hoạt tháng này.')
+    }
+
+    const stance = stanceInput as MpStance
+    await this.store.updatePlayer(player.id, {
+      intendedStance: stance,
+      lastSeenAt: this.now().toISOString(),
+    })
+    return { ok: true, intendedStance: stance }
+  }
+
+  private soloView(room: MpRoom, viewer: MpPlayerRecord): MpGameState {
+    const state = ownedGameState(viewer) ?? this.rebuildFallbackGameState(room, viewer)
+    const { id, name, countryId, crimeId, status, stats, flags, served, postMonth, cleanMonths,
+      sentenceRemaining, sentenceTotal, consequenceTags } = state.player
+    const { familySupport, gangTier, strikes, solitaryMonths, isSnitch, isWrongful } = flags
+    return {
+      currentMonth: state.currentMonth, currentStance: state.currentStance, phase: state.phase,
+      rngState: { seed: state.rngState.seed, counter: state.rngState.counter },
+      player: { id, name, countryId, crimeId, status, stats: statsView(stats), served, postMonth,
+        cleanMonths, sentenceRemaining, sentenceTotal, consequenceTags: [...consequenceTags],
+        flags: { familySupport, gangTier, strikes, solitaryMonths, isSnitch, isWrongful } },
+      eventLog: state.eventLog.map(logView), pendingEffects: state.pendingEffects.map(effectView),
+    }
+  }
+
+  private rebuildFallbackGameState(room: MpRoom, p: MpPlayerRecord): MpGameState {
+    const base = buildInitialMpGameState({
+      roomSeed: room.seed,
+      playerId: p.id,
+      displayName: p.displayName,
+      countryId: room.countryId,
+      crimeId: room.crimeId,
+      sentenceTotal: room.sentenceTotal,
+      initialStats: p.privateState.stats,
+      familySupport: room.familySupport,
+      gangTier: p.gangTier,
+      isWrongful: p.privateState.isWrongful,
+    })
+    base.currentMonth = p.currentMonth
+    base.player.served = p.currentMonth
+    base.player.sentenceRemaining = Math.max(0, room.sentenceTotal - p.currentMonth)
+    base.player.status = p.status
+    base.player.flags.solitaryMonths = p.solitaryMonths
+    base.player.flags.isSnitch = p.privateState.isSnitch
+    base.player.consequenceTags = [...p.privateState.consequenceTags]
+    base.pendingEffects = p.privateState.pendingEffects.map(e => ({ ...e }))
+    return base
+  }
+
+  async commitStance(roomRef: string, rawToken: string | undefined, stanceInput: unknown) {
+    return this.serializeTurn(roomRef, id => this.commitTurn(id, rawToken, stanceInput))
+  }
+
+  private async commitTurn(roomRef: string, rawToken: string | undefined, stanceInput: unknown) {
+    const { room, player } = await this.authenticate(roomRef, rawToken)
+    if (room.status === 'finished') throw new MpError(409, 'CONFLICT', 'Ván nhiều người đã kết thúc.')
+    if (typeof stanceInput !== 'string' || !VALID_STANCES.has(stanceInput as MpStance)) {
+      throw new MpError(400, 'BAD_REQUEST', 'Chế độ sinh hoạt không hợp lệ.')
+    }
+    if (player.status !== 'in_prison') {
+      throw new MpError(409, 'CONFLICT', 'Người chơi hiện không còn ở trạng thái thụ án.')
+    }
+    if (player.committedStance !== null) {
+      throw new MpError(409, 'CONFLICT', 'Bạn đã chốt chế độ sinh hoạt tháng này.')
+    }
+
+    const stance = stanceInput as MpStance
+    const now = this.now()
+    const nowIso = now.toISOString()
+    await this.store.updatePlayer(player.id, {
+      intendedStance: stance,
+      committedStance: stance,
+      committedAt: nowIso,
+      lastSeenAt: nowIso,
+    })
+
+    return this.resolveCommitted(room, player, stance, now)
+  }
+
+  private async resolveCommitted(room: MpRoom, player: MpPlayerRecord, stance: MpStance, now: Date) {
+    const nowIso = now.toISOString()
+    const players = await this.store.listPlayers(room.id)
+    const activePlayers = players.filter(p => p.status === 'in_prison')
+    const allCommitted = activePlayers.length > 0 && activePlayers.every(p => p.committedStance !== null)
+    if (!allCommitted) {
+      return { ok: true, committedStance: stance, allCommitted: false, resolved: false }
+    }
+
+    const catalog = await this.catalogStore.load()
+    const country = (catalog.countries as unknown as CatalogCountryRaw[]).find(c => c.id === room.countryId)
+    const tuning: MpCountryTuning = {
+      monthlyDecay: country?.gameplayTuning?.monthlyDecay ?? { health: -1, sanity: -1 },
+    }
+
+    const sharedBonus = calculateSharedStanceBonus(activePlayers)
+    const sharedReputationDelta = calculateSharedReputationDelta(
+      activePlayers.map(a => ({ status: a.status, respect: a.privateState.stats.respect })),
+    )
+
+    const resolvedMap = new Map<string, MpGameState>()
+    for (const active of activePlayers) {
+      const oldState = ownedGameState(active) ?? this.rebuildFallbackGameState(room, active)
+      const nextState = resolveMpPlayerMonth(oldState, active.committedStance!, tuning, {
+        sharedBonus,
+        sharedReputationDelta,
+      })
+      resolvedMap.set(active.id, nextState)
+    }
+
+    let maxMonth = room.currentMonth
+    let callerUpdatedRecord: MpPlayerRecord | null = null
+    for (const active of activePlayers) {
+      const nextState = resolvedMap.get(active.id)!
+      if (nextState.currentMonth > maxMonth) maxMonth = nextState.currentMonth
+      const newStatus = nextState.player.status
+      const updated = await this.store.updatePlayer(active.id, {
+        currentMonth: nextState.currentMonth,
+        status: newStatus,
+        respect: nextState.player.stats.respect,
+        gangTier: nextState.player.flags.gangTier,
+        solitaryMonths: nextState.player.flags.solitaryMonths,
+        intendedStance: null,
+        committedStance: null,
+        committedAt: null,
+        gameState: nextState,
+        privateState: {
+          stats: { ...nextState.player.stats },
+          isSnitch: nextState.player.flags.isSnitch,
+          isWrongful: nextState.player.flags.isWrongful,
+          consequenceTags: [...nextState.player.consequenceTags],
+          pendingEffects: nextState.pendingEffects.map(e => ({ ...e })),
+        },
+        ...(newStatus !== 'in_prison' ? { finalStats: { ...nextState.player.stats } } : {}),
+      })
+      if (active.id === player.id) callerUpdatedRecord = updated
+    }
+
+    const allFinished = activePlayers.filter(a => resolvedMap.get(a.id)!.player.status === 'in_prison').length <= 1
+    await this.store.updateRoom(room.id, {
+      currentMonth: maxMonth,
+      currentTurnStartedAt: nowIso,
+      ...(allFinished ? { status: 'finished', finishedAt: nowIso } : {}),
+    })
+
+    return {
+      ok: true,
+      committedStance: stance,
+      allCommitted: true,
+      resolved: true,
+      ...(callerUpdatedRecord ? { myPrivate: toPrivatePlayerView(callerUpdatedRecord, now) } : {}),
+    }
+  }
+
+  async setSharedSpeed(roomRef: string, rawToken: string | undefined, speedInput: unknown) {
+    const { room, player } = await this.authenticate(roomRef, rawToken)
+    if (typeof speedInput !== 'number' || !VALID_SPEEDS.has(speedInput as MpSpeed)) {
+      throw new MpError(400, 'BAD_REQUEST', 'Tốc độ mô phỏng chỉ hỗ trợ 1, 4 hoặc 16.')
+    }
+    const speed = speedInput as MpSpeed
+    const nowIso = this.now().toISOString()
+    await Promise.all([
+      this.store.updateRoom(room.id, {
+        sharedSpeed: speed,
+        sharedSpeedUpdatedBy: player.id,
+        sharedSpeedUpdatedAt: nowIso,
+      }),
+      this.store.updatePlayer(player.id, { lastSeenAt: nowIso }),
+    ])
+    return { ok: true, sharedSpeed: speed }
+  }
+
+  async sendQuickChat(roomRef: string, rawToken: string | undefined, presetInput: unknown) {
+    const { room, player } = await this.authenticate(roomRef, rawToken)
+    if (player.status !== 'in_prison') {
+      throw new MpError(409, 'CONFLICT', 'Chỉ phạm nhân đang thụ án mới có thể gửi Quick Chat.')
+    }
+    if (typeof presetInput !== 'string' || !Object.hasOwn(QUICK_CHAT_PRESETS, presetInput)) {
+      throw new MpError(400, 'BAD_REQUEST', 'Mã Quick Chat không hợp lệ.')
+    }
+    const presetCode = presetInput as QuickChatCode
+    await this.store.updatePlayer(player.id, { lastSeenAt: this.now().toISOString() })
+    const message = await this.store.addMessage(room.id, player.id, presetCode)
+    return { ok: true, messageId: message.id, presetCode: message.presetCode }
+  }
+
+  async voteKick(roomRef: string, rawToken: string | undefined, targetPlayerIdInput: unknown) {
+    return this.serializeTurn(roomRef, id => this.castVote(id, rawToken, targetPlayerIdInput))
+  }
+
+  private async castVote(roomRef: string, rawToken: string | undefined, targetPlayerIdInput: unknown) {
+    const { room, player } = await this.authenticate(roomRef, rawToken)
+    if (typeof targetPlayerIdInput !== 'string' || !targetPlayerIdInput.trim()) {
+      throw new MpError(400, 'BAD_REQUEST', 'Thiếu targetPlayerId.')
+    }
+    const targetPlayerId = targetPlayerIdInput.trim()
+    if (targetPlayerId === player.id) {
+      throw new MpError(400, 'BAD_REQUEST', 'Không thể tự vote kick chính mình.')
+    }
+    const target = await this.store.getPlayerById(targetPlayerId)
+    if (!target || target.roomId !== room.id) {
+      throw new MpError(404, 'NOT_FOUND', 'Không tìm thấy người chơi mục tiêu trong phòng.')
+    }
+    if (player.status !== 'in_prison' || target.status !== 'in_prison' || target.committedStance !== null) {
+      throw new MpError(409, 'CONFLICT', 'Không thể bỏ phiếu cho lượt này.')
+    }
+    await this.store.updatePlayer(player.id, { lastSeenAt: this.now().toISOString() })
+    const ballot = await this.store.addVotekick(room.id, targetPlayerId, player.id)
+    if (!ballot) {
+      throw new MpError(409, 'CONFLICT', 'Bạn đã bỏ phiếu cho người chơi này rồi.')
+    }
+
+    if (ballot.passed && (await this.store.getRoomById(room.id))?.status === 'playing') {
+      await this.resolveCommitted(room, player, player.committedStance ?? 'LAY_LOW', this.now())
+    }
+    return { ok: true, targetPlayerId, ...ballot }
+  }
+}
