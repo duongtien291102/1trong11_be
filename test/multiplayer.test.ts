@@ -453,3 +453,37 @@ test('resolveMpPlayerMonth preserves backward compat when context is omitted and
   })
   assert.equal(soc.player.stats.respect, 45)
 })
+
+test('mpTurnEngine parity fixes: TRAIN_STUDY low-funds +1 health, SOCIALIZE no-debt, solitary blocks sharedBonus', () => {
+  const tuning = { monthlyDecay: { health: -1, sanity: -1 } }
+  const broke = buildInitialMpGameState({
+    roomSeed: 'AUDIT-MP-1',
+    playerId: 'p1',
+    displayName: 'P1',
+    countryId: 'VN',
+    crimeId: 'FRAUD',
+    sentenceTotal: 60,
+    initialStats: { health: 60, sanity: 60, rehab: 50, respect: 40, funds: 5 },
+    familySupport: 0,
+    gangTier: 0,
+    isWrongful: false,
+  })
+
+  // TRAIN_STUDY with funds < 10: +1 health stance -1 decay = 60
+  const trained = resolveMpPlayerMonth(broke, 'TRAIN_STUDY', tuning)
+  assert.equal(trained.player.stats.health, 60)
+  assert.equal(trained.player.stats.funds, 5)
+
+  // SOCIALIZE with funds < 10: no negative funds, +1 respect
+  const socialized = resolveMpPlayerMonth(broke, 'SOCIALIZE', tuning)
+  assert.equal(socialized.player.stats.funds, 5)
+  assert.equal(socialized.player.stats.respect, 41)
+
+  // Solitary confinement skips sharedBonus
+  const sol = structuredClone(broke)
+  sol.player.flags.solitaryMonths = 2
+  const resolvedSol = resolveMpPlayerMonth(sol, 'HARD_LABOR', tuning, {
+    sharedBonus: { stance: 'HARD_LABOR', bonusType: 'funds', bonusAmount: 4 },
+  })
+  assert.equal(resolvedSol.player.stats.funds, 5)
+})

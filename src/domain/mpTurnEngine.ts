@@ -174,7 +174,8 @@ export function resolveMpPlayerMonth(
   next.pendingEffects = remainingPending
 
   // 2. Stance or solitary
-  if (p.flags.solitaryMonths > 0) {
+  const inSolitary = p.flags.solitaryMonths > 0
+  if (inSolitary) {
     p.flags.solitaryMonths -= 1
     addSuppressedStat(p.stats, { health: -2, sanity: -4 })
   } else {
@@ -184,10 +185,11 @@ export function resolveMpPlayerMonth(
       if (p.stats.funds >= 10) {
         addSuppressedStat(p.stats, { funds: -5, health: 2, sanity: 2, rehab: 1 })
       } else {
-        addSuppressedStat(p.stats, { sanity: 2, rehab: 1 })
+        addSuppressedStat(p.stats, { health: 1, sanity: 2, rehab: 1 })
       }
     } else if (stance === 'SOCIALIZE') {
-      addSuppressedStat(p.stats, { respect: 3, rehab: -1, funds: -10 })
+      const paid = p.stats.funds >= 10
+      addSuppressedStat(p.stats, { respect: paid ? 3 : 1, rehab: -1, funds: paid ? -10 : 0 })
       if (p.stats.rehab < 35) {
         const rolled = nextMpRng(rng)
         rng = rolled.nextState
@@ -206,7 +208,7 @@ export function resolveMpPlayerMonth(
   }
 
   // 2b. Shared Stance bonus & Shared Reputation (MP-6)
-  if (context?.sharedBonus && context.sharedBonus.stance === stance) {
+  if (!inSolitary && context?.sharedBonus && context.sharedBonus.stance === stance) {
     addSuppressedStat(p.stats, {
       [context.sharedBonus.bonusType]: context.sharedBonus.bonusAmount,
     })
