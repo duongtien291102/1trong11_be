@@ -18,7 +18,7 @@ export interface EndingItem {
 }
 
 export interface CatalogPayload {
-  version: '2.4-draft'
+  version: '2.4'
   countries: unknown[]
   crimes: unknown[]
   events: unknown[]
@@ -75,7 +75,7 @@ export function validateCatalogPayload(payload: CatalogPayload): void {
 export function validateSavePayload(raw: unknown): raw is Record<string, unknown> {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return false
   const record = raw as Record<string, unknown>
-  if (record.version !== '2.4-draft' && record.version !== '2.3') return false
+  if (record.version !== '2.4' && record.version !== '2.4-draft' && record.version !== '2.3') return false
   if (!record.player || typeof record.player !== 'object' || Array.isArray(record.player)) return false
   if (!Array.isArray(record.npcs) || record.npcs.length !== 3) return false
   return true

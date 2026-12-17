@@ -60,6 +60,11 @@
         "log": "Một cú đẩy va vào thành sắt khiến bạn rớm máu, nhưng giọng điệu lì lợm buộc hắn phải chùn lại.",
         "logByArchetype": {
           "DEFIANT": "Dù lãnh trọn cú va vào thành sắt, bạn vẫn ngẩng cao đầu — không chịu cúi đầu ngay từ phút đầu."
+        },
+        "tags": {
+          "add": [
+            "VIOLENT_REPUTATION"
+          ]
         }
       },
       {
@@ -494,6 +499,11 @@
         "log": "Bạn chịu thương tích sau màn xô xát chớp nhoáng nhưng không chịu lùi bước hoàn toàn.",
         "logByArchetype": {
           "DEFIANT": "Giữa sức ép ngột ngạt, bạn vẫn giữ ngọn lửa phản kháng không chịu khuất phục."
+        },
+        "tags": {
+          "add": [
+            "VIOLENT_REPUTATION"
+          ]
         }
       },
       {
@@ -988,7 +998,12 @@
             "sanity": -5
           }
         },
-        "log": "Hồ sơ tháng đầu ghi nhận xếp loại cải tạo Khá."
+        "log": "Hồ sơ tháng đầu ghi nhận xếp loại cải tạo Khá.",
+        "tags": {
+          "add": [
+            "GOOD_CONDUCT"
+          ]
+        }
       },
       {
         "text": "Học đối phó, giữ sức làm quen nếp sống",
@@ -1282,7 +1297,12 @@
             "familySupport": -1
           }
         },
-        "log": "Bạn nuốt nước mắt vào trong, dồn toàn bộ tâm trí vào việc chấp hành án."
+        "log": "Bạn nuốt nước mắt vào trong, dồn toàn bộ tâm trí vào việc chấp hành án.",
+        "tags": {
+          "add": [
+            "FAMILY_ALIENATED"
+          ]
+        }
       },
       {
         "text": "Suy sụp, buông thả bản thân",
@@ -1296,7 +1316,12 @@
             "familySupport": -1
           }
         },
-        "log": "Bạn bỏ bữa triền miên và rơi vào chuỗi ngày trầm cảm sâu sắc."
+        "log": "Bạn bỏ bữa triền miên và rơi vào chuỗi ngày trầm cảm sâu sắc.",
+        "tags": {
+          "add": [
+            "FAMILY_ALIENATED"
+          ]
+        }
       }
     ]
   },
@@ -1340,7 +1365,13 @@
             "gangTier": 1
           }
         },
-        "log": "Bạn đã có số má trong băng. Không ai dám ức hiếp bạn nhưng bạn đã nằm trong sổ đen của quản giáo."
+        "log": "Bạn đã có số má trong băng. Không ai dám ức hiếp bạn nhưng bạn đã nằm trong sổ đen của quản giáo.",
+        "tags": {
+          "add": [
+            "GANG_MEMBER"
+          ],
+          "intensity": 1
+        }
       },
       {
         "text": "Từ chối lịch sự, giữ thế độc lập",
@@ -1399,7 +1430,13 @@
             "strikes": 1
           }
         },
-        "log": "Bạn chính thức bước lên hàng tay chân tin cẩn của băng đảng."
+        "log": "Bạn chính thức bước lên hàng tay chân tin cẩn của băng đảng.",
+        "tags": {
+          "add": [
+            "GANG_MEMBER"
+          ],
+          "intensity": 2
+        }
       },
       {
         "text": "Tìm cách hòa giải ngầm, tránh bạo lực",
@@ -1458,7 +1495,13 @@
             "gangTier": 3
           }
         },
-        "log": "Bạn trở thành ông trùm thực thụ! Mọi giao dịch ngầm đều phải thông qua bạn."
+        "log": "Bạn trở thành ông trùm thực thụ! Mọi giao dịch ngầm đều phải thông qua bạn.",
+        "tags": {
+          "add": [
+            "GANG_MEMBER"
+          ],
+          "intensity": 3
+        }
       },
       {
         "text": "Nhường ngôi cho kẻ khác, chuẩn bị mãn hạn",
@@ -1469,7 +1512,15 @@
             "rehab": 15
           }
         },
-        "log": "Bạn rút khỏi vòng xoáy quyền lực để giữ lý lịch trong sạch ngày trở về."
+        "log": "Bạn rút khỏi vòng xoáy quyền lực để giữ lý lịch trong sạch ngày trở về.",
+        "tags": {
+          "add": [
+            "FORMER_GANG_MEMBER"
+          ],
+          "remove": [
+            "GANG_MEMBER"
+          ]
+        }
       }
     ]
   },
@@ -1570,7 +1621,13 @@
             "strikes": 1
           }
         },
-        "log": "Bạn chém bị thương đối thủ, ghi điểm lớn với đại bàng nhưng bị cảnh sát bắt giam."
+        "log": "Bạn chém bị thương đối thủ, ghi điểm lớn với đại bàng nhưng bị cảnh sát bắt giam.",
+        "tags": {
+          "add": [
+            "VIOLENT_REPUTATION",
+            "RIOT_LEADER"
+          ]
+        }
       }
     ]
   },
@@ -1689,7 +1746,12 @@
             "health": 5
           }
         },
-        "log": "Bạn dành toàn bộ thời gian rảnh bên thư viện và máy tính, sở hữu tấm bằng kỹ sư loại ưu."
+        "log": "Bạn dành toàn bộ thời gian rảnh bên thư viện và máy tính, sở hữu tấm bằng kỹ sư loại ưu.",
+        "tags": {
+          "add": [
+            "REFORM_EDUCATED"
+          ]
+        }
       },
       {
         "text": "Từ chối để tập trung làm mộc",
@@ -1778,7 +1840,12 @@
             "isSnitch": true
           }
         },
-        "log": "Bạn chính thức bán tin cho giám thị. Tiền về túi nhưng bạn luôn sống trong nơm nớp lo sợ."
+        "log": "Bạn chính thức bán tin cho giám thị. Tiền về túi nhưng bạn luôn sống trong nơm nớp lo sợ.",
+        "tags": {
+          "add": [
+            "SNITCH_KNOWN"
+          ]
+        }
       },
       {
         "text": "Từ chối thẳng thừng, giữ luật giang hồ",
@@ -1823,7 +1890,13 @@
             "respect": -30
           }
         },
-        "log": "Bạn thoát chết trong gang tấc nhưng thân thể mang đầy thương tích trầm trọng."
+        "log": "Bạn thoát chết trong gang tấc nhưng thân thể mang đầy thương tích trầm trọng.",
+        "tags": {
+          "add": [
+            "BETRAYER",
+            "SNITCH_KNOWN"
+          ]
+        }
       },
       {
         "text": "Dùng toàn bộ tiền tích lũy xin chuyển sang buồng giam bảo vệ",
@@ -1834,7 +1907,13 @@
             "sanity": 5
           }
         },
-        "log": "Bạn được chuyển sang phân khu an toàn nhưng hoàn toàn cô độc và kiệt quệ tài chính."
+        "log": "Bạn được chuyển sang phân khu an toàn nhưng hoàn toàn cô độc và kiệt quệ tài chính.",
+        "tags": {
+          "add": [
+            "BETRAYER",
+            "SNITCH_KNOWN"
+          ]
+        }
       }
     ]
   },
@@ -2500,7 +2579,12 @@
             "respect": -5
           }
         },
-        "log": "Tâm trí bạn được thanh lọc, buông bỏ dần những oán hận và bực dọc."
+        "log": "Tâm trí bạn được thanh lọc, buông bỏ dần những oán hận và bực dọc.",
+        "tags": {
+          "add": [
+            "GOOD_CONDUCT"
+          ]
+        }
       },
       {
         "text": "Từ chối tham gia, ở lại buồng giam nghỉ ngơi",

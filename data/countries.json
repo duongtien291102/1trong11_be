@@ -405,8 +405,8 @@
       "spawnWeight": 15,
       "warningText": "NIGHTMARE — Tình trạng khẩn cấp, hạn chế liên lạc gia đình, áp lực sinh tồn cực cao.",
       "monthlyDecay": {
-        "health": -2,
-        "sanity": -2
+        "health": -1.5,
+        "sanity": -1.5
       },
       "violenceRate": 0.55,
       "sentenceReviewMod": 0.1,

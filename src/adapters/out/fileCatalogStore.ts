@@ -31,7 +31,7 @@ export class FileCatalogStore implements CatalogStore {
       this.readJson<Record<string,unknown>>('config/event-engine.json'),
     ])
     const payload: CatalogPayload = {
-      version: '2.4-draft',
+      version: '2.4',
       countries,
       crimes,
       events,
