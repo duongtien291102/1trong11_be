@@ -12,6 +12,8 @@ export type { MpGameState, MpPhase, MpRngState } from './multiplayer.js'
 
 export interface MpCountryTuning {
   monthlyDecay: { health: number; sanity: number }
+  sentenceReviewMod?: number
+  minSentenceRatioForReview?: number
 }
 
 export interface SharedStanceBonus {
@@ -259,7 +261,7 @@ export function resolveMpPlayerMonth(
 
   next.rngState = rng
 
-  // 4. Terminal / Release progression
+  // 4. Terminal / Sentence Review / Release progression
   if (p.stats.health <= 0) {
     p.stats.health = 0
     p.status = 'deceased'
@@ -271,6 +273,51 @@ export function resolveMpPlayerMonth(
   } else {
     p.served += 1
     p.sentenceRemaining = Math.max(0, p.sentenceRemaining - 1)
+    if (
+      countryTuning.sentenceReviewMod !== undefined &&
+      p.sentenceRemaining > 0 &&
+      p.served % 12 === 0 &&
+      (p.totalReductionsCount ?? 0) < 2 &&
+      !inSolitary &&
+      p.flags.solitaryMonths === 0 &&
+      p.served / p.sentenceTotal >= (countryTuning.minSentenceRatioForReview ?? 0.33)
+    ) {
+      const prob = Math.max(
+        0,
+        Math.min(0.85, ((p.stats.rehab - 50) / 100) * countryTuning.sentenceReviewMod - p.flags.strikes * 0.25 + (p.lawyerBonus ?? 0)),
+      )
+      p.lawyerBonus = 0
+      const reviewRoll = nextMpRng(rng)
+      rng = reviewRoll.nextState
+      if (reviewRoll.value < prob) {
+        const pctRoll = nextMpRng(rng)
+        rng = pctRoll.nextState
+        const pct = 15 + pctRoll.value * 15
+        const reducedSoFar = p.reducedMonths ?? 0
+        const room = Math.max(0, Math.floor(p.sentenceTotal / 2) - reducedSoFar)
+        let reduction = Math.min(room, Math.round((p.sentenceRemaining * pct) / 100))
+        if (reduction > 0 && p.sentenceRemaining - reduction <= 6 && p.sentenceRemaining <= room) {
+          reduction = p.sentenceRemaining
+        }
+        if (reduction > 0) {
+          p.sentenceRemaining = Math.max(0, p.sentenceRemaining - reduction)
+          p.reducedMonths = reducedSoFar + reduction
+          p.totalReductionsCount = (p.totalReductionsCount ?? 0) + 1
+          next.eventLog.push({
+            month,
+            title: 'Xét giảm án định kỳ',
+            text: `Hội đồng chấp thuận giảm ${reduction} tháng án phạt.`,
+          })
+        }
+      } else {
+        next.eventLog.push({
+          month,
+          title: 'Xét giảm án định kỳ',
+          text: 'Kỳ xét giảm án kết thúc, thời hạn án giữ nguyên.',
+        })
+      }
+      next.rngState = rng
+    }
     if (p.sentenceRemaining === 0) {
       p.status = 'released'
       next.phase = 'POST_RELEASE'
@@ -289,8 +336,8 @@ export function resolveMpPlayerMonth(
     }
   }
 
-  if (next.eventLog.length > 30) {
-    next.eventLog = next.eventLog.slice(-30)
+  if (next.eventLog.length > 60) {
+    next.eventLog = next.eventLog.slice(-60)
   }
   return next
 }

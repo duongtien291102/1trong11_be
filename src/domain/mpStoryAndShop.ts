@@ -365,7 +365,7 @@ export function resolveMpPlayerChoice(
     text += ` Tòa án tuyên tăng thêm ${special.addSentenceMonths} tháng án phạt.`
   }
 
-  if (p.stats.health <= 0) {
+  if (p.status !== 'released' && p.stats.health <= 0) {
     p.stats.health = 0
     p.status = 'deceased'
   } else if (p.status === 'in_prison' && p.sentenceRemaining === 0) {

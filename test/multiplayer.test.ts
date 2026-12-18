@@ -487,3 +487,31 @@ test('mpTurnEngine parity fixes: TRAIN_STUDY low-funds +1 health, SOCIALIZE no-d
   })
   assert.equal(resolvedSol.player.stats.funds, 5)
 })
+
+test('mpTurnEngine runs 12-month sentence review consuming lawyerBonus and keeps up to 60 eventLog entries', () => {
+  const base = buildInitialMpGameState({
+    roomSeed: 'REVIEW-MP-1',
+    playerId: 'p1',
+    displayName: 'P1',
+    countryId: 'VN',
+    crimeId: 'FRAUD',
+    sentenceTotal: 24,
+    initialStats: { health: 90, sanity: 90, rehab: 95, respect: 40, funds: 200 },
+    familySupport: 2,
+    gangTier: 0,
+    isWrongful: false,
+  })
+  base.player.served = 11
+  base.player.sentenceRemaining = 13
+  base.player.lawyerBonus = 0.15
+  base.eventLog = Array.from({ length: 45 }, (_, i) => ({ month: i, title: 'Old', text: `Log ${i}` }))
+
+  const next = resolveMpPlayerMonth(base, 'LAY_LOW', {
+    monthlyDecay: { health: -1, sanity: -1 },
+    sentenceReviewMod: 1.5,
+    minSentenceRatioForReview: 0.33,
+  })
+  assert.equal(next.player.lawyerBonus, 0)
+  assert.ok(next.eventLog.some(e => e.title === 'Xét giảm án định kỳ'))
+  assert.ok(next.eventLog.length >= 46, `Expected >30 logs retained, got ${next.eventLog.length}`)
+})

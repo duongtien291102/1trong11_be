@@ -411,6 +411,53 @@ export class MultiplayerService {
     })
   }
 
+  async forfeitRoom(roomRef: string, token: string | undefined) {
+    return this.serializeTurn(roomRef, async id => {
+      const { room, player } = await this.authenticate(id, token)
+      if (room.status !== 'playing') throw new MpError(409, 'CONFLICT', 'Phòng không ở trạng thái đang chơi.')
+      if (player.status === 'in_prison') {
+        const now = this.now()
+        const gs = ownedGameState(player) ?? this.rebuildFallbackGameState(room, player)
+        const nextState = structuredClone(gs)
+        nextState.player.status = 'deceased'
+        nextState.eventLog.push({
+          month: nextState.currentMonth,
+          title: 'Rời phòng',
+          text: 'Bạn đã rời khỏi ván chơi nhiều người.',
+        })
+        await this.store.updatePlayer(player.id, {
+          status: 'deceased',
+          intendedStance: null,
+          committedStance: null,
+          committedAt: null,
+          gameState: nextState,
+          finalStats: { ...nextState.player.stats },
+          lastSeenAt: now.toISOString(),
+        })
+        await this.finalizeRoomAfterPlayerExit(room, player, now)
+      }
+      return { ok: true }
+    })
+  }
+
+  private async finalizeRoomAfterPlayerExit(room: MpRoom, actor: MpPlayerRecord, now: Date) {
+    const players = await this.store.listPlayers(room.id)
+    const active = players.filter(p => p.status === 'in_prison')
+    if (active.length <= 1) {
+      await this.store.updateRoom(room.id, {
+        status: 'finished',
+        finishedAt: now.toISOString(),
+      })
+      return
+    }
+    if (active.every(p => p.committedStance !== null)) {
+      const ref = active[0]!
+      await this.resolveCommitted(room, ref, ref.committedStance!, now)
+    } else {
+      void actor
+    }
+  }
+
   async getRoomState(roomRef: string, rawToken?: string): Promise<MpGetRoomResult> {
     const { room, player } = await this.authenticate(roomRef, rawToken)
     const now = this.now()
@@ -537,21 +584,23 @@ export class MultiplayerService {
 
     const catalog = await this.catalogStore.load()
     const country = (catalog.countries as unknown as CatalogCountryRaw[]).find(c => c.id === room.countryId)
-    const tuning: MpCountryTuning = {
-      monthlyDecay: country?.gameplayTuning?.monthlyDecay ?? { health: -1, sanity: -1 },
-    }
-
-    const sharedBonus = calculateSharedStanceBonus(activePlayers)
-    const sharedReputationDelta = calculateSharedReputationDelta(
-      activePlayers.map(a => ({ status: a.status, respect: a.privateState.stats.respect })),
-    )
-
     const countryTuningRaw = country?.gameplayTuning as {
       monthlyDecay?: { health: number; sanity: number }
+      sentenceReviewMod?: number
+      minSentenceRatioForReview?: number
       violenceRate?: number
       legalCostMultiplier?: number
       features?: { hasGangs?: boolean }
     } | undefined
+    const tuning: MpCountryTuning = {
+      monthlyDecay: countryTuningRaw?.monthlyDecay ?? { health: -1, sanity: -1 },
+      sentenceReviewMod: countryTuningRaw?.sentenceReviewMod,
+      minSentenceRatioForReview: countryTuningRaw?.minSentenceRatioForReview,
+    }
+    const sharedBonus = calculateSharedStanceBonus(activePlayers)
+    const sharedReputationDelta = calculateSharedReputationDelta(
+      activePlayers.map(a => ({ status: a.status, respect: a.privateState.stats.respect })),
+    )
     const storyCatalog: MpStoryCatalog = {
       events: (catalog.events as unknown as MpEventRaw[]) ?? [],
       micros: (catalog.micros as unknown as MpMonthlyItemRaw[]) ?? [],
@@ -716,6 +765,9 @@ export class MultiplayerService {
         ...(newStatus !== 'in_prison' ? { finalStats: { ...nextState.player.stats } } : {}),
         lastSeenAt: now.toISOString(),
       })
+      if (newStatus !== 'in_prison') {
+        await this.finalizeRoomAfterPlayerExit(room, updated, now)
+      }
 
       return { ok: true, log: logText, myPrivate: toPrivatePlayerView(updated, now) }
     })
@@ -759,6 +811,9 @@ export class MultiplayerService {
         ...(newStatus !== 'in_prison' ? { finalStats: { ...nextState.player.stats } } : {}),
         lastSeenAt: now.toISOString(),
       })
+      if (newStatus !== 'in_prison') {
+        await this.finalizeRoomAfterPlayerExit(room, updated, now)
+      }
 
       return {
         ok: true,

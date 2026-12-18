@@ -1169,3 +1169,51 @@ test('MP story & shop: month 1 triggers mandatory cell event, POST /choose resol
     await new Promise<void>(resolve => server.close(() => resolve()))
   }
 })
+
+test('MP round-2 fixes: mid-game leave & lethal buy finish 2-player room for solo handoff', async () => {
+  const { server, baseUrl, store } = await startTestServer()
+  try {
+    // 1. Mid-game POST /leave finishes 2-player room immediately
+    const { body: a } = await createRoom(baseUrl, 'HostLeave')
+    const roomId = a.data.room.id
+    const { body: b } = await joinRoom(baseUrl, roomId, 'GuestStay')
+    await fetch(`${baseUrl}/api/mp/rooms/${roomId}/start`, {
+      method: 'POST',
+      headers: { 'X-Player-Token': a.data.me.playerToken },
+    })
+    const leaveRes = await fetch(`${baseUrl}/api/mp/rooms/${roomId}/forfeit`, {
+      method: 'POST',
+      headers: { 'X-Player-Token': a.data.me.playerToken },
+    })
+    assert.equal(leaveRes.status, 200)
+    const guestState = await fetch(`${baseUrl}/api/mp/rooms/${roomId}`, {
+      headers: { 'X-Player-Token': b.data!.me.playerToken },
+    })
+    const guestJson = (await guestState.json()) as { data: { room: { status: string }; soloState?: unknown } }
+    assert.equal(guestJson.data.room.status, 'finished')
+    assert.ok(guestJson.data.soloState, 'Remaining player should receive soloState handoff immediately')
+
+    // 2. Lethal bm_hooch via POST /buy finishes 2-player room immediately
+    const { body: c } = await createRoom(baseUrl, 'HostHooch')
+    const roomId2 = c.data.room.id
+    const { body: d } = await joinRoom(baseUrl, roomId2, 'GuestSurvivor')
+    await fetch(`${baseUrl}/api/mp/rooms/${roomId2}/start`, {
+      method: 'POST',
+      headers: { 'X-Player-Token': c.data.me.playerToken },
+    })
+    const recC = store.players.get(c.data.me.id)!
+    const gsC = recC.gameState as { player: { stats: { health: number; funds: number } } }
+    gsC.player.stats.health = 4
+    gsC.player.stats.funds = 200
+    const buyHooch = await fetch(`${baseUrl}/api/mp/rooms/${roomId2}/buy`, {
+      method: 'POST',
+      headers: { 'X-Player-Token': c.data.me.playerToken },
+      body: JSON.stringify({ action: 'bm_hooch' }),
+    })
+    assert.equal(buyHooch.status, 200)
+    assert.equal(store.rooms.get(roomId2)?.status, 'finished')
+    void d
+  } finally {
+    await new Promise<void>(resolve => server.close(() => resolve()))
+  }
+})
