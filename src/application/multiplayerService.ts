@@ -308,6 +308,10 @@ export class MultiplayerService {
   }
 
   async joinRoom(roomRef: string, playerNameInput: unknown): Promise<MpCreateOrJoinResult> {
+    return this.serializeTurn(roomRef, id => this.joinLobby(id, playerNameInput))
+  }
+
+  private async joinLobby(roomRef: string, playerNameInput: unknown): Promise<MpCreateOrJoinResult> {
     const playerName = validatePlayerName(playerNameInput)
     const room = await this.resolveRoom(roomRef)
     if (!room) {
@@ -359,18 +363,41 @@ export class MultiplayerService {
 
     let latestRoom = room
     if (existingCount + 1 >= room.maxPlayers) {
-      const nowIso = this.now().toISOString()
-      latestRoom = await this.store.updateRoom(room.id, {
-        status: 'playing',
-        startedAt: nowIso,
-        currentTurnStartedAt: nowIso,
-      })
+      latestRoom = await this.startLobby(room.id)
     }
 
     return {
       room: toRoomView(latestRoom),
       me: { id: player.id, name: player.displayName, playerToken: rawToken },
     }
+  }
+
+  private startLobby(id: string) {
+    const now = this.now().toISOString()
+    return this.store.updateRoom(id, { status: 'playing', startedAt: now, currentTurnStartedAt: now })
+  }
+
+  async lobbyAction(roomRef: string, token: string | undefined, action: 'start' | 'leave' | 'kick', target?: unknown) {
+    return this.serializeTurn(roomRef, async id => {
+      const { room, player } = await this.authenticate(id, token)
+      if (room.status !== 'lobby') throw new MpError(409, 'CONFLICT', 'Phòng không còn ở sảnh chờ.')
+      const host = player.id === room.hostPlayerId
+      if (action !== 'leave' && !host) throw new MpError(403, 'FORBIDDEN', 'Thao tác dành cho chủ phòng.')
+      if (action === 'start') {
+        if (await this.store.countPlayersByRoom(id) < 2) throw new MpError(409, 'CONFLICT', 'Cần ít nhất 2 người để bắt đầu.')
+        await this.startLobby(id)
+      } else if (action === 'kick') {
+        if (typeof target !== 'string' || target === player.id) throw new MpError(400, 'BAD_REQUEST', 'Thành viên không hợp lệ.')
+        const members = await this.store.listPlayers(id)
+        if (!members.some(p => p.id === target)) throw new MpError(404, 'NOT_FOUND', 'Thành viên đã rời phòng.')
+        await this.store.deleteLobbyPlayer(id, target)
+      } else if (host) {
+        await this.store.deleteLobbyRoom(id)
+      } else {
+        await this.store.deleteLobbyPlayer(id, player.id)
+      }
+      return { ok: true }
+    })
   }
 
   async getRoomState(roomRef: string, rawToken?: string): Promise<MpGetRoomResult> {

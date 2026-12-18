@@ -29,6 +29,14 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 const dataDir = join(__dirname, '..', 'data')
 
 class InMemoryMultiplayerStore implements MultiplayerStore {
+  async deleteLobbyRoom(roomId: string) {
+    this.rooms.delete(roomId)
+    for (const player of this.players.values()) if (player.roomId === roomId) this.players.delete(player.id)
+  }
+
+  async deleteLobbyPlayer(roomId: string, playerId: string) {
+    if (this.players.get(playerId)?.roomId === roomId) this.players.delete(playerId)
+  }
   rooms = new Map<string, MpRoom>()
   players = new Map<string, MpPlayerRecord>()
   messages: MpMessage[] = []
@@ -430,6 +438,35 @@ test('MP-11 room, resolving commit and solo handoff isolate all three private pr
   const invalid = await fetch(url, { headers: { 'X-Player-Token': host.data.me.playerToken } })
   assert.equal(invalid.status, 500)
   assert.deepEqual(await invalid.json(), { error: 'INTERNAL_SERVER_ERROR' })
+})
+
+test('lobby departure, host removal and two-player start enforce membership', async t => {
+  const { server, baseUrl } = await startTestServer()
+  t.after(() => { server.close() })
+  const { body: host } = await createRoom(baseUrl)
+  const id = host.data.room.id
+  const url = `${baseUrl}/api/mp/rooms/${id}`
+  const token = host.data.me.playerToken
+  const post = (action: string, credential: string, targetPlayerId?: string) => fetch(url + '/' + action, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Player-Token': credential },
+    body: JSON.stringify({ targetPlayerId }),
+  })
+  const roster = async () => (await (await fetch(url, { headers: { 'X-Player-Token': token } })).json()).data.players
+  assert.equal((await post('start', token)).status, 409)
+  const guest = (await joinRoom(baseUrl, id, 'Duy')).body.data!.me
+  assert.equal((await post('start', guest.playerToken)).status, 403)
+  assert.equal((await post('kick', guest.playerToken, host.data.me.id)).status, 403)
+  assert.equal((await post('leave', guest.playerToken)).status, 200)
+  assert.equal((await roster()).length, 1)
+  const next = (await joinRoom(baseUrl, id, 'Lan')).body.data!.me
+  assert.equal((await post('kick', token, next.id)).status, 200)
+  assert.equal((await fetch(url, { headers: { 'X-Player-Token': next.playerToken } })).status, 401)
+  assert.equal((await roster()).length, 1)
+  await joinRoom(baseUrl, id, 'Minh')
+  assert.equal((await post('start', token)).status, 200)
+  assert.equal((await joinRoom(baseUrl, id, 'Late')).res.status, 409)
+  assert.equal((await post('leave', token)).status, 409)
+  assert.equal((await roster()).length, 2)
 })
 
 test('MP-2 #4 PATCH /api/mp/rooms/:id/stance updates intendedStance and validates enum/commit conflict', async () => {

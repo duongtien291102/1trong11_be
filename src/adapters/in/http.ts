@@ -218,12 +218,19 @@ export function createApi(service?: GameApiService, options: ApiOptions = {}) {
           return
         }
 
-        const roomMatch = /^\/api\/mp\/rooms\/([^/]+)(?:\/(join|stance|commit|speed|quickchat|votekick))?$/.exec(
+        const roomMatch = /^\/api\/mp\/rooms\/([^/]+)(?:\/(join|start|leave|kick|stance|commit|speed|quickchat|votekick))?$/.exec(
           pathname,
         )
         if (roomMatch) {
           const roomId = decodeURIComponent(roomMatch[1]!)
           const action = roomMatch[2]
+
+          if (request.method === 'POST' && (action === 'start' || action === 'leave' || action === 'kick')) {
+            const body = action === 'kick' ? await readJsonBody(request) : {}
+            const data = await mpService.lobbyAction(roomId, playerToken, action, body.targetPlayerId)
+            sendJson(response, 200, { ok: true, data })
+            return
+          }
 
           if (request.method === 'GET' && !action) {
             const data = await mpService.getRoomState(roomId, playerToken)

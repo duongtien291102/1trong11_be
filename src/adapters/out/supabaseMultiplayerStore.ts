@@ -301,6 +301,14 @@ export class SupabaseMultiplayerStore implements MultiplayerStore {
     return rows.length
   }
 
+  async deleteLobbyRoom(roomId: string): Promise<void> {
+    await this.request(`mp_rooms?id=eq.${encodeURIComponent(roomId)}&status=eq.lobby`, { method: 'DELETE' })
+  }
+
+  async deleteLobbyPlayer(roomId: string, playerId: string): Promise<void> {
+    await this.request(`mp_players?room_id=eq.${encodeURIComponent(roomId)}&id=eq.${encodeURIComponent(playerId)}`, { method: 'DELETE' })
+  }
+
   async updatePlayer(playerId: string, patch: UpdateMpPlayerPatch): Promise<MpPlayerRecord> {
     const body: Record<string, unknown> = { updated_at: new Date().toISOString() }
     if (patch.currentMonth !== undefined) body.current_month = patch.currentMonth

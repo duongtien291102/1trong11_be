@@ -65,6 +65,8 @@ export interface UpdateMpRoomPatch {
 }
 
 export interface MultiplayerStore {
+  deleteLobbyRoom(roomId: string): Promise<void>
+  deleteLobbyPlayer(roomId: string, playerId: string): Promise<void>
   createRoom(input: CreateMpRoomInput): Promise<MpRoom>
   getRoomById(roomId: string): Promise<MpRoom | null>
   getRoomByCode(roomCode: string): Promise<MpRoom | null>
