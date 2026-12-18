@@ -25,6 +25,13 @@ export interface MpResolveContext {
   sharedReputationDelta?: number
 }
 
+const STANCE_LABELS: Record<MpStance, string> = {
+  HARD_LABOR: 'Lao động chăm chỉ',
+  TRAIN_STUDY: 'Tập luyện và đọc sách',
+  SOCIALIZE: 'Giao du khu giam',
+  LAY_LOW: 'Nằm im giữ mình',
+}
+
 const SHARED_STANCE_BASE: Record<MpStance, { bonusType: SharedStanceBonus['bonusType']; base: number }> = {
   HARD_LABOR: { bonusType: 'funds', base: 15 },
   TRAIN_STUDY: { bonusType: 'health', base: 2 },
@@ -277,7 +284,7 @@ export function resolveMpPlayerMonth(
       next.eventLog.push({
         month,
         title: `Tháng ${month}`,
-        text: `Hoàn thành chế độ ${stance}.`,
+        text: `Hoàn thành chế độ ${STANCE_LABELS[stance]}.`,
       })
     }
   }
