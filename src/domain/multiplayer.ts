@@ -79,6 +79,26 @@ export interface MpRngState {
   counter: number
 }
 
+export type MpPurchaseAction =
+  | 'medicine'
+  | 'letter'
+  | 'lawyer'
+  | 'discipline'
+  | 'vn_care_pack'
+  | 'vn_vocational_books'
+  | 'us_commissary_snack'
+  | 'us_phone_card'
+  | 'sv_ration_trade'
+  | 'sv_cell_protection'
+  | 'no_grocery_cook'
+  | 'no_course_material'
+  | 'inmate_laundry'
+  | 'inmate_intel'
+  | 'inmate_smokes'
+  | 'bm_burner_phone'
+  | 'bm_hooch'
+  | 'bm_contraband_deal'
+
 export interface MpGameState {
   currentMonth: number
   phase: MpPhase
@@ -103,9 +123,16 @@ export interface MpGameState {
       solitaryMonths: number
       isSnitch: boolean
       isWrongful: boolean
+      hasInmateContact?: boolean
     }
     consequenceTags: string[]
+    spentMonth?: number
+    lawyerBonus?: number
+    totalReductionsCount?: number
+    reducedMonths?: number
   }
+  pendingEventId?: string | null
+  recentEventCooldowns?: Record<string, number>
   eventLog: Array<{ month: number; title: string; text: string }>
   pendingEffects: MpPendingEffect[]
 }
@@ -158,6 +185,13 @@ export interface PrivatePlayerView extends PublicPlayerView {
   sentenceTotal?: number
   sentenceRemaining?: number
   recentLogs?: Array<{ month: number; title: string; text: string }>
+  pendingEventId?: string | null
+  spentMonth?: number
+  hasInmateContact?: boolean
+  strikes?: number
+  familySupport?: number
+  lawyerBonus?: number
+  totalReductionsCount?: number
 }
 
 export interface MpMessage {
@@ -250,7 +284,16 @@ export function toPrivatePlayerView(player: MpPlayerRecord, now: Date = new Date
     pendingEffects: player.privateState.pendingEffects.map(effectView),
     ...(gs?.player?.sentenceTotal !== undefined ? { sentenceTotal: gs.player.sentenceTotal } : {}),
     ...(gs?.player?.sentenceRemaining !== undefined ? { sentenceRemaining: gs.player.sentenceRemaining } : {}),
-    ...(gs?.eventLog ? { recentLogs: gs.eventLog.slice(-10).map(logView) } : {}),
+    ...(gs?.eventLog ? { recentLogs: gs.eventLog.slice(-60).map(logView) } : {}),
+    ...(gs ? {
+      pendingEventId: gs.pendingEventId ?? null,
+      spentMonth: gs.player.spentMonth ?? -1,
+      hasInmateContact: Boolean(gs.player.flags.hasInmateContact),
+      strikes: gs.player.flags.strikes,
+      familySupport: gs.player.flags.familySupport,
+      lawyerBonus: gs.player.lawyerBonus ?? 0,
+      totalReductionsCount: gs.player.totalReductionsCount ?? 0,
+    } : {}),
   }
 }
 

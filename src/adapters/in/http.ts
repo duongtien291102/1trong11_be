@@ -218,7 +218,7 @@ export function createApi(service?: GameApiService, options: ApiOptions = {}) {
           return
         }
 
-        const roomMatch = /^\/api\/mp\/rooms\/([^/]+)(?:\/(join|start|leave|kick|stance|commit|speed|quickchat|votekick))?$/.exec(
+        const roomMatch = /^\/api\/mp\/rooms\/([^/]+)(?:\/(join|start|leave|kick|stance|commit|choose|buy|speed|quickchat|votekick))?$/.exec(
           pathname,
         )
         if (roomMatch) {
@@ -252,6 +252,18 @@ export function createApi(service?: GameApiService, options: ApiOptions = {}) {
           if (request.method === 'POST' && action === 'commit') {
             const body = await readJsonBody(request)
             const data = await mpService.commitStance(roomId, playerToken, body.stance)
+            sendJson(response, 200, { ok: true, data })
+            return
+          }
+          if (request.method === 'POST' && action === 'choose') {
+            const body = await readJsonBody(request)
+            const data = await mpService.chooseEvent(roomId, playerToken, body.eventId, body.choiceIndex)
+            sendJson(response, 200, { ok: true, data })
+            return
+          }
+          if (request.method === 'POST' && action === 'buy') {
+            const body = await readJsonBody(request)
+            const data = await mpService.buyItem(roomId, playerToken, body.action)
             sendJson(response, 200, { ok: true, data })
             return
           }

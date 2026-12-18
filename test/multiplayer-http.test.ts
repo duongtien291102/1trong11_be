@@ -1099,3 +1099,73 @@ test('MP-6 #3 & #4: 2/2 active players (with 1 kicked) get +25% bonus; Shared Re
     await new Promise<void>(resolve => server.close(() => resolve()))
   }
 })
+
+test('MP story & shop: month 1 triggers mandatory cell event, POST /choose resolves it, POST /buy enforces 1/month cap', async () => {
+  const { server, baseUrl, store } = await startTestServer()
+  try {
+    const { body: a } = await createRoom(baseUrl, 'Host')
+    const roomId = a.data.room.id
+    const { body: b } = await joinRoom(baseUrl, roomId, 'Guest')
+    await fetch(`${baseUrl}/api/mp/rooms/${roomId}/start`, {
+      method: 'POST',
+      headers: { 'X-Player-Token': a.data.me.playerToken },
+    })
+
+    // Resolve month 1
+    await fetch(`${baseUrl}/api/mp/rooms/${roomId}/commit`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Player-Token': a.data.me.playerToken },
+      body: JSON.stringify({ stance: 'LAY_LOW' }),
+    })
+    const c2 = await fetch(`${baseUrl}/api/mp/rooms/${roomId}/commit`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Player-Token': b.data!.me.playerToken },
+      body: JSON.stringify({ stance: 'LAY_LOW' }),
+    })
+    assert.equal(c2.status, 200)
+
+    // Check Host has mandatory stage-1 cell event pending
+    const stateRes = await fetch(`${baseUrl}/api/mp/rooms/${roomId}`, {
+      headers: { 'X-Player-Token': a.data.me.playerToken },
+    })
+    const stateJson = (await stateRes.json()) as { data: { myPrivate: { pendingEventId: string | null; stats: { funds: number; health: number } } } }
+    const pendingId = stateJson.data.myPrivate.pendingEventId
+    assert.ok(pendingId && pendingId.startsWith('EVT_CELL_'), `Expected stage-1 cell event, got ${pendingId}`)
+
+    // Resolve event via POST /choose
+    const chooseRes = await fetch(`${baseUrl}/api/mp/rooms/${roomId}/choose`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Player-Token': a.data.me.playerToken },
+      body: JSON.stringify({ eventId: pendingId, choiceIndex: 0 }),
+    })
+    assert.equal(chooseRes.status, 200)
+    const chooseJson = (await chooseRes.json()) as { data: { myPrivate: { pendingEventId: string | null } } }
+    assert.equal(chooseJson.data.myPrivate.pendingEventId, null)
+
+    // Ensure enough funds and buy medicine via POST /buy
+    const rec = store.players.get(a.data.me.id)!
+    const gs = rec.gameState as { player: { stats: { funds: number; health: number } } }
+    gs.player.stats.funds = 200
+    gs.player.stats.health = 60
+    const buy1 = await fetch(`${baseUrl}/api/mp/rooms/${roomId}/buy`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Player-Token': a.data.me.playerToken },
+      body: JSON.stringify({ action: 'medicine' }),
+    })
+    assert.equal(buy1.status, 200)
+    const buy1Json = (await buy1.json()) as { data: { myPrivate: { stats: { funds: number; health: number }; spentMonth: number } } }
+    assert.equal(buy1Json.data.myPrivate.stats.funds, 170)
+    assert.equal(buy1Json.data.myPrivate.stats.health, 65)
+    assert.equal(buy1Json.data.myPrivate.spentMonth, 1)
+
+    // Second buy same month rejected with 400
+    const buy2 = await fetch(`${baseUrl}/api/mp/rooms/${roomId}/buy`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Player-Token': a.data.me.playerToken },
+      body: JSON.stringify({ action: 'medicine' }),
+    })
+    assert.equal(buy2.status, 400)
+  } finally {
+    await new Promise<void>(resolve => server.close(() => resolve()))
+  }
+})

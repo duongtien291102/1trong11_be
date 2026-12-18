@@ -7,6 +7,16 @@ import {
   type MpGameState,
 } from '../domain/mpTurnEngine.js'
 import {
+  MP_PURCHASES,
+  applyMpPlayerPurchase,
+  applyMpStoryForMonth,
+  resolveMpPlayerChoice,
+  syncMpInmateContact,
+  type MpEventRaw,
+  type MpMonthlyItemRaw,
+  type MpStoryCatalog,
+} from '../domain/mpStoryAndShop.js'
+import {
   QUICK_CHAT_PRESETS,
   ownedGameState,
   statsView,
@@ -18,6 +28,7 @@ import {
   type MpMessage,
   type MpVotekick,
   type MpPlayerRecord,
+  type MpPurchaseAction,
   type MpRoom,
   type MpSpeed,
   type MpStance,
@@ -535,6 +546,23 @@ export class MultiplayerService {
       activePlayers.map(a => ({ status: a.status, respect: a.privateState.stats.respect })),
     )
 
+    const countryTuningRaw = country?.gameplayTuning as {
+      monthlyDecay?: { health: number; sanity: number }
+      violenceRate?: number
+      legalCostMultiplier?: number
+      features?: { hasGangs?: boolean }
+    } | undefined
+    const storyCatalog: MpStoryCatalog = {
+      events: (catalog.events as unknown as MpEventRaw[]) ?? [],
+      micros: (catalog.micros as unknown as MpMonthlyItemRaw[]) ?? [],
+      ambient: (catalog.ambient as unknown as MpMonthlyItemRaw[]) ?? [],
+      passive: (catalog.passive as unknown as MpMonthlyItemRaw[]) ?? [],
+      seasonal: (catalog.seasonal as unknown as MpMonthlyItemRaw[]) ?? [],
+      violenceRate: countryTuningRaw?.violenceRate ?? 0.25,
+      legalCostMultiplier: countryTuningRaw?.legalCostMultiplier ?? 1,
+      hasGangs: Boolean(countryTuningRaw?.features?.hasGangs),
+    }
+
     const resolvedMap = new Map<string, MpGameState>()
     for (const active of activePlayers) {
       const oldState = ownedGameState(active) ?? this.rebuildFallbackGameState(room, active)
@@ -542,6 +570,26 @@ export class MultiplayerService {
         sharedBonus,
         sharedReputationDelta,
       })
+      nextState.pendingEventId = null
+      if (nextState.player.status === 'in_prison' && storyCatalog.events.length > 0) {
+        const prevLen = nextState.eventLog.length
+        const storyRes = applyMpStoryForMonth(nextState, active.committedStance!, storyCatalog, nextState.rngState)
+        nextState.rngState = storyRes.rng
+        if (storyRes.recordedLog && nextState.eventLog.length > prevLen && prevLen > 0) {
+          // Replace the generic "Tháng X: Hoàn thành chế độ..." line with the richer monthly story
+          const prevEntry = nextState.eventLog[prevLen - 1]
+          if (prevEntry && prevEntry.month === nextState.currentMonth && prevEntry.title === `Tháng ${nextState.currentMonth}`) {
+            nextState.eventLog.splice(prevLen - 1, 1)
+          }
+        }
+      }
+      if (syncMpInmateContact(nextState)) {
+        const last = nextState.eventLog[nextState.eventLog.length - 1]
+        if (last && last.month === nextState.currentMonth) {
+          last.text += ' · Mở khóa mục chi tiêu Bạn tù cho cả ván.'
+        }
+      }
+      if (nextState.eventLog.length > 60) nextState.eventLog = nextState.eventLog.slice(-60)
       resolvedMap.set(active.id, nextState)
     }
 
@@ -619,6 +667,107 @@ export class MultiplayerService {
     await this.store.updatePlayer(player.id, { lastSeenAt: this.now().toISOString() })
     const message = await this.store.addMessage(room.id, player.id, presetCode)
     return { ok: true, messageId: message.id, presetCode: message.presetCode }
+  }
+
+  async chooseEvent(roomRef: string, rawToken: string | undefined, eventIdInput: unknown, choiceIndexInput: unknown) {
+    return this.serializeTurn(roomRef, async id => {
+      const { room, player } = await this.authenticate(id, rawToken)
+      if (room.status !== 'playing') throw new MpError(409, 'CONFLICT', 'Phòng không ở trạng thái đang chơi.')
+      const gs = ownedGameState(player)
+      if (!gs || !gs.pendingEventId) throw new MpError(409, 'CONFLICT', 'Không có sự kiện nào đang chờ xử lý.')
+      if (typeof eventIdInput !== 'string' || eventIdInput !== gs.pendingEventId) {
+        throw new MpError(409, 'CONFLICT', 'Sự kiện không khớp với biến cố đang chờ.')
+      }
+      if (typeof choiceIndexInput !== 'number' || !Number.isInteger(choiceIndexInput) || choiceIndexInput < 0) {
+        throw new MpError(400, 'BAD_REQUEST', 'Lựa chọn không hợp lệ.')
+      }
+
+      const catalog = await this.catalogStore.load()
+      const event = (catalog.events as unknown as MpEventRaw[]).find(e => e.id === eventIdInput)
+      if (!event) throw new MpError(404, 'NOT_FOUND', 'Không tìm thấy sự kiện.')
+      const country = (catalog.countries as unknown as CatalogCountryRaw[]).find(c => c.id === room.countryId)
+      const legalCostMultiplier = (country?.gameplayTuning as { legalCostMultiplier?: number } | undefined)?.legalCostMultiplier ?? 1
+
+      let nextState: MpGameState
+      let logText: string
+      try {
+        const res = resolveMpPlayerChoice(gs, event, choiceIndexInput, legalCostMultiplier)
+        nextState = res.nextState
+        logText = res.logText
+      } catch (err) {
+        throw new MpError(400, 'BAD_REQUEST', err instanceof Error ? err.message : 'Không xử lý được lựa chọn.')
+      }
+
+      const now = this.now()
+      const newStatus = nextState.player.status
+      const updated = await this.store.updatePlayer(player.id, {
+        status: newStatus,
+        respect: nextState.player.stats.respect,
+        gangTier: nextState.player.flags.gangTier,
+        solitaryMonths: nextState.player.flags.solitaryMonths,
+        gameState: nextState,
+        privateState: {
+          stats: { ...nextState.player.stats },
+          isSnitch: nextState.player.flags.isSnitch,
+          isWrongful: nextState.player.flags.isWrongful,
+          consequenceTags: [...nextState.player.consequenceTags],
+          pendingEffects: nextState.pendingEffects.map(e => ({ ...e })),
+        },
+        ...(newStatus !== 'in_prison' ? { finalStats: { ...nextState.player.stats } } : {}),
+        lastSeenAt: now.toISOString(),
+      })
+
+      return { ok: true, log: logText, myPrivate: toPrivatePlayerView(updated, now) }
+    })
+  }
+
+  async buyItem(roomRef: string, rawToken: string | undefined, actionInput: unknown) {
+    return this.serializeTurn(roomRef, async id => {
+      const { room, player } = await this.authenticate(id, rawToken)
+      if (room.status !== 'playing') throw new MpError(409, 'CONFLICT', 'Phòng không ở trạng thái đang chơi.')
+      if (typeof actionInput !== 'string' || !(actionInput in MP_PURCHASES)) {
+        throw new MpError(400, 'BAD_REQUEST', 'Mặt hàng chi tiêu không hợp lệ.')
+      }
+      const gs = ownedGameState(player) ?? this.rebuildFallbackGameState(room, player)
+      const catalog = await this.catalogStore.load()
+      const country = (catalog.countries as unknown as CatalogCountryRaw[]).find(c => c.id === room.countryId)
+      const hasGangs = Boolean((country?.gameplayTuning as { features?: { hasGangs?: boolean } } | undefined)?.features?.hasGangs)
+
+      let result: ReturnType<typeof applyMpPlayerPurchase>
+      try {
+        result = applyMpPlayerPurchase(gs, actionInput as MpPurchaseAction, hasGangs)
+      } catch (err) {
+        throw new MpError(400, 'BAD_REQUEST', err instanceof Error ? err.message : 'Không thể mua mặt hàng này.')
+      }
+
+      const now = this.now()
+      const nextState = result.nextState
+      const newStatus = nextState.player.status
+      const updated = await this.store.updatePlayer(player.id, {
+        status: newStatus,
+        respect: nextState.player.stats.respect,
+        gangTier: nextState.player.flags.gangTier,
+        solitaryMonths: nextState.player.flags.solitaryMonths,
+        gameState: nextState,
+        privateState: {
+          stats: { ...nextState.player.stats },
+          isSnitch: nextState.player.flags.isSnitch,
+          isWrongful: nextState.player.flags.isWrongful,
+          consequenceTags: [...nextState.player.consequenceTags],
+          pendingEffects: nextState.pendingEffects.map(e => ({ ...e })),
+        },
+        ...(newStatus !== 'in_prison' ? { finalStats: { ...nextState.player.stats } } : {}),
+        lastSeenAt: now.toISOString(),
+      })
+
+      return {
+        ok: true,
+        caught: result.caught,
+        scammed: result.scammed,
+        outcomeNote: result.outcomeNote,
+        myPrivate: toPrivatePlayerView(updated, now),
+      }
+    })
   }
 
   async voteKick(roomRef: string, rawToken: string | undefined, targetPlayerIdInput: unknown) {
