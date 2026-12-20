@@ -64,7 +64,13 @@ export interface UpdateMpRoomPatch {
   finishedAt?: string | null
 }
 
+export interface StoryWrite {
+  player: MpPlayerRecord
+  next: import('../../domain/mpTurnEngine.js').MpGameState
+}
+
 export interface MultiplayerStore {
+  writeStory(room: MpRoom, changes: StoryWrite[], finish: boolean): Promise<void>
   deleteLobbyRoom(roomId: string): Promise<void>
   deleteLobbyPlayer(roomId: string, playerId: string): Promise<void>
   createRoom(input: CreateMpRoomInput): Promise<MpRoom>

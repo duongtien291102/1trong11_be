@@ -1,8 +1,13 @@
 import {
+  applyMpInmateTransfer,
+  applyMpOutsideAction,
   buildInitialMpGameState,
+  buildMpCaseBrief,
   calculateSharedReputationDelta,
   calculateSharedStanceBonus,
   resolveMpPlayerMonth,
+  resolveSharedMpDilemma,
+  selectActiveMpDilemma,
   type MpCountryTuning,
   type MpGameState,
 } from '../domain/mpTurnEngine.js'
@@ -26,6 +31,9 @@ import {
   toPrivatePlayerView,
   type MpCountryId,
   type MpMessage,
+  type MpOutsideAction,
+  type MpRoomStoryView,
+  type MpTransferAction,
   type MpVotekick,
   type MpPlayerRecord,
   type MpPurchaseAction,
@@ -94,6 +102,7 @@ export interface MpGetRoomResult {
   myPrivate: PrivatePlayerView
   recentChats: MpMessage[]
   soloState?: MpGameState
+  storyState?: MpRoomStoryView
   kickVotes: ReturnType<typeof summarizeVotes>[]
 }
 
@@ -107,6 +116,8 @@ function summarizeVotes(targetPlayerId: string, ballots: MpVotekick[], activeCou
 
 const VALID_STANCES = new Set<MpStance>(['HARD_LABOR', 'TRAIN_STUDY', 'SOCIALIZE', 'LAY_LOW'])
 const VALID_SPEEDS = new Set<MpSpeed>([1, 4, 16])
+const VALID_TRANSFERS = new Set<MpTransferAction>(['GIFT_FUNDS', 'SMUGGLE_MEDS', 'EXTORT_CELLMATE'])
+const VALID_OUTSIDE_ACTIONS = new Set<MpOutsideAction>(['SEND_CARE_PACK', 'SMUGGLE_CONTRABAND', 'RAID_STASH'])
 const ROOM_CODE_REGEX = /^[A-Z0-9]{6,10}$/i
 
 interface WeightedItem {
@@ -115,11 +126,18 @@ interface WeightedItem {
 
 interface CatalogCountryRaw extends WeightedItem {
   id: MpCountryId
-  gameplayTuning?: { spawnWeight?: number; monthlyDecay?: { health: number; sanity: number } }
+  gameplayTuning?: {
+    spawnWeight?: number
+    monthlyDecay?: { health: number; sanity: number }
+    sentenceReviewMod?: number
+    minSentenceRatioForReview?: number
+  }
 }
 
 interface CatalogCrimeRaw extends WeightedItem {
   id: string
+  name?: string
+  category?: string
   spawnWeight?: number
   sentenceMonths: { min: number; max: number }
   initialStats: MpStats
@@ -191,6 +209,17 @@ export class MultiplayerService {
   private readonly now: () => Date
   private readonly randomUuid: () => string
   private readonly turnWrites = new Map<string, Promise<unknown>>()
+  private catalogCache: Promise<Awaited<ReturnType<CatalogStore['load']>>> | null = null
+
+  private loadCatalogCached() {
+    if (!this.catalogCache) {
+      this.catalogCache = this.catalogStore.load().catch(err => {
+        this.catalogCache = null
+        throw err
+      })
+    }
+    return this.catalogCache
+  }
 
   private async serializeTurn<T>(roomRef: string, action: (id: string) => Promise<T>): Promise<T> {
     const room = await this.resolveRoom(roomRef)
@@ -464,23 +493,109 @@ export class MultiplayerService {
     const nowIso = now.toISOString()
     await this.store.updatePlayer(player.id, { lastSeenAt: nowIso, isOnline: true })
 
-    const [players, recentChats, ballots] = await Promise.all([
+    const [players, recentChats, ballots, catalog] = await Promise.all([
       this.store.listPlayers(room.id),
       this.store.listMessages(room.id, 20),
       room.status === 'playing' ? this.store.listVotekicks(room.id) : [],
+      this.loadCatalogCached(),
     ])
 
     const updatedViewer = players.find(p => p.id === player.id) ?? player
     const active = players.filter(p => p.status === 'in_prison')
+    const storyState = this.buildStoryStateView(room, players, updatedViewer, catalog.crimes as unknown as CatalogCrimeRaw[])
     return {
       mpVersion: '2.5-mp-alpha',
       room: toRoomView(room),
       players: players.map(p => toPublicPlayerView(p, now)),
       myPrivate: toPrivatePlayerView(updatedViewer, now),
       recentChats,
+      storyState,
       ...(room.status === 'finished' && active.length === 1 && active[0]?.id === player.id
         ? { soloState: this.soloView(room, updatedViewer) } : {}),
       kickVotes: active.map(p => summarizeVotes(p.id, ballots.filter(v => active.some(a => a.id === v.voterId)), active.length, player.id)),
+    }
+  }
+
+  private buildStoryStateView(
+    room: MpRoom,
+    players: MpPlayerRecord[],
+    viewer: MpPlayerRecord,
+    crimes: CatalogCrimeRaw[],
+  ): MpRoomStoryView {
+    const crimeMeta = crimes.find(c => c.id === room.crimeId)
+    const caseBrief = buildMpCaseBrief({
+      crimeId: room.crimeId,
+      crimeName: crimeMeta?.name,
+      crimeCategory: crimeMeta?.category,
+      isWrongful: crimeMeta?.isWrongful,
+    })
+    const active = players.filter(p => p.status === 'in_prison')
+    const viewerState = ownedGameState(viewer) ?? this.rebuildFallbackGameState(room, viewer)
+    const activeStates = active.map(a => ({
+      record: a,
+      state: ownedGameState(a) ?? this.rebuildFallbackGameState(room, a),
+    }))
+    const interrogationResolved =
+      room.currentMonth > 0 || (activeStates.length > 0 && activeStates.every(s => Boolean(s.state.interrogationResolved)))
+
+    let activeDilemma: MpRoomStoryView['activeDilemma'] = null
+    if (room.status === 'playing' && active.length >= 2) {
+      const allResolvedForMonth =
+        room.currentMonth > 0 && activeStates.every(s => s.state.dilemmaMonthResolved === room.currentMonth)
+      const template = allResolvedForMonth ? null : selectActiveMpDilemma(room.seed, room.currentMonth, interrogationResolved)
+      if (template) {
+        const waitingNames: string[] = []
+        let readyCount = 0
+        for (const { record, state } of activeStates) {
+          const picked =
+            state.dilemmaChoice &&
+            state.dilemmaChoice.dilemmaId === template.id &&
+            state.dilemmaChoice.month === room.currentMonth
+              ? state.dilemmaChoice.choiceId
+              : null
+          if (picked) readyCount++
+          else waitingNames.push(record.displayName)
+        }
+        const myChoice =
+          viewer.status === 'in_prison' &&
+          viewerState.dilemmaChoice &&
+          viewerState.dilemmaChoice.dilemmaId === template.id &&
+          viewerState.dilemmaChoice.month === room.currentMonth
+            ? viewerState.dilemmaChoice.choiceId
+            : null
+        activeDilemma = {
+          id: template.id,
+          month: room.currentMonth,
+          kicker: template.kicker,
+          title: template.title,
+          description: template.description,
+          options: template.options.map(o => ({ ...o })),
+          readyCount,
+          totalCount: active.length,
+          waitingNames,
+          myChoice,
+        }
+      }
+    }
+
+    const canTransferThisMonth =
+      room.status === 'playing' &&
+      viewer.status === 'in_prison' &&
+      active.length >= 2 &&
+      viewerState.transferMonth !== room.currentMonth
+    const canActOutsideThisMonth =
+      room.status === 'playing' &&
+      (viewer.status === 'released' || viewer.status === 'escaped') &&
+      active.length >= 2 &&
+      viewerState.outsideActionMonth !== room.currentMonth
+
+    return {
+      caseBrief,
+      interrogationResolved,
+      roomAlert: viewerState.lastRoomAlert ?? null,
+      activeDilemma,
+      canTransferThisMonth,
+      canActOutsideThisMonth,
     }
   }
 
@@ -582,7 +697,7 @@ export class MultiplayerService {
       return { ok: true, committedStance: stance, allCommitted: false, resolved: false }
     }
 
-    const catalog = await this.catalogStore.load()
+    const catalog = await this.loadCatalogCached()
     const country = (catalog.countries as unknown as CatalogCountryRaw[]).find(c => c.id === room.countryId)
     const countryTuningRaw = country?.gameplayTuning as {
       monthlyDecay?: { health: number; sanity: number }
@@ -615,6 +730,10 @@ export class MultiplayerService {
     const resolvedMap = new Map<string, MpGameState>()
     for (const active of activePlayers) {
       const oldState = ownedGameState(active) ?? this.rebuildFallbackGameState(room, active)
+      if (!oldState.interrogationResolved) {
+        oldState.interrogationResolved = true
+        oldState.dilemmaChoice = null
+      }
       const nextState = resolveMpPlayerMonth(oldState, active.committedStance!, tuning, {
         sharedBonus,
         sharedReputationDelta,
@@ -852,8 +971,252 @@ export class MultiplayerService {
     }
 
     if (ballot.passed && (await this.store.getRoomById(room.id))?.status === 'playing') {
-      await this.resolveCommitted(room, player, player.committedStance ?? 'LAY_LOW', this.now())
+      await this.tryResolvePendingDilemma(room.id)
+      const latestRoom = await this.store.getRoomById(room.id)
+      if (latestRoom?.status === 'playing') {
+        await this.resolveCommitted(latestRoom, player, player.committedStance ?? 'LAY_LOW', this.now())
+      }
     }
     return { ok: true, targetPlayerId, ...ballot }
+  }
+
+  async submitDilemmaChoice(roomRef: string, rawToken: string | undefined, choiceIdInput: unknown) {
+    return this.serializeTurn(roomRef, id => this.commitDilemmaChoice(id, rawToken, choiceIdInput))
+  }
+
+  private async commitDilemmaChoice(roomRef: string, rawToken: string | undefined, choiceIdInput: unknown) {
+    const { room, player } = await this.authenticate(roomRef, rawToken)
+    if (room.status !== 'playing') {
+      throw new MpError(409, 'CONFLICT', 'Phòng hiện không ở trạng thái đang chơi.')
+    }
+    if (player.status !== 'in_prison') {
+      throw new MpError(409, 'CONFLICT', 'Chỉ phạm nhân đang thụ án mới được bỏ phiếu biến cố.')
+    }
+    if (typeof choiceIdInput !== 'string' || !choiceIdInput.trim()) {
+      throw new MpError(400, 'BAD_REQUEST', 'Lựa chọn biến cố không hợp lệ.')
+    }
+    const choiceId = choiceIdInput.trim()
+
+    const players = await this.store.listPlayers(room.id)
+    const active = players.filter(p => p.status === 'in_prison')
+    if (active.length < 2) {
+      throw new MpError(409, 'CONFLICT', 'Không đủ đồng phạm đang thụ án cho biến cố chung.')
+    }
+
+    const activeStates = active.map(a => ({
+      record: a,
+      state: ownedGameState(a) ?? this.rebuildFallbackGameState(room, a),
+    }))
+    const interrogationResolved =
+      room.currentMonth > 0 || activeStates.every(s => Boolean(s.state.interrogationResolved))
+    const allResolvedForMonth =
+      room.currentMonth > 0 && activeStates.every(s => s.state.dilemmaMonthResolved === room.currentMonth)
+    const template = allResolvedForMonth ? null : selectActiveMpDilemma(room.seed, room.currentMonth, interrogationResolved)
+    if (!template) {
+      throw new MpError(409, 'CONFLICT', 'Hiện không có biến cố chung nào đang chờ lựa chọn.')
+    }
+    if (!template.options.some(o => o.id === choiceId)) {
+      throw new MpError(400, 'BAD_REQUEST', 'Phương án lựa chọn không tồn tại trong biến cố này.')
+    }
+
+    const myEntry = activeStates.find(s => s.record.id === player.id)!
+    if (
+      myEntry.state.dilemmaChoice &&
+      myEntry.state.dilemmaChoice.dilemmaId === template.id &&
+      myEntry.state.dilemmaChoice.month === room.currentMonth
+    ) {
+      throw new MpError(409, 'CONFLICT', 'Bạn đã chốt lựa chọn bí mật cho biến cố này.')
+    }
+
+    myEntry.state = structuredClone(myEntry.state)
+    myEntry.state.dilemmaChoice = { dilemmaId: template.id, month: room.currentMonth, choiceId }
+    const resolvedOutcome = await this.resolveStoryChoices(room, activeStates, template)
+    if (!resolvedOutcome.resolved) {
+      await this.store.writeStory(room, activeStates.map(({ record, state }) => ({ player: record, next: state })), false)
+    }
+    return {
+      ok: true,
+      dilemmaId: template.id,
+      choiceId,
+      resolved: resolvedOutcome.resolved,
+      ...(resolvedOutcome.roomAlert ? { roomAlert: resolvedOutcome.roomAlert } : {}),
+    }
+  }
+
+  private async tryResolvePendingDilemma(
+    roomId: string,
+  ): Promise<{ resolved: boolean; roomAlert?: string }> {
+    const room = await this.store.getRoomById(roomId)
+    if (!room || room.status !== 'playing') return { resolved: false }
+    const players = await this.store.listPlayers(roomId)
+    const active = players.filter(p => p.status === 'in_prison')
+    if (active.length < 2) return { resolved: false }
+
+    const activeStates = active.map(a => ({
+      record: a,
+      state: ownedGameState(a) ?? this.rebuildFallbackGameState(room, a),
+    }))
+    const interrogationResolved =
+      room.currentMonth > 0 || activeStates.every(s => Boolean(s.state.interrogationResolved))
+    const allResolvedForMonth =
+      room.currentMonth > 0 && activeStates.every(s => s.state.dilemmaMonthResolved === room.currentMonth)
+    const template = allResolvedForMonth ? null : selectActiveMpDilemma(room.seed, room.currentMonth, interrogationResolved)
+    if (!template) return { resolved: false }
+
+    return this.resolveStoryChoices(room, activeStates, template)
+  }
+
+  private async resolveStoryChoices(room: MpRoom, activeStates: { record: MpPlayerRecord; state: MpGameState }[],
+    template: NonNullable<ReturnType<typeof selectActiveMpDilemma>>) {
+    const readyEntries: Array<{ state: MpGameState; choiceId: string }> = []
+    for (const { state } of activeStates) {
+      if (
+        state.dilemmaChoice &&
+        state.dilemmaChoice.dilemmaId === template.id &&
+        state.dilemmaChoice.month === room.currentMonth
+      ) {
+        readyEntries.push({ state, choiceId: state.dilemmaChoice.choiceId })
+      } else {
+        return { resolved: false }
+      }
+    }
+
+    const { states, roomAlert } = resolveSharedMpDilemma(template.id, room.currentMonth, readyEntries)
+    const changes = activeStates.map(({ record }) => ({ player: record, next: states.get(record.id)! }))
+    await this.store.writeStory(room, changes, changes.filter(c => c.next.player.status === 'in_prison').length <= 1)
+    return { resolved: true, roomAlert }
+  }
+
+  async transferInmateResource(
+    roomRef: string,
+    rawToken: string | undefined,
+    targetPlayerIdInput: unknown,
+    actionInput: unknown,
+  ) {
+    return this.serializeTurn(roomRef, id => this.executeInmateTransfer(id, rawToken, targetPlayerIdInput, actionInput))
+  }
+
+  private async executeInmateTransfer(
+    roomRef: string,
+    rawToken: string | undefined,
+    targetPlayerIdInput: unknown,
+    actionInput: unknown,
+  ) {
+    const { room, player } = await this.authenticate(roomRef, rawToken)
+    if (room.status !== 'playing') {
+      throw new MpError(409, 'CONFLICT', 'Phòng chơi không còn hoạt động.')
+    }
+    if (player.status !== 'in_prison') {
+      throw new MpError(409, 'CONFLICT', 'Chỉ phạm nhân đang trong buồng mới có thể giao dịch nội bộ.')
+    }
+    if (typeof actionInput !== 'string' || !VALID_TRANSFERS.has(actionInput as MpTransferAction)) {
+      throw new MpError(400, 'BAD_REQUEST', 'Hành động giao dịch ngầm không hợp lệ.')
+    }
+    if (typeof targetPlayerIdInput !== 'string' || !targetPlayerIdInput.trim()) {
+      throw new MpError(400, 'BAD_REQUEST', 'Thiếu người nhận trong buồng.')
+    }
+    const targetId = targetPlayerIdInput.trim()
+    if (targetId === player.id) {
+      throw new MpError(400, 'BAD_REQUEST', 'Không thể thực hiện giao dịch với chính mình.')
+    }
+
+    const target = await this.store.getPlayerById(targetId)
+    if (!target || target.roomId !== room.id || target.status !== 'in_prison') {
+      throw new MpError(404, 'NOT_FOUND', 'Người chơi mục tiêu không còn ở trong buồng giam.')
+    }
+
+    const action = actionInput as MpTransferAction
+    const actorState = ownedGameState(player) ?? this.rebuildFallbackGameState(room, player)
+    const targetState = ownedGameState(target) ?? this.rebuildFallbackGameState(room, target)
+
+    if (actorState.transferMonth === room.currentMonth) {
+      throw new MpError(409, 'CONFLICT', 'Mỗi tháng chỉ được thực hiện 1 giao dịch ngầm trong buồng.')
+    }
+    if (action === 'GIFT_FUNDS' && actorState.player.stats.funds < 40) {
+      throw new MpError(409, 'CONFLICT', 'Cần ít nhất 40 Funds để tuồn tiền nội bộ.')
+    }
+    if (action === 'SMUGGLE_MEDS' && actorState.player.stats.funds < 45) {
+      throw new MpError(409, 'CONFLICT', 'Cần ít nhất 45 Funds để mua thuốc lậu cứu bạn cùng phòng.')
+    }
+    if (action === 'EXTORT_CELLMATE' && actorState.player.stats.respect < targetState.player.stats.respect + 10) {
+      throw new MpError(409, 'CONFLICT', 'Uy tín của bạn phải cao hơn đối phương ít nhất 10 điểm mới trấn lột được.')
+    }
+
+    const { actor: nextActor, target: nextTarget, summary } = applyMpInmateTransfer(
+      actorState,
+      targetState,
+      action,
+      room.currentMonth,
+    )
+    await this.store.writeStory(room, [{ player, next: nextActor }, { player: target, next: nextTarget }], false)
+    return { ok: true, action, targetPlayerId: target.id, summary }
+  }
+
+  async performOutsideAction(
+    roomRef: string,
+    rawToken: string | undefined,
+    actionInput: unknown,
+    targetPlayerIdInput: unknown,
+  ) {
+    return this.serializeTurn(roomRef, id => this.executeOutsideAction(id, rawToken, actionInput, targetPlayerIdInput))
+  }
+
+  private async executeOutsideAction(
+    roomRef: string,
+    rawToken: string | undefined,
+    actionInput: unknown,
+    targetPlayerIdInput: unknown,
+  ) {
+    const { room, player } = await this.authenticate(roomRef, rawToken)
+    if (room.status !== 'playing') {
+      throw new MpError(409, 'CONFLICT', 'Phòng chơi không còn hoạt động.')
+    }
+    if (player.status !== 'released' && player.status !== 'escaped') {
+      throw new MpError(409, 'CONFLICT', 'Chỉ đồng phạm đã mãn hạn hoặc vượt ngục thành công mới dùng được bảng Chân rết ngoài đời.')
+    }
+    if (typeof actionInput !== 'string' || !VALID_OUTSIDE_ACTIONS.has(actionInput as MpOutsideAction)) {
+      throw new MpError(400, 'BAD_REQUEST', 'Hành động hậu phương không hợp lệ.')
+    }
+    const action = actionInput as MpOutsideAction
+    const players = await this.store.listPlayers(room.id)
+    const active = players.filter(p => p.status === 'in_prison')
+    if (active.length < 2) {
+      throw new MpError(409, 'CONFLICT', 'Phòng đã sắp khép lại, không còn đủ người trong trại.')
+    }
+
+    const actorState = ownedGameState(player) ?? this.rebuildFallbackGameState(room, player)
+    if (actorState.outsideActionMonth === room.currentMonth) {
+      throw new MpError(409, 'CONFLICT', 'Bạn đã thực hiện 1 hành động hậu phương trong tháng này rồi.')
+    }
+    if (action === 'SEND_CARE_PACK' && actorState.player.stats.funds < 30) {
+      throw new MpError(409, 'CONFLICT', 'Cần ít nhất 30 Funds để gửi gói tiếp tế vào trại.')
+    }
+
+    let targetId: string | null = null
+    if (action !== 'RAID_STASH') {
+      if (typeof targetPlayerIdInput !== 'string' || !targetPlayerIdInput.trim()) {
+        throw new MpError(400, 'BAD_REQUEST', 'Cần chọn đồng phạm đang trong trại để gửi vào.')
+      }
+      targetId = targetPlayerIdInput.trim()
+      if (!active.some(a => a.id === targetId)) {
+        throw new MpError(404, 'NOT_FOUND', 'Người nhận không còn đang thụ án trong buồng.')
+      }
+    }
+
+    const activeStates = active.map(a => ownedGameState(a) ?? this.rebuildFallbackGameState(room, a))
+    const { actor: nextActor, updatedActives, roomAlert } = applyMpOutsideAction(
+      actorState,
+      activeStates,
+      targetId,
+      action,
+      room.currentMonth,
+    )
+    const changes = [{ player, next: nextActor }]
+    for (const inmate of active) {
+      const next = updatedActives.get(inmate.id)
+      if (next) changes.push({ player: inmate, next })
+    }
+    await this.store.writeStory(room, changes, false)
+    return { ok: true, action, roomAlert }
   }
 }

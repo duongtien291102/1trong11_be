@@ -24,9 +24,60 @@ export const QUICK_CHAT_PRESETS = {
   I_PICK_LAY_LOW: 'Tôi chọn LAY_LOW',
   I_AM_AFK: 'Tôi AFK',
   WAIT_FOR_ME: 'Chờ tôi',
+  KEEP_SILENT: 'Ngậm miệng giữ luật, đừng đứa nào khai!',
+  WATCH_SNITCH: 'Trong buồng có mùi chim mồi phản bội...',
+  NEED_FUNDS_HELP: 'Đang nguy kịch máu/tiền, cứu tao tháng này!',
+  COVER_SHAKEDOWN: 'Có biến khám buồng, bọc lót cho nhau!',
+  PLAN_BREAKOUT: 'Đêm nay mở nắp cống — đi chung hay ở lại?',
+  PAY_DEBT_NOW: 'Nợ máu tới hạn rồi, sòng phẳng đi!',
 } as const
 
 export type QuickChatCode = keyof typeof QUICK_CHAT_PRESETS
+
+export type MpDilemmaId =
+  | 'DILEMMA_INTERROGATION_00'
+  | 'DILEMMA_SHAKEDOWN'
+  | 'DILEMMA_BLOOD_DEBT'
+  | 'DILEMMA_RIOT_CELL'
+  | 'DILEMMA_ESCAPE_PACT'
+
+export type MpTransferAction = 'GIFT_FUNDS' | 'SMUGGLE_MEDS' | 'EXTORT_CELLMATE'
+export type MpOutsideAction = 'SEND_CARE_PACK' | 'SMUGGLE_CONTRABAND' | 'RAID_STASH'
+
+export interface MpDilemmaOption {
+  id: string
+  label: string
+  hint: string
+}
+
+export interface MpSharedDilemmaView {
+  id: MpDilemmaId
+  month: number
+  kicker: string
+  title: string
+  description: string
+  options: MpDilemmaOption[]
+  readyCount: number
+  totalCount: number
+  waitingNames: string[]
+  myChoice: string | null
+}
+
+export interface MpCaseBrief {
+  kicker: string
+  title: string
+  synopsis: string
+  stakes: string
+}
+
+export interface MpRoomStoryView {
+  caseBrief: MpCaseBrief
+  interrogationResolved: boolean
+  roomAlert: string | null
+  activeDilemma: MpSharedDilemmaView | null
+  canTransferThisMonth: boolean
+  canActOutsideThisMonth: boolean
+}
 
 export interface MpStats {
   health: number
@@ -116,6 +167,8 @@ export interface MpGameState {
     served: number
     postMonth: number
     cleanMonths: number
+    totalReductionsCount?: number
+    reducedMonths?: number
     flags: {
       familySupport: number
       gangTier: number
@@ -128,13 +181,17 @@ export interface MpGameState {
     consequenceTags: string[]
     spentMonth?: number
     lawyerBonus?: number
-    totalReductionsCount?: number
-    reducedMonths?: number
   }
   pendingEventId?: string | null
   recentEventCooldowns?: Record<string, number>
   eventLog: Array<{ month: number; title: string; text: string }>
   pendingEffects: MpPendingEffect[]
+  interrogationResolved?: boolean
+  dilemmaMonthResolved?: number
+  dilemmaChoice?: { dilemmaId: MpDilemmaId; month: number; choiceId: string } | null
+  lastRoomAlert?: string | null
+  transferMonth?: number
+  outsideActionMonth?: number
 }
 
 export interface MpPlayerRecord {

@@ -37,6 +37,18 @@ class InMemoryMultiplayerStore implements MultiplayerStore {
   async deleteLobbyPlayer(roomId: string, playerId: string) {
     if (this.players.get(playerId)?.roomId === roomId) this.players.delete(playerId)
   }
+  async writeStory(room: MpRoom, changes: import('../src/application/ports/multiplayerStore.js').StoryWrite[], finish: boolean) {
+    for (const { player, next } of changes) {
+      const p = next.player
+      await this.updatePlayer(player.id, { status: p.status, respect: p.stats.respect, gameState: next,
+        solitaryMonths: p.flags.solitaryMonths, gangTier: p.flags.gangTier,
+        privateState: { stats: p.stats, consequenceTags: p.consequenceTags, pendingEffects: next.pendingEffects,
+          isWrongful: p.flags.isWrongful, isSnitch: p.flags.isSnitch },
+        ...(p.status !== 'in_prison' ? { finalStats: p.stats, committedStance: null, intendedStance: null, committedAt: null } : {}),
+      })
+    }
+    if (finish) await this.updateRoom(room.id, { status: 'finished', finishedAt: new Date().toISOString() })
+  }
   rooms = new Map<string, MpRoom>()
   players = new Map<string, MpPlayerRecord>()
   messages: MpMessage[] = []

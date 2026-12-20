@@ -57,7 +57,7 @@ export function filterDoneFacts(rawFacts: unknown[]): FactItem[] {
 export function validateCatalogPayload(payload: CatalogPayload): void {
   if (payload.countries.length !== 4) throw new Error('Invalid countries count')
   if (payload.crimes.length !== 30) throw new Error('Invalid crimes count')
-  if (payload.events.length !== 249) throw new Error('Invalid events count')
+  if (payload.events.length !== 270) throw new Error('Invalid events count')
   for (const ev of payload.events) {
     if (!ev || typeof ev !== 'object' || !Array.isArray((ev as Record<string, unknown>).tags)) {
       throw new Error('Event missing tags array')

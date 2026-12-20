@@ -1,8 +1,12 @@
+import {
+  MpError,
+} from '../../application/multiplayerService.js'
 import type {
   AddMpPlayerInput,
   CreateMpRoomInput,
   MultiplayerStore,
   UpdateMpPlayerPatch,
+  StoryWrite,
   UpdateMpRoomPatch,
 } from '../../application/ports/multiplayerStore.js'
 import {
@@ -309,6 +313,19 @@ export class SupabaseMultiplayerStore implements MultiplayerStore {
     await this.request(`mp_players?room_id=eq.${encodeURIComponent(roomId)}&id=eq.${encodeURIComponent(playerId)}`, { method: 'DELETE' })
   }
 
+  async writeStory(room: MpRoom, changes: StoryWrite[], finish: boolean) {
+    const applied = await this.request<boolean>('rpc/mp_write_story', {
+      method: 'POST',
+      body: JSON.stringify({ room_key: room.id, expected_month: room.currentMonth, finish,
+        changes: changes.map(({ player, next }) => ({
+          id: player.id, previous: player.gameState ?? null, status: player.status, next,
+          health_band: toHealthBand(next.player.stats.health),
+        })),
+      }),
+    })
+    if (!applied) throw new MpError(409, 'CONFLICT', 'Trạng thái phòng đã thay đổi. Hãy thử lại.')
+  }
+
   async updatePlayer(playerId: string, patch: UpdateMpPlayerPatch): Promise<MpPlayerRecord> {
     const body: Record<string, unknown> = { updated_at: new Date().toISOString() }
     if (patch.currentMonth !== undefined) body.current_month = patch.currentMonth
@@ -339,15 +356,23 @@ export class SupabaseMultiplayerStore implements MultiplayerStore {
   }
 
   async addMessage(roomId: string, playerId: string, presetCode: QuickChatCode): Promise<MpMessage> {
-    const rows = await this.request<MessageRow[]>('mp_messages', {
-      method: 'POST',
-      headers: { Prefer: 'return=representation' },
-      body: JSON.stringify({
-        room_id: roomId,
-        player_id: playerId,
-        preset_code: presetCode,
-      }),
-    })
+    let rows: MessageRow[]
+    try {
+      rows = await this.request<MessageRow[]>('mp_messages', {
+        method: 'POST',
+        headers: { Prefer: 'return=representation' },
+        body: JSON.stringify({
+          room_id: roomId,
+          player_id: playerId,
+          preset_code: presetCode,
+        }),
+      })
+    } catch (err) {
+      if (err instanceof Error && err.message.includes('mp_messages_preset_code_check')) {
+        throw new MpError(409, 'CONFLICT', 'Máy chủ CSDL chưa chạy migration 005 cho câu thoại mới.')
+      }
+      throw err
+    }
     return mapMessage(firstRow(rows))
   }
 

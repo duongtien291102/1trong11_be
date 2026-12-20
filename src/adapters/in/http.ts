@@ -218,7 +218,7 @@ export function createApi(service?: GameApiService, options: ApiOptions = {}) {
           return
         }
 
-        const roomMatch = /^\/api\/mp\/rooms\/([^/]+)(?:\/(join|start|leave|kick|forfeit|stance|commit|choose|buy|speed|quickchat|votekick))?$/.exec(
+        const roomMatch = /^\/api\/mp\/rooms\/([^/]+)(?:\/(join|start|leave|kick|forfeit|stance|commit|choose|buy|speed|quickchat|votekick|dilemma|transfer|outside))?$/.exec(
           pathname,
         )
         if (roomMatch) {
@@ -287,6 +287,24 @@ export function createApi(service?: GameApiService, options: ApiOptions = {}) {
           if (request.method === 'POST' && action === 'votekick') {
             const body = await readJsonBody(request)
             const data = await mpService.voteKick(roomId, playerToken, body.targetPlayerId)
+            sendJson(response, 200, { ok: true, data })
+            return
+          }
+          if (request.method === 'POST' && action === 'dilemma') {
+            const body = await readJsonBody(request)
+            const data = await mpService.submitDilemmaChoice(roomId, playerToken, body.choiceId)
+            sendJson(response, 200, { ok: true, data })
+            return
+          }
+          if (request.method === 'POST' && action === 'transfer') {
+            const body = await readJsonBody(request)
+            const data = await mpService.transferInmateResource(roomId, playerToken, body.targetPlayerId, body.action)
+            sendJson(response, 200, { ok: true, data })
+            return
+          }
+          if (request.method === 'POST' && action === 'outside') {
+            const body = await readJsonBody(request)
+            const data = await mpService.performOutsideAction(roomId, playerToken, body.action, body.targetPlayerId)
             sendJson(response, 200, { ok: true, data })
             return
           }
