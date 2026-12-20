@@ -1,3 +1,4 @@
+import type { MpStance } from '../src/domain/multiplayer.js'
 import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
 import type { AddressInfo } from 'node:net'
@@ -54,6 +55,15 @@ const PUBLIC_PLAYER_KEYS = [
 ].sort()
 
 class StoryInMemoryMpStore implements MultiplayerStore {
+  async writeTurn(room: MpRoom, roster: MpPlayerRecord[], actorId: string, stance: MpStance, changes: import('../src/application/ports/multiplayerStore.js').StoryWrite[], finish: boolean, now: string) {
+    if (!changes.length) {
+      await this.updatePlayer(actorId, { committedStance: stance, intendedStance: stance, committedAt: now, lastSeenAt: now })
+      return
+    }
+    await this.writeStory(room, changes, finish)
+    for (const p of roster) await this.updatePlayer(p.id, { currentMonth: room.currentMonth + 1, committedAt: null, intendedStance: null, committedStance: null })
+    await this.updateRoom(room.id, { currentMonth: room.currentMonth + 1, currentTurnStartedAt: now })
+  }
   async writeStory(room: MpRoom, changes: import('../src/application/ports/multiplayerStore.js').StoryWrite[], finish: boolean) {
     for (const { player, next } of changes) {
       const p = next.player
@@ -958,5 +968,62 @@ test('Warm HTTP latency check for GET /api/catalog, GET /api/mp/rooms/:id, POST 
 
   for (const ms of [...catalogWarm, ...getRoomWarm, ...dilemmaWarm]) {
     assert.ok(ms < 1000, `Expected warm API latency < 1000ms, got ${ms}ms`)
+  }
+})
+
+test('mandatory choices, private memories and retry after a lost final-commit response', async t => {
+  const { baseUrl, server, store } = await startStoryTestServer()
+  t.after(() => server.close())
+  const { room, a, b, c } = await createPlayingRoom3(baseUrl)
+  const post = (route: string, member: typeof a, body: object, signal?: AbortSignal) =>
+    fetch(`${baseUrl}/api/mp/rooms/${room.id}/${route}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Player-Token': member.playerToken },
+      body: JSON.stringify(body), signal,
+    })
+  const turn = { expectedMonth: 0, stance: 'LAY_LOW' }
+  assert.equal((await post('commit', a, { stance: 'LAY_LOW' })).status, 400)
+  assert.equal((await post('dilemma', a, { choiceId: 'SILENT' })).status, 200)
+  assert.equal((await post('commit', a, turn)).status, 409)
+  for (const member of [b, c]) assert.equal((await post('dilemma', member, { choiceId: 'SILENT' })).status, 200)
+  const record = store.players.get(a.id)!
+  const state = record.gameState as MpGameState
+  state.player.stats.funds = record.privateState.stats.funds = 100
+  assert.equal((await post('transfer', a, { action: 'SMUGGLE_MEDS', targetPlayerId: b.id })).status, 200)
+  const afterTransfer = store.players.get(a.id)!.gameState as MpGameState
+  afterTransfer.pendingEventId = 'pending-choice'
+  assert.equal((await post('commit', a, turn)).status, 409)
+  delete afterTransfer.pendingEventId
+  for (const member of [a, a, b]) assert.equal((await post('commit', member, turn)).status, 200)
+  const before = structuredClone(store.players)
+  const write = store.writeTurn.bind(store)
+  store.writeTurn = async () => { throw new Error('database connection lost') }
+  assert.equal((await post('commit', c, turn)).status, 500)
+  assert.deepEqual(store.players, before)
+  assert.equal(store.rooms.get(room.id)!.currentMonth, 0)
+  const connection = new AbortController()
+  store.writeTurn = async (...args) => {
+    await write(...args)
+    connection.abort()
+  }
+  await assert.rejects(post('commit', c, turn, connection.signal), { name: 'AbortError' })
+  store.writeTurn = write
+  const saved = structuredClone(store.players)
+  const response = await post('commit', c, turn)
+  assert.equal(response.status, 200)
+  assert.equal((await response.json()).data.resolved, true)
+  assert.deepEqual(store.players, saved)
+  assert.equal(store.rooms.get(room.id)!.currentMonth, 1)
+  for (const member of [a, b, c]) {
+    const player = store.players.get(member.id)!
+    assert.equal(player.currentMonth, 1)
+    assert.equal(player.committedStance, null)
+    const state = player.gameState as MpGameState
+    const memories = state.eventLog.filter(entry => entry.title === 'Chuyện tháng trước')
+    assert.equal(memories.length, member === c ? 0 : 1)
+    if (member !== c) {
+      assert.equal(memories[0]!.month, 1)
+      assert.ok(memories[0]!.text.includes(member === a ? b.name : a.name))
+    }
+    assert.equal(state.transferMemories, undefined)
   }
 })

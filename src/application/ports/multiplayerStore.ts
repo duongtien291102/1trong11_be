@@ -70,6 +70,7 @@ export interface StoryWrite {
 }
 
 export interface MultiplayerStore {
+  writeTurn(room: MpRoom, roster: MpPlayerRecord[], actorId: string, stance: MpStance, changes: StoryWrite[], finish: boolean, now: string): Promise<void>
   writeStory(room: MpRoom, changes: StoryWrite[], finish: boolean): Promise<void>
   deleteLobbyRoom(roomId: string): Promise<void>
   deleteLobbyPlayer(roomId: string, playerId: string): Promise<void>

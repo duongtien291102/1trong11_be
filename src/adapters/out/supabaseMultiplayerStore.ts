@@ -313,6 +313,21 @@ export class SupabaseMultiplayerStore implements MultiplayerStore {
     await this.request(`mp_players?room_id=eq.${encodeURIComponent(roomId)}&id=eq.${encodeURIComponent(playerId)}`, { method: 'DELETE' })
   }
 
+  async writeTurn(room: MpRoom, roster: MpPlayerRecord[], actorId: string, stance: MpStance, changes: StoryWrite[], finish: boolean, now: string) {
+    const applied = await this.request<boolean>('rpc/mp_write_turn', {
+      method: 'POST',
+      body: JSON.stringify({
+        room_key: room.id, expected_month: room.currentMonth, actor_id: actorId, stance, finish, turn_time: now,
+        roster: roster.map(p => ({ id: p.id, previous: p.gameState ?? null, committed: p.committedStance })),
+        changes: changes.map(({ player, next }) => ({
+          id: player.id, previous: player.gameState ?? null, status: player.status, next,
+          health_band: toHealthBand(next.player.stats.health),
+        })),
+      }),
+    })
+    if (!applied) throw new MpError(409, 'CONFLICT', 'Phòng vừa thay đổi. Hãy kiểm tra và chốt lại.')
+  }
+
   async writeStory(room: MpRoom, changes: StoryWrite[], finish: boolean) {
     const applied = await this.request<boolean>('rpc/mp_write_story', {
       method: 'POST',

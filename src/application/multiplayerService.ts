@@ -658,44 +658,50 @@ export class MultiplayerService {
     return base
   }
 
-  async commitStance(roomRef: string, rawToken: string | undefined, stanceInput: unknown) {
-    return this.serializeTurn(roomRef, id => this.commitTurn(id, rawToken, stanceInput))
-  }
-
-  private async commitTurn(roomRef: string, rawToken: string | undefined, stanceInput: unknown) {
-    const { room, player } = await this.authenticate(roomRef, rawToken)
-    if (room.status === 'finished') throw new MpError(409, 'CONFLICT', 'Ván nhiều người đã kết thúc.')
-    if (typeof stanceInput !== 'string' || !VALID_STANCES.has(stanceInput as MpStance)) {
-      throw new MpError(400, 'BAD_REQUEST', 'Chế độ sinh hoạt không hợp lệ.')
-    }
-    if (player.status !== 'in_prison') {
-      throw new MpError(409, 'CONFLICT', 'Người chơi hiện không còn ở trạng thái thụ án.')
-    }
-    if (player.committedStance !== null) {
-      throw new MpError(409, 'CONFLICT', 'Bạn đã chốt chế độ sinh hoạt tháng này.')
-    }
-
-    const stance = stanceInput as MpStance
-    const now = this.now()
-    const nowIso = now.toISOString()
-    await this.store.updatePlayer(player.id, {
-      intendedStance: stance,
-      committedStance: stance,
-      committedAt: nowIso,
-      lastSeenAt: nowIso,
+  async commitStance(roomRef: string, rawToken: string | undefined, stanceInput: unknown, expectedMonth: unknown) {
+    return this.serializeTurn(roomRef, async id => {
+      const { room, player } = await this.authenticate(id, rawToken)
+      if (!Number.isSafeInteger(expectedMonth) || Number(expectedMonth) < 0 ||
+          typeof stanceInput !== 'string' || !VALID_STANCES.has(stanceInput as MpStance)) {
+        throw new MpError(400, 'BAD_REQUEST', 'Tháng hoặc chế độ sinh hoạt không hợp lệ.')
+      }
+      const stance = stanceInput as MpStance
+      if (room.currentMonth !== expectedMonth) {
+        const state = ownedGameState(player)
+        if (state?.currentMonth === Number(expectedMonth) + 1 && state.currentStance === stance) {
+          return { ok: true, committedStance: stance, allCommitted: true, resolved: true, myPrivate: toPrivatePlayerView(player, this.now()) }
+        }
+        throw new MpError(409, 'CONFLICT', 'Tháng đã thay đổi. Hãy tải lại phòng.')
+      }
+      if (room.status !== 'playing' || player.status !== 'in_prison') {
+        throw new MpError(409, 'CONFLICT', 'Bạn không thể chốt tháng trong trạng thái hiện tại.')
+      }
+      return this.resolveCommitted(room, player, stance, this.now(), true)
     })
-
-    return this.resolveCommitted(room, player, stance, now)
   }
 
-  private async resolveCommitted(room: MpRoom, player: MpPlayerRecord, stance: MpStance, now: Date) {
+  private async resolveCommitted(room: MpRoom, player: MpPlayerRecord, stance: MpStance, now: Date, submit = false) {
     const nowIso = now.toISOString()
-    const players = await this.store.listPlayers(room.id)
-    const activePlayers = players.filter(p => p.status === 'in_prison')
-    const allCommitted = activePlayers.length > 0 && activePlayers.every(p => p.committedStance !== null)
-    if (!allCommitted) {
+    const roster = (await this.store.listPlayers(room.id)).filter(p => p.status === 'in_prison')
+    const actor = roster.find(p => p.id === player.id)
+    const states = roster.map(p => ownedGameState(p) ?? this.rebuildFallbackGameState(room, p))
+    const interrogationDone = room.currentMonth > 0 || states.every(s => s.interrogationResolved)
+    const sharedDone = room.currentMonth > 0 && states.every(s => s.dilemmaMonthResolved === room.currentMonth)
+    const sharedPending = roster.length >= 2 && !sharedDone && selectActiveMpDilemma(room.seed, room.currentMonth, interrogationDone)
+    const pending = states.some(s => s.pendingEventId && (!submit || s.player.id === player.id))
+    if (sharedPending || pending) {
+      if (submit) throw new MpError(409, 'CONFLICT', 'Cần xử lý xong lựa chọn bắt buộc trước khi chốt tháng.')
       return { ok: true, committedStance: stance, allCommitted: false, resolved: false }
     }
+    if (submit && (!actor || (actor.committedStance && actor.committedStance !== stance))) {
+      throw new MpError(409, 'CONFLICT', 'Không thể đổi lựa chọn đã chốt.')
+    }
+    const activePlayers = roster.map(p => submit && p.id === player.id ? { ...p, committedStance: stance } : p)
+    if (!activePlayers.length || activePlayers.some(p => !p.committedStance)) {
+      if (submit && !actor?.committedStance) await this.store.writeTurn(room, roster, player.id, stance, [], false, nowIso)
+      return { ok: true, committedStance: stance, allCommitted: false, resolved: false }
+    }
+    if (states.some(s => s.pendingEventId)) throw new MpError(409, 'CONFLICT', 'Phòng còn sự kiện chưa xử lý.')
 
     const catalog = await this.loadCatalogCached()
     const country = (catalog.countries as unknown as CatalogCountryRaw[]).find(c => c.id === room.countryId)
@@ -730,10 +736,6 @@ export class MultiplayerService {
     const resolvedMap = new Map<string, MpGameState>()
     for (const active of activePlayers) {
       const oldState = ownedGameState(active) ?? this.rebuildFallbackGameState(room, active)
-      if (!oldState.interrogationResolved) {
-        oldState.interrogationResolved = true
-        oldState.dilemmaChoice = null
-      }
       const nextState = resolveMpPlayerMonth(oldState, active.committedStance!, tuning, {
         sharedBonus,
         sharedReputationDelta,
@@ -761,40 +763,11 @@ export class MultiplayerService {
       resolvedMap.set(active.id, nextState)
     }
 
-    let maxMonth = room.currentMonth
-    let callerUpdatedRecord: MpPlayerRecord | null = null
-    for (const active of activePlayers) {
-      const nextState = resolvedMap.get(active.id)!
-      if (nextState.currentMonth > maxMonth) maxMonth = nextState.currentMonth
-      const newStatus = nextState.player.status
-      const updated = await this.store.updatePlayer(active.id, {
-        currentMonth: nextState.currentMonth,
-        status: newStatus,
-        respect: nextState.player.stats.respect,
-        gangTier: nextState.player.flags.gangTier,
-        solitaryMonths: nextState.player.flags.solitaryMonths,
-        intendedStance: null,
-        committedStance: null,
-        committedAt: null,
-        gameState: nextState,
-        privateState: {
-          stats: { ...nextState.player.stats },
-          isSnitch: nextState.player.flags.isSnitch,
-          isWrongful: nextState.player.flags.isWrongful,
-          consequenceTags: [...nextState.player.consequenceTags],
-          pendingEffects: nextState.pendingEffects.map(e => ({ ...e })),
-        },
-        ...(newStatus !== 'in_prison' ? { finalStats: { ...nextState.player.stats } } : {}),
-      })
-      if (active.id === player.id) callerUpdatedRecord = updated
-    }
-
-    const allFinished = activePlayers.filter(a => resolvedMap.get(a.id)!.player.status === 'in_prison').length <= 1
-    await this.store.updateRoom(room.id, {
-      currentMonth: maxMonth,
-      currentTurnStartedAt: nowIso,
-      ...(allFinished ? { status: 'finished', finishedAt: nowIso } : {}),
-    })
+    const changes = roster.map(p => ({ player: p, next: resolvedMap.get(p.id)! }))
+    const allFinished = changes.filter(change => change.next.player.status === 'in_prison').length <= 1
+    const signer = actor ?? activePlayers[0]!
+    await this.store.writeTurn(room, roster, signer.id, signer.committedStance ?? stance, changes, allFinished, nowIso)
+    const callerUpdatedRecord = await this.store.getPlayerById(player.id)
 
     return {
       ok: true,

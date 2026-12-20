@@ -189,6 +189,7 @@ export interface MpGameState {
   interrogationResolved?: boolean
   dilemmaMonthResolved?: number
   dilemmaChoice?: { dilemmaId: MpDilemmaId; month: number; choiceId: string } | null
+  transferMemories?: Array<{ month: number; text: string }>
   lastRoomAlert?: string | null
   transferMonth?: number
   outsideActionMonth?: number

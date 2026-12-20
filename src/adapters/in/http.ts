@@ -256,7 +256,7 @@ export function createApi(service?: GameApiService, options: ApiOptions = {}) {
           }
           if (request.method === 'POST' && action === 'commit') {
             const body = await readJsonBody(request)
-            const data = await mpService.commitStance(roomId, playerToken, body.stance)
+            const data = await mpService.commitStance(roomId, playerToken, body.stance, body.expectedMonth)
             sendJson(response, 200, { ok: true, data })
             return
           }

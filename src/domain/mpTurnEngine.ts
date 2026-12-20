@@ -170,6 +170,10 @@ export function resolveMpPlayerMonth(
   if (next.player.status !== 'in_prison') return next
 
   next.currentMonth += 1
+  for (const memory of next.transferMemories ?? []) {
+    if (memory.month === prev.currentMonth) pushMpLog(next, next.currentMonth, 'Chuyện tháng trước', memory.text)
+  }
+  delete next.transferMemories
   next.currentStance = stance
   const p = next.player
   const month = next.currentMonth
@@ -864,6 +868,15 @@ export function applyMpInmateTransfer(
 ): { actor: MpGameState; target: MpGameState; summary: string } {
   const actor = structuredClone(actorPrev)
   const target = structuredClone(targetPrev)
+
+  const messages: Record<MpTransferAction, [string, string]> = {
+    GIFT_FUNDS: [`Nhớ khoản tiền bạn đã chia, ${target.player.name} để dành cho bạn một chỗ lúc điểm danh.`, `Khoản tiền ${actor.player.name} chia tháng trước giúp bạn bớt lo khi đến lượt mua đồ.`],
+    SMUGGLE_MEDS: [`${target.player.name} gặp bạn ở sân trại và nhắc lại lần bạn chia thuốc.`, `Khi gặp lại ${actor.player.name}, bạn vẫn nhớ lần được chia thuốc tháng trước.`],
+    EXTORT_CELLMATE: [`Từ sau vụ ép nộp tiền, ${target.player.name} thường tránh chỗ bạn ngồi.`, `Sau lần bị ép nộp tiền, bạn giữ khoảng cách với ${actor.player.name}.`],
+  }
+  const [sent, received] = messages[action]
+  actor.transferMemories = [...(actor.transferMemories ?? []), { month: roomMonth, text: sent }]
+  target.transferMemories = [...(target.transferMemories ?? []), { month: roomMonth, text: received }]
 
   if (action === 'GIFT_FUNDS') {
     addSuppressedStat(actor.player.stats, { funds: -40, respect: 3 })
